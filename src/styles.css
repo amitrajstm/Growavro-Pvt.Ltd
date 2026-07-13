@@ -1,0 +1,252 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Growavro Design System
+ * Premium global digital agency — deep navy + emerald green.
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-strong: var(--brand-strong);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-elegant: 0 20px 60px -20px color-mix(in oklab, var(--brand) 25%, transparent);
+  --shadow-card:
+    0 1px 2px -1px color-mix(in oklab, var(--ink) 12%, transparent),
+    0 8px 24px -12px color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Neutrals - light. Slightly cool navy-tinted whites so the light theme
+     feels intentional, not "inverted dark". */
+  --background: oklch(1 0 0); /* #FFFFFF */
+  --surface: oklch(0.975 0.006 240); /* #F5F7FA — deeper than F8FAFC for card contrast */
+  --surface-muted: oklch(0.955 0.008 240); /* section background */
+  --foreground: oklch(0.16 0.03 260); /* deep navy ink */
+  --ink: oklch(0.13 0.04 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.03 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.03 260);
+
+  /* Primary = deep navy #07111F */
+  --primary: oklch(0.19 0.035 260);
+  --primary-foreground: oklch(0.985 0.003 240);
+
+  --secondary: oklch(0.955 0.008 240);
+  --secondary-foreground: oklch(0.2 0.035 260);
+
+  /* Muted background stays subtle; muted-foreground darkened so body copy
+     hits WCAG AA against white and surface. */
+  --muted: oklch(0.955 0.008 240);
+  --muted-foreground: oklch(0.42 0.025 250); /* ~#4A5568 — passes AA vs white */
+
+  --accent: oklch(0.955 0.03 155);
+  --accent-foreground: oklch(0.22 0.09 155);
+
+  /* Brand = emerald. In light mode we lean darker (dark-emerald #16A34A)
+     so brand text on white passes AA; hero backgrounds use --brand. */
+  --brand: oklch(0.7 0.18 152);
+  --brand-strong: oklch(0.55 0.17 152); /* darker than #16A34A for legible text-on-white */
+  --brand-foreground: oklch(0.13 0.04 260);
+
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.985 0.003 240);
+
+  /* Border darkened so cards and inputs are visibly distinct from surface. */
+  --border: oklch(0.89 0.01 250); /* ~#D6DEE7 */
+  --input: oklch(0.88 0.012 250);
+  --ring: oklch(0.55 0.17 152); /* focus ring uses brand-strong for visibility on white */
+
+  --chart-1: oklch(0.7 0.18 152);
+  --chart-2: oklch(0.55 0.15 220);
+  --chart-3: oklch(0.65 0.18 65);
+  --chart-4: oklch(0.6 0.2 320);
+  --chart-5: oklch(0.7 0.15 200);
+
+  --sidebar: oklch(0.19 0.035 260);
+  --sidebar-foreground: oklch(0.95 0.005 240);
+  --sidebar-primary: oklch(0.72 0.18 152);
+  --sidebar-primary-foreground: oklch(0.16 0.04 260);
+  --sidebar-accent: oklch(0.24 0.04 260);
+  --sidebar-accent-foreground: oklch(0.95 0.005 240);
+  --sidebar-border: oklch(0.28 0.04 260);
+  --sidebar-ring: oklch(0.72 0.18 152);
+}
+
+.dark {
+  /* Deep navy #07111F / #0D1B2A */
+  --background: oklch(0.15 0.028 260);
+  --surface: oklch(0.19 0.032 260);
+  --surface-muted: oklch(0.22 0.035 260);
+  --foreground: oklch(0.97 0.005 240);
+  --ink: oklch(0.98 0.003 240);
+
+  --card: oklch(0.19 0.032 260);
+  --card-foreground: oklch(0.97 0.005 240);
+  --popover: oklch(0.19 0.032 260);
+  --popover-foreground: oklch(0.97 0.005 240);
+
+  --primary: oklch(0.97 0.005 240);
+  --primary-foreground: oklch(0.15 0.028 260);
+
+  --secondary: oklch(0.24 0.035 260);
+  --secondary-foreground: oklch(0.97 0.005 240);
+
+  --muted: oklch(0.24 0.035 260);
+  --muted-foreground: oklch(0.72 0.02 250);
+
+  --accent: oklch(0.28 0.06 155);
+  --accent-foreground: oklch(0.97 0.005 240);
+
+  --brand: oklch(0.76 0.18 152);
+  --brand-strong: oklch(0.68 0.17 152);
+  --brand-foreground: oklch(0.15 0.028 260);
+
+  --destructive: oklch(0.65 0.22 27);
+  --destructive-foreground: oklch(0.97 0.005 240);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.76 0.18 152);
+
+  --chart-1: oklch(0.76 0.18 152);
+  --chart-2: oklch(0.7 0.15 220);
+  --chart-3: oklch(0.72 0.18 65);
+  --chart-4: oklch(0.7 0.2 320);
+  --chart-5: oklch(0.75 0.15 200);
+
+  --sidebar: oklch(0.15 0.028 260);
+  --sidebar-foreground: oklch(0.97 0.005 240);
+  --sidebar-primary: oklch(0.76 0.18 152);
+  --sidebar-primary-foreground: oklch(0.15 0.028 260);
+  --sidebar-accent: oklch(0.22 0.035 260);
+  --sidebar-accent-foreground: oklch(0.97 0.005 240);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.76 0.18 152);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  /* Consistent, visible focus ring in both themes — many components rely on
+     this instead of Tailwind's default focus-visible. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Improve light-mode form-control legibility: subtle inner tint so inputs
+     read as inputs against white cards. */
+  :root input:not([type="checkbox"]):not([type="radio"]),
+  :root textarea,
+  :root select {
+    background-color: color-mix(in oklab, var(--surface) 60%, transparent);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility gradient-brand {
+  background-image: linear-gradient(135deg, var(--brand), var(--brand-strong));
+}
+
+@utility text-gradient-brand {
+  background-image: linear-gradient(135deg, var(--brand), var(--brand-strong));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility grid-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklab, var(--foreground) 12%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+@utility ring-brand-soft {
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand) 15%, transparent);
+}
