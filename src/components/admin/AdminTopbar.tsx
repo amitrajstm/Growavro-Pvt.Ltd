@@ -14,6 +14,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/features/auth/auth-context";
 import { refreshAdminData } from "@/features/admin/repositories";
+import {
+  notificationsRepo,
+  refreshPhase2DData,
+  useAdminNotifications,
+} from "@/features/admin/phase2d-repositories";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { toast } from "sonner";
 
@@ -22,6 +27,20 @@ const CRUMB_LABEL: Record<string, string> = {
   services: "Services",
   projects: "Projects",
   deliveries: "Deliveries",
+  leads: "Leads",
+  "contact-messages": "Contact Messages",
+  "quote-requests": "Quote Requests",
+  clients: "Clients",
+  newsletter: "Newsletter",
+  subscribers: "Subscribers",
+  campaigns: "Campaigns",
+  users: "Users",
+  payments: "Payments",
+  invoices: "Invoices",
+  "maintenance-plans": "Maintenance Plans",
+  analytics: "Analytics",
+  "seo-settings": "SEO Settings",
+  "website-settings": "Website Settings",
   profile: "Profile",
   new: "New",
   edit: "Edit",
@@ -40,6 +59,7 @@ function useBreadcrumbs() {
 export function AdminTopbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
   const crumbs = useBreadcrumbs();
   const { user, logout } = useAuth();
+  const notifications = useAdminNotifications();
   const [cmdOpen, setCmdOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -100,16 +120,61 @@ export function AdminTopbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Notifications">
+            <Button variant="ghost" size="icon" aria-label="Notifications" className="relative">
               <Bell className="h-4.5 w-4.5" size={18} />
+              {notifications.unread > 0 && (
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-semibold text-white">
+                  {notifications.unread > 9 ? "9+" : notifications.unread}
+                </span>
+              )}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-72">
-            <DropdownMenuLabel>Notifications</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <div className="px-2 py-6 text-center text-sm text-muted-foreground">
-              You're all caught up.
+            <div className="flex items-center justify-between gap-2 px-2 py-1.5">
+              <DropdownMenuLabel className="p-0">Notifications</DropdownMenuLabel>
+              {notifications.unread > 0 && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 px-2 text-xs"
+                  onClick={() => {
+                    notificationsRepo
+                      .markAllRead()
+                      .then(() => toast.success("Notifications marked read"))
+                      .catch(() => toast.error("Unable to update notifications"));
+                  }}
+                >
+                  Mark all
+                </Button>
+              )}
             </div>
+            <DropdownMenuSeparator />
+            {notifications.rows.length === 0 ? (
+              <div className="px-2 py-6 text-center text-sm text-muted-foreground">
+                You're all caught up.
+              </div>
+            ) : (
+              <div className="max-h-80 overflow-y-auto py-1">
+                {notifications.rows.slice(0, 8).map((notification) => (
+                  <DropdownMenuItem key={notification.id} asChild>
+                    <a
+                      href={notification.href}
+                      className="flex cursor-pointer flex-col items-start gap-0.5"
+                      onClick={() => {
+                        if (!notification.readAt) void notificationsRepo.markRead(notification.id);
+                      }}
+                    >
+                      <span className="text-sm font-medium">{notification.title}</span>
+                      {notification.body && (
+                        <span className="line-clamp-1 text-xs text-muted-foreground">
+                          {notification.body}
+                        </span>
+                      )}
+                    </a>
+                  </DropdownMenuItem>
+                ))}
+              </div>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
 
@@ -190,6 +255,62 @@ export function AdminTopbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
               >
                 Deliveries
               </Link>
+              <Link
+                to="/admin/leads"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Leads
+              </Link>
+              <Link
+                to="/admin/contact-messages"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Contact Messages
+              </Link>
+              <Link
+                to="/admin/quote-requests"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Quote Requests
+              </Link>
+              <Link
+                to="/admin/clients"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Clients
+              </Link>
+              <Link
+                to="/admin/payments"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Payments
+              </Link>
+              <Link
+                to="/admin/invoices"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Invoices
+              </Link>
+              <Link
+                to="/admin/newsletter"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Newsletter
+              </Link>
+              <Link
+                to="/admin/analytics"
+                onClick={() => setCmdOpen(false)}
+                className="rounded px-3 py-2 text-sm hover:bg-muted"
+              >
+                Analytics
+              </Link>
             </div>
             <p className="mt-3 text-[10px] text-muted-foreground">Press Esc to close</p>
           </div>
@@ -199,11 +320,11 @@ export function AdminTopbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
         open={confirmReset}
         onOpenChange={setConfirmReset}
         title="Refresh admin data?"
-        description="This reloads services, projects and deliveries from the MongoDB-backed API."
+        description="This reloads admin records from the MongoDB-backed API."
         confirmLabel="Refresh"
         onConfirm={async () => {
           try {
-            await refreshAdminData();
+            await Promise.all([refreshAdminData(), refreshPhase2DData()]);
             setConfirmReset(false);
             toast.success("Admin data refreshed");
           } catch {

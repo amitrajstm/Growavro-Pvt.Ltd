@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CTASection } from "@/components/shared/CTASection";
-import { team } from "@/data/misc";
 import { Check } from "lucide-react";
 import { buildSeo, jsonLd, aboutPageSchema, breadcrumbSchema } from "@/lib/seo";
+import { getAboutTeamMembers } from "@/features/public/public-content";
 
 const VALUES = [
   {
@@ -35,6 +35,7 @@ const TIMELINE = [
 ];
 
 export const Route = createFileRoute("/about")({
+  loader: () => getAboutTeamMembers(),
   head: () => ({
     ...buildSeo({
       path: "/about",
@@ -56,6 +57,7 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
+  const { team } = Route.useLoaderData();
   return (
     <SiteLayout>
       <section className="border-b bg-surface py-16 sm:py-24">
@@ -116,7 +118,7 @@ function AboutPage() {
           <ol className="mt-10 space-y-6 border-l-2 border-border pl-6">
             {TIMELINE.map((t) => (
               <li key={t.year} className="relative">
-                <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full gradient-brand ring-4 ring-surface" />
+                <span className="absolute -left-7.75 top-1 h-3 w-3 rounded-full gradient-brand ring-4 ring-surface" />
                 <p className="font-display text-xl font-extrabold text-gradient-brand">{t.year}</p>
                 <p className="text-muted-foreground">{t.label}</p>
               </li>
@@ -136,7 +138,7 @@ function AboutPage() {
                 </div>
                 <p className="mt-4 font-bold">{m.name}</p>
                 <p className="text-sm text-muted-foreground">{m.role}</p>
-                <p className="mt-2 text-xs text-muted-foreground">📍 {m.country}</p>
+                <p className="mt-2 text-xs text-muted-foreground">{m.department || "Growavro"}</p>
               </div>
             ))}
           </div>

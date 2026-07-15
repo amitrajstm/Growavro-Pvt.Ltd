@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 import { services } from "@/data/services";
-import { projects } from "@/data/projects";
-import { posts } from "@/data/blog";
+import { connectMongo } from "@/server/db/mongodb";
+import { BlogPostModel } from "@/server/models/BlogPost";
+import { ProjectModel } from "@/server/models/Project";
 
 // Match the SEO helper: derive absolute URLs from VITE_SITE_URL when set,
 // otherwise emit relative paths. Server routes run inside the same import
@@ -23,6 +24,37 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const today = new Date().toISOString().slice(0, 10);
+        let dynamicEntries: SitemapEntry[] = [];
+        try {
+          await connectMongo();
+          const [projects, posts] = await Promise.all([
+            ProjectModel.find({ published: true }).select("slug updatedAt"),
+            BlogPostModel.find({
+              status: "published",
+              indexable: true,
+              publishedAt: { $lte: new Date() },
+            }).select("slug publishedAt updatedAt"),
+          ]);
+          dynamicEntries = [
+            ...projects.map<SitemapEntry>((p) => ({
+              path: `/projects/${p.slug}`,
+              changefreq: "monthly",
+              priority: "0.6",
+              lastmod: p.updatedAt?.toISOString?.().slice(0, 10) ?? today,
+            })),
+            ...posts.map<SitemapEntry>((post) => ({
+              path: `/blog/${post.slug}`,
+              changefreq: "monthly",
+              priority: "0.6",
+              lastmod:
+                post.updatedAt?.toISOString?.().slice(0, 10) ??
+                post.publishedAt?.toISOString?.().slice(0, 10) ??
+                today,
+            })),
+          ];
+        } catch (error) {
+          console.error(error);
+        }
 
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0", lastmod: today },
@@ -46,18 +78,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.7",
             lastmod: today,
           })),
-          ...projects.map<SitemapEntry>((p) => ({
-            path: `/projects/${p.slug}`,
-            changefreq: "monthly",
-            priority: "0.6",
-            lastmod: today,
-          })),
-          ...posts.map<SitemapEntry>((post) => ({
-            path: `/blog/${post.slug}`,
-            changefreq: "monthly",
-            priority: "0.6",
-            lastmod: post.publishedAt,
-          })),
+          ...dynamicEntries,
         ];
 
         const urls = entries.map((e) =>

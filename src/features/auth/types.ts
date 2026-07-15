@@ -1,4 +1,6 @@
-export type UserRole = "admin" | "client";
+import type { EmployeeDepartment, EmployeePermission } from "@/lib/employee-permissions";
+
+export type UserRole = "admin" | "employee" | "client";
 
 export interface AuthUser {
   id: string;
@@ -8,6 +10,11 @@ export interface AuthUser {
   avatar?: string;
   emailVerified?: boolean;
   authProviders?: Array<"local" | "google" | "linkedin">;
+  employeeAccess?: {
+    department?: EmployeeDepartment;
+    permissions: EmployeePermission[];
+    active: boolean;
+  };
 }
 
 export interface AuthSession {

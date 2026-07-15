@@ -26,7 +26,9 @@ export async function signupLocal(
   let user = await UserModel.findOne({ emailNormalized }).select("+passwordHash");
 
   if (user && user.status === "active" && user.emailVerified) {
-    throw new ApiError(409, "CONFLICT", "An account with this email already exists.");
+    throw new ApiError(409, "CONFLICT", "An account with this email already exists.", {
+      email: ["An account with this email already exists."],
+    });
   }
 
   if (!user) {
@@ -79,7 +81,12 @@ export async function verifySignupEmail(
 
 export async function loginLocal(
   request: Request,
-  input: { email: string; password: string; remember?: boolean; expectedRole?: "admin" | "client" },
+  input: {
+    email: string;
+    password: string;
+    remember?: boolean;
+    expectedRole?: "admin" | "employee" | "client";
+  },
 ): Promise<{ user: SafeAuthUser; cookie: string }> {
   await connectMongo();
   const user = await UserModel.findOne({ emailNormalized: normalizeEmail(input.email) }).select(

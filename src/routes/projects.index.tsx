@@ -3,18 +3,19 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ProjectCard } from "@/components/shared/ProjectCard";
+import { ProjectCard, type PublicProjectCard } from "@/components/shared/ProjectCard";
 import { CTASection } from "@/components/shared/CTASection";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { projects, projectIndustries, projectTechnologies } from "@/data/projects";
 import { buildSeo, jsonLd, breadcrumbSchema } from "@/lib/seo";
+import { getProjectsIndexData } from "@/features/public/public-content";
 
 export const Route = createFileRoute("/projects/")({
+  loader: () => getProjectsIndexData(),
   head: () => ({
     ...buildSeo({
       path: "/projects",
-      title: "Projects & Case Studies — Growavro",
+      title: "Projects & Case Studies - Growavro",
       description:
         "Selected Growavro case studies across marketplaces, healthcare, ecommerce, education, SaaS and SEO growth engagements worldwide.",
     }),
@@ -31,9 +32,18 @@ export const Route = createFileRoute("/projects/")({
 });
 
 function ProjectsPage() {
+  const { projects } = Route.useLoaderData();
   const [q, setQ] = useState("");
   const [industry, setIndustry] = useState<string>("All");
   const [tech, setTech] = useState<string>("All");
+  const projectIndustries = useMemo(
+    () => Array.from(new Set(projects.map((p) => p.industry).filter(Boolean))),
+    [projects],
+  );
+  const projectTechnologies = useMemo(
+    () => Array.from(new Set(projects.flatMap((p) => p.technologies).filter(Boolean))),
+    [projects],
+  );
 
   const filtered = useMemo(() => {
     return projects.filter((p) => {
@@ -43,7 +53,7 @@ function ProjectsPage() {
         return false;
       return true;
     });
-  }, [q, industry, tech]);
+  }, [q, industry, tech, projects]);
 
   return (
     <SiteLayout>
@@ -63,7 +73,7 @@ function ProjectsPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search projects…"
+                placeholder="Search projects..."
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 className="pl-9"
@@ -93,10 +103,7 @@ function ProjectsPage() {
 
           {filtered.length === 0 && (
             <div className="mt-16 rounded-2xl border border-dashed border-border bg-card p-10 text-center">
-              <p className="font-semibold">No projects match your filters.</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Try clearing filters or the search field.
-              </p>
+              <p className="font-semibold">No published projects match your filters.</p>
               <Button
                 variant="outline"
                 className="mt-4"
@@ -110,16 +117,6 @@ function ProjectsPage() {
               </Button>
             </div>
           )}
-
-          <div className="mt-12 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Button variant="outline" size="sm" disabled>
-              Previous
-            </Button>
-            <span className="rounded-md border border-border px-3 py-1">1</span>
-            <Button variant="outline" size="sm" disabled>
-              Next
-            </Button>
-          </div>
         </div>
       </section>
 

@@ -1,5 +1,54 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { ClientLayout } from "@/components/client/ClientLayout";
+import { ClientModuleError } from "@/components/errors/ClientModuleError";
+import { useAuth } from "@/features/auth/auth-context";
 
 export const Route = createFileRoute("/client")({
-  component: () => <Outlet />,
+  head: () => ({
+    meta: [{ title: "Client Portal - Growavro" }, { name: "robots", content: "noindex,nofollow" }],
+  }),
+  errorComponent: ClientModuleError,
+  component: ClientGuard,
 });
+
+function ClientGuard() {
+  const { isAuthenticated, user, initializing } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (initializing || location.pathname === "/client/login") return;
+    if (!isAuthenticated) {
+      const redirect = encodeURIComponent(location.href);
+      navigate({
+        to: "/client/login",
+        search: { redirect },
+        replace: true,
+        ignoreBlocker: true,
+      });
+      return;
+    }
+    if (user?.role === "admin" || user?.role === "employee") {
+      navigate({ to: "/admin", replace: true, ignoreBlocker: true });
+      return;
+    }
+    if (user?.role !== "client") {
+      navigate({ to: "/unauthorized", replace: true, ignoreBlocker: true });
+    }
+  }, [initializing, isAuthenticated, location.href, location.pathname, navigate, user?.role]);
+
+  if (location.pathname === "/client/login") return <Outlet />;
+  if (initializing || !isAuthenticated || user?.role !== "client") return <ClientLoadingState />;
+  return <ClientLayout />;
+}
+
+function ClientLoadingState() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-background">
+      <div role="status" aria-label="Loading" className="grid place-items-center">
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-muted-foreground border-t-transparent" />
+      </div>
+    </main>
+  );
+}

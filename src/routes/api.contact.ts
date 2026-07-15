@@ -5,6 +5,7 @@ import { ApiError } from "@/server/http/errors";
 import { handleApi, jsonSuccess, readJson } from "@/server/http/response";
 import { ContactSubmissionModel } from "@/server/models/ContactSubmission";
 import { assertRateLimit, getClientIp } from "@/server/security/rate-limit";
+import { createLeadFromContactSubmission } from "@/server/services/phase-2b.service";
 import { getAuthSession } from "@/server/services/session.service";
 import { hmac, normalizeEmail } from "@/server/utils/crypto";
 import { contactSubmissionSchema } from "@/server/validation/submissions";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/api/contact")({
           if (input.website) throw new ApiError(400, "BAD_REQUEST", "Invalid submission.");
           await connectMongo();
           const session = await getAuthSession(request);
-          await ContactSubmissionModel.create({
+          const submission = await ContactSubmissionModel.create({
             userId: session?.user._id,
             name: input.name,
             email: normalizeEmail(input.email),
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/api/contact")({
             ipHash: hmac(ip, "submission-ip"),
             userAgent: request.headers.get("user-agent") ?? undefined,
           });
+          await createLeadFromContactSubmission(submission);
           return jsonSuccess({ ok: true }, { status: 201 });
         }),
     },

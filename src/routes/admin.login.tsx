@@ -3,11 +3,12 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Eye, EyeOff, Loader2, Lock, Mail, Sparkles } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { toast } from "sonner";
 import { useAuth } from "@/features/auth/auth-context";
 
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/admin/login")({
 });
 
 function AdminLoginPage() {
-  const { login, isAuthenticated, initializing } = useAuth();
+  const { login, isAuthenticated, isAdmin, initializing } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { redirect } = Route.useSearch();
@@ -54,10 +55,10 @@ function AdminLoginPage() {
   // If already signed in, bounce away from the login page.
   useEffect(() => {
     if (initializing || !isAuthenticated) return;
-    const dest = getRedirectDestination(redirect);
+    const dest = isAdmin ? getRedirectDestination(redirect) : "/unauthorized";
     if (normalizePath(location.href) === normalizePath(dest)) return;
     navigate({ to: dest, replace: true, ignoreBlocker: true });
-  }, [initializing, isAuthenticated, redirect, navigate, location.href]);
+  }, [initializing, isAuthenticated, isAdmin, redirect, navigate, location.href]);
 
   const onSubmit = async (data: FormValues) => {
     const res = await login(data.email, data.password, {
@@ -76,11 +77,11 @@ function AdminLoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#07111F] px-4 py-10 text-white">
       <div className="w-full max-w-md">
-        <div className="mb-8 flex items-center justify-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-emerald-500 text-white">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <span className="text-lg font-semibold tracking-tight">Growavro Admin</span>
+        <div className="mb-8 flex flex-col items-center justify-center gap-2">
+          <BrandLogo size="auth" priority />
+          <span className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">
+            Admin
+          </span>
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur">
@@ -186,7 +187,10 @@ function getRedirectDestination(redirect?: string): string {
   if (!redirect) return "/admin";
   try {
     const decoded = decodeURIComponent(redirect);
-    return decoded.startsWith("/") && !decoded.startsWith("//") ? decoded : "/admin";
+    if (!decoded.startsWith("/") || decoded.startsWith("//")) return "/admin";
+    const parsed = new URL(decoded, "http://growavro.local");
+    const path = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    return path.startsWith("/admin") && path !== "/admin/login" ? path : "/admin";
   } catch {
     return "/admin";
   }

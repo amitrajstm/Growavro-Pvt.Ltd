@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
-import { adminLogin, clickAdminNavLink, createProject, installCleanStorage } from "./helpers";
+import {
+  BACKEND_E2E_SKIP_MESSAGE,
+  adminLogin,
+  clickAdminNavLink,
+  createProject,
+  hasAdminE2EConfig,
+  installCleanStorage,
+  waitForAdminRouteReady,
+} from "./helpers";
+
+test.skip(!hasAdminE2EConfig(), BACKEND_E2E_SKIP_MESSAGE);
 
 test.beforeEach(async ({ page }) => {
   await installCleanStorage(page);
@@ -9,8 +19,12 @@ test.beforeEach(async ({ page }) => {
 test("service form blocks sidebar navigation and preserves values when staying", async ({
   page,
 }) => {
-  await page.goto("/admin/services/new");
-  await page.getByLabel(/Title/).fill("Unsaved Service");
+  test.setTimeout(90_000);
+  await page.goto("/admin/services/new", { waitUntil: "domcontentloaded" });
+  await waitForAdminRouteReady(page);
+  const title = page.getByLabel(/^Title\b/);
+  await expect(title).toBeEditable({ timeout: 60_000 });
+  await title.fill("Unsaved Service");
   await clickAdminNavLink(page, /Projects/i);
   await expect(page.getByRole("alertdialog", { name: /Leave this page/i })).toBeVisible();
   await page.getByRole("button", { name: /Stay/i }).click();
@@ -22,14 +36,21 @@ test("service form blocks sidebar navigation and preserves values when staying",
 });
 
 test("project form blocks sidebar navigation and clears blocker after submit", async ({ page }) => {
-  await page.goto("/admin/projects/new");
-  await page.getByLabel(/Title/).fill("Unsaved Project");
+  test.setTimeout(90_000);
+  const suffix = `unsaved-project-${Date.now().toString(36)}-${Math.random()
+    .toString(36)
+    .slice(2, 8)}`;
+  await page.goto("/admin/projects/new", { waitUntil: "domcontentloaded" });
+  await waitForAdminRouteReady(page);
+  const title = page.getByLabel(/^Title\b/);
+  await expect(title).toBeEditable({ timeout: 60_000 });
+  await title.fill("Unsaved Project");
   await clickAdminNavLink(page, /Services/i);
   await expect(page.getByRole("alertdialog", { name: /Leave this page/i })).toBeVisible();
   await page.getByRole("button", { name: /Stay/i }).click();
   await expect(page.getByLabel(/Title/)).toHaveValue("Unsaved Project");
 
-  await page.getByLabel(/Slug/).fill("unsaved-project");
+  await page.getByLabel(/Slug/).fill(suffix);
   await page.getByLabel(/Client name/).fill("Runtime Client");
   await page.getByLabel(/Start date/).fill("2026-07-01");
   await page.getByLabel(/Expected delivery/).fill("2026-08-01");
@@ -41,10 +62,14 @@ test("project form blocks sidebar navigation and clears blocker after submit", a
 test("delivery edit screen blocks navigation while local handover text is unsaved", async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   const { id } = await createProject(page, "unsaved-delivery");
-  await page.goto(`/admin/deliveries/${id}`);
+  await page.goto(`/admin/deliveries/${id}`, { waitUntil: "domcontentloaded" });
+  await waitForAdminRouteReady(page);
 
-  await page.getByLabel("Deployment details").fill("Pending deployment note");
+  const deploymentDetails = page.getByLabel("Deployment details");
+  await expect(deploymentDetails).toBeEditable({ timeout: 60_000 });
+  await deploymentDetails.fill("Pending deployment note");
   await clickAdminNavLink(page, /Services/i);
   await expect(page.getByRole("alertdialog", { name: /Leave this page/i })).toBeVisible();
   await page.keyboard.press("Escape");

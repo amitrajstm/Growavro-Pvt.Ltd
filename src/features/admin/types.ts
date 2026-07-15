@@ -257,3 +257,192 @@ export const DEFAULT_MILESTONES: Omit<Milestone, "id">[] = [
     clientVisible: true,
   },
 ];
+
+export type LeadStatus =
+  "new" | "contacted" | "qualified" | "proposal-sent" | "negotiation" | "converted" | "lost";
+
+export type LeadSource = "contact-form" | "quote-form" | "manual" | "referral" | "social" | "other";
+
+export const LEAD_STATUS_LABELS: Record<LeadStatus, string> = {
+  new: "New",
+  contacted: "Contacted",
+  qualified: "Qualified",
+  "proposal-sent": "Proposal sent",
+  negotiation: "Negotiation",
+  converted: "Converted",
+  lost: "Lost",
+};
+
+export const LEAD_SOURCE_LABELS: Record<LeadSource, string> = {
+  "contact-form": "Contact form",
+  "quote-form": "Quote form",
+  manual: "Manual",
+  referral: "Referral",
+  social: "Social",
+  other: "Other",
+};
+
+export interface InternalNoteRecord {
+  id: string;
+  body: string;
+  createdBy?: string;
+  createdAt: string;
+}
+
+export interface LeadRecord {
+  id: string;
+  name: string;
+  company?: string;
+  email: string;
+  phone?: string;
+  country?: string;
+  service?: string;
+  budget?: string;
+  timeline?: string;
+  source: LeadSource;
+  status: LeadStatus;
+  assignedTo?: string;
+  score?: number;
+  tags: string[];
+  notes: InternalNoteRecord[];
+  sourceHistory: {
+    source: LeadSource;
+    sourceId?: string;
+    sourceModel?: string;
+    submittedAt: string;
+  }[];
+  nextFollowUpAt?: string;
+  convertedClientId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type ContactMessageStatus =
+  "new" | "read" | "replied" | "archived" | "spam" | "reviewed" | "contacted" | "closed";
+
+export const CONTACT_MESSAGE_STATUS_LABELS: Record<ContactMessageStatus, string> = {
+  new: "New",
+  read: "Read",
+  replied: "Replied",
+  archived: "Archived",
+  spam: "Spam",
+  reviewed: "Reviewed",
+  contacted: "Contacted",
+  closed: "Closed",
+};
+
+export interface ContactMessageRecord {
+  id: string;
+  userId?: string;
+  name: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  country?: string;
+  service?: string;
+  budget?: string;
+  timeline?: string;
+  message: string;
+  preferredContactMethod?: string;
+  sourceRoute?: string;
+  status: ContactMessageStatus;
+  assignedTo?: string;
+  internalNotes: InternalNoteRecord[];
+  leadId?: string;
+  repliedAt?: string;
+  archivedAt?: string;
+  spamAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type QuoteRequestStatus =
+  | "new"
+  | "reviewing"
+  | "contacted"
+  | "qualified"
+  | "proposal-sent"
+  | "negotiation"
+  | "accepted"
+  | "rejected"
+  | "archived"
+  | "reviewed"
+  | "closed"
+  | "spam";
+
+export const QUOTE_REQUEST_STATUS_LABELS: Record<QuoteRequestStatus, string> = {
+  new: "New",
+  reviewing: "Reviewing",
+  contacted: "Contacted",
+  qualified: "Qualified",
+  "proposal-sent": "Proposal sent",
+  negotiation: "Negotiation",
+  accepted: "Accepted",
+  rejected: "Rejected",
+  archived: "Archived",
+  reviewed: "Reviewed",
+  closed: "Closed",
+  spam: "Spam",
+};
+
+export interface QuoteRequestRecord {
+  id: string;
+  userId?: string;
+  name: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  country?: string;
+  service: string;
+  budget?: string;
+  timeline?: string;
+  message?: string;
+  preferredContactMethod?: string;
+  sourceRoute?: string;
+  status: QuoteRequestStatus;
+  assignedTo?: string;
+  internalNotes: InternalNoteRecord[];
+  leadId?: string;
+  clientId?: string;
+  projectId?: string;
+  estimatedAmount?: number;
+  proposalStatus: "not-started" | "drafting" | "sent" | "accepted" | "rejected";
+  nextFollowUpAt?: string;
+  archivedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type ClientStatus = "prospect" | "active" | "inactive" | "on-hold";
+
+export const CLIENT_STATUS_LABELS: Record<ClientStatus, string> = {
+  prospect: "Prospect",
+  active: "Active",
+  inactive: "Inactive",
+  "on-hold": "On hold",
+};
+
+export interface ClientRecord {
+  id: string;
+  name: string;
+  company?: string;
+  email: string;
+  phone?: string;
+  country?: string;
+  industry?: string;
+  status: ClientStatus;
+  associatedUserId?: string;
+  projects: string[];
+  maintenancePlans: string[];
+  notes: InternalNoteRecord[];
+  billingInformation?: {
+    billingName?: string;
+    billingEmail?: string;
+    address?: string;
+    taxId?: string;
+  };
+  sourceLeadId?: string;
+  archivedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}

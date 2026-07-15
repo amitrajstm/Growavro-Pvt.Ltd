@@ -32,22 +32,95 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as ClientIndexRouteImport } from './routes/client.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as ClientSupportRouteImport } from './routes/client.support'
+import { Route as ClientSecurityRouteImport } from './routes/client.security'
+import { Route as ClientProjectsRouteImport } from './routes/client.projects'
+import { Route as ClientProfileRouteImport } from './routes/client.profile'
+import { Route as ClientPaymentsRouteImport } from './routes/client.payments'
+import { Route as ClientNotificationsRouteImport } from './routes/client.notifications'
+import { Route as ClientMaintenanceRouteImport } from './routes/client.maintenance'
 import { Route as ClientLoginRouteImport } from './routes/client.login'
+import { Route as ClientInvoicesRouteImport } from './routes/client.invoices'
+import { Route as ClientDeliveriesRouteImport } from './routes/client.deliveries'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ApiTrustedBrandsRouteImport } from './routes/api.trusted-brands'
 import { Route as ApiQuoteRouteImport } from './routes/api.quote'
+import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ApiContactRouteImport } from './routes/api.contact'
+import { Route as ApiCapabilitiesRouteImport } from './routes/api.capabilities'
+import { Route as AdminWebsiteSettingsRouteImport } from './routes/admin.website-settings'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as AdminTrustedBrandsRouteImport } from './routes/admin.trusted-brands'
+import { Route as AdminTestimonialsRouteImport } from './routes/admin.testimonials'
+import { Route as AdminTeamRouteImport } from './routes/admin.team'
 import { Route as AdminServicesRouteImport } from './routes/admin.services'
+import { Route as AdminSeoSettingsRouteImport } from './routes/admin.seo-settings'
+import { Route as AdminQuoteRequestsRouteImport } from './routes/admin.quote-requests'
 import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
 import { Route as AdminProfileRouteImport } from './routes/admin.profile'
+import { Route as AdminPaymentsRouteImport } from './routes/admin.payments'
+import { Route as AdminNewsletterRouteImport } from './routes/admin.newsletter'
+import { Route as AdminMediaRouteImport } from './routes/admin.media'
+import { Route as AdminMaintenancePlansRouteImport } from './routes/admin.maintenance-plans'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
+import { Route as AdminInvoicesRouteImport } from './routes/admin.invoices'
+import { Route as AdminEmployeesRouteImport } from './routes/admin.employees'
 import { Route as AdminDeliveriesRouteImport } from './routes/admin.deliveries'
+import { Route as AdminContactMessagesRouteImport } from './routes/admin.contact-messages'
+import { Route as AdminClientsRouteImport } from './routes/admin.clients'
+import { Route as AdminBlogRouteImport } from './routes/admin.blog'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as ClientSupportIndexRouteImport } from './routes/client.support.index'
+import { Route as ClientProjectsIndexRouteImport } from './routes/client.projects.index'
+import { Route as ClientMaintenanceIndexRouteImport } from './routes/client.maintenance.index'
+import { Route as ClientInvoicesIndexRouteImport } from './routes/client.invoices.index'
+import { Route as ClientDeliveriesIndexRouteImport } from './routes/client.deliveries.index'
+import { Route as AdminUsersIndexRouteImport } from './routes/admin.users.index'
+import { Route as AdminTrustedBrandsIndexRouteImport } from './routes/admin.trusted-brands.index'
+import { Route as AdminTestimonialsIndexRouteImport } from './routes/admin.testimonials.index'
+import { Route as AdminTeamIndexRouteImport } from './routes/admin.team.index'
 import { Route as AdminServicesIndexRouteImport } from './routes/admin.services.index'
+import { Route as AdminQuoteRequestsIndexRouteImport } from './routes/admin.quote-requests.index'
 import { Route as AdminProjectsIndexRouteImport } from './routes/admin.projects.index'
+import { Route as AdminPaymentsIndexRouteImport } from './routes/admin.payments.index'
+import { Route as AdminNewsletterIndexRouteImport } from './routes/admin.newsletter.index'
+import { Route as AdminMaintenancePlansIndexRouteImport } from './routes/admin.maintenance-plans.index'
+import { Route as AdminLeadsIndexRouteImport } from './routes/admin.leads.index'
+import { Route as AdminInvoicesIndexRouteImport } from './routes/admin.invoices.index'
+import { Route as AdminEmployeesIndexRouteImport } from './routes/admin.employees.index'
 import { Route as AdminDeliveriesIndexRouteImport } from './routes/admin.deliveries.index'
+import { Route as AdminContactMessagesIndexRouteImport } from './routes/admin.contact-messages.index'
+import { Route as AdminClientsIndexRouteImport } from './routes/admin.clients.index'
+import { Route as AdminBlogIndexRouteImport } from './routes/admin.blog.index'
+import { Route as ClientSupportNewRouteImport } from './routes/client.support.new'
+import { Route as ClientSupportTicketIdRouteImport } from './routes/client.support.$ticketId'
+import { Route as ClientProjectsProjectIdRouteImport } from './routes/client.projects.$projectId'
+import { Route as ClientMaintenancePlanIdRouteImport } from './routes/client.maintenance.$planId'
+import { Route as ClientInvoicesInvoiceIdRouteImport } from './routes/client.invoices.$invoiceId'
+import { Route as ClientDeliveriesDeliveryIdRouteImport } from './routes/client.deliveries.$deliveryId'
+import { Route as ApiNewsletterUnsubscribeRouteImport } from './routes/api.newsletter.unsubscribe'
+import { Route as ApiNewsletterSubscribeRouteImport } from './routes/api.newsletter.subscribe'
+import { Route as ApiJobsRunRouteImport } from './routes/api.jobs.run'
+import { Route as ApiHealthPaymentRouteImport } from './routes/api.health.payment'
+import { Route as ApiHealthMediaRouteImport } from './routes/api.health.media'
+import { Route as ApiHealthEmailRouteImport } from './routes/api.health.email'
+import { Route as ApiHealthDatabaseRouteImport } from './routes/api.health.database'
+import { Route as ApiClientSupportRouteImport } from './routes/api/client/support'
+import { Route as ApiClientSecurityRouteImport } from './routes/api/client/security'
+import { Route as ApiClientProjectsRouteImport } from './routes/api/client/projects'
+import { Route as ApiClientProfileRouteImport } from './routes/api/client/profile'
+import { Route as ApiClientPaymentsRouteImport } from './routes/api/client/payments'
+import { Route as ApiClientNotificationsRouteImport } from './routes/api/client/notifications'
+import { Route as ApiClientMaintenanceRouteImport } from './routes/api/client/maintenance'
+import { Route as ApiClientInvoicesRouteImport } from './routes/api/client/invoices'
+import { Route as ApiClientDeliveriesRouteImport } from './routes/api/client/deliveries'
+import { Route as ApiClientDashboardRouteImport } from './routes/api/client/dashboard'
 import { Route as ApiAuthVerifyEmailRouteImport } from './routes/api.auth.verify-email'
 import { Route as ApiAuthSignupRouteImport } from './routes/api.auth.signup'
 import { Route as ApiAuthResetPasswordRouteImport } from './routes/api.auth.reset-password'
@@ -58,25 +131,147 @@ import { Route as ApiAuthLinkedinRouteImport } from './routes/api.auth.linkedin'
 import { Route as ApiAuthGoogleRouteImport } from './routes/api.auth.google'
 import { Route as ApiAuthForgotPasswordRouteImport } from './routes/api.auth.forgot-password'
 import { Route as ApiAuthCsrfRouteImport } from './routes/api.auth.csrf'
+import { Route as ApiAdminWebsiteSettingsRouteImport } from './routes/api.admin.website-settings'
+import { Route as ApiAdminUsersRouteImport } from './routes/api.admin.users'
+import { Route as ApiAdminTrustedBrandsRouteImport } from './routes/api.admin.trusted-brands'
+import { Route as ApiAdminTestimonialsRouteImport } from './routes/api.admin.testimonials'
+import { Route as ApiAdminTeamRouteImport } from './routes/api.admin.team'
 import { Route as ApiAdminServicesRouteImport } from './routes/api.admin.services'
+import { Route as ApiAdminSeoSettingsRouteImport } from './routes/api.admin.seo-settings'
+import { Route as ApiAdminQuoteRequestsRouteImport } from './routes/api.admin.quote-requests'
 import { Route as ApiAdminProjectsRouteImport } from './routes/api.admin.projects'
+import { Route as ApiAdminPaymentsRouteImport } from './routes/api.admin.payments'
+import { Route as ApiAdminNotificationsRouteImport } from './routes/api.admin.notifications'
+import { Route as ApiAdminMediaRouteImport } from './routes/api.admin.media'
+import { Route as ApiAdminMaintenancePlansRouteImport } from './routes/api.admin.maintenance-plans'
+import { Route as ApiAdminLeadsRouteImport } from './routes/api.admin.leads'
+import { Route as ApiAdminInvoicesRouteImport } from './routes/api.admin.invoices'
+import { Route as ApiAdminEmployeesRouteImport } from './routes/api.admin.employees'
 import { Route as ApiAdminDeliveriesRouteImport } from './routes/api.admin.deliveries'
+import { Route as ApiAdminContentDashboardRouteImport } from './routes/api.admin.content-dashboard'
+import { Route as ApiAdminContactMessagesRouteImport } from './routes/api.admin.contact-messages'
+import { Route as ApiAdminClientsRouteImport } from './routes/api.admin.clients'
+import { Route as ApiAdminBlogRouteImport } from './routes/api.admin.blog'
+import { Route as ApiAdminAnalyticsRouteImport } from './routes/api.admin.analytics'
+import { Route as AdminUsersUserIdRouteImport } from './routes/admin.users.$userId'
+import { Route as AdminTrustedBrandsNewRouteImport } from './routes/admin.trusted-brands.new'
+import { Route as AdminTestimonialsNewRouteImport } from './routes/admin.testimonials.new'
+import { Route as AdminTestimonialsTestimonialIdRouteImport } from './routes/admin.testimonials.$testimonialId'
+import { Route as AdminTeamNewRouteImport } from './routes/admin.team.new'
+import { Route as AdminTeamMemberIdRouteImport } from './routes/admin.team.$memberId'
 import { Route as AdminServicesNewRouteImport } from './routes/admin.services.new'
 import { Route as AdminServicesServiceIdRouteImport } from './routes/admin.services.$serviceId'
+import { Route as AdminQuoteRequestsQuoteIdRouteImport } from './routes/admin.quote-requests.$quoteId'
 import { Route as AdminProjectsNewRouteImport } from './routes/admin.projects.new'
 import { Route as AdminProjectsProjectIdRouteImport } from './routes/admin.projects.$projectId'
+import { Route as AdminPaymentsPaymentIdRouteImport } from './routes/admin.payments.$paymentId'
+import { Route as AdminNewsletterSubscribersRouteImport } from './routes/admin.newsletter.subscribers'
+import { Route as AdminNewsletterCampaignsRouteImport } from './routes/admin.newsletter.campaigns'
+import { Route as AdminMaintenancePlansNewRouteImport } from './routes/admin.maintenance-plans.new'
+import { Route as AdminMaintenancePlansPlanIdRouteImport } from './routes/admin.maintenance-plans.$planId'
+import { Route as AdminLeadsLeadIdRouteImport } from './routes/admin.leads.$leadId'
+import { Route as AdminInvoicesNewRouteImport } from './routes/admin.invoices.new'
+import { Route as AdminInvoicesInvoiceIdRouteImport } from './routes/admin.invoices.$invoiceId'
+import { Route as AdminEmployeesNewRouteImport } from './routes/admin.employees.new'
+import { Route as AdminEmployeesEmployeeIdRouteImport } from './routes/admin.employees.$employeeId'
 import { Route as AdminDeliveriesProjectIdRouteImport } from './routes/admin.deliveries.$projectId'
+import { Route as AdminContactMessagesMessageIdRouteImport } from './routes/admin.contact-messages.$messageId'
+import { Route as AdminClientsClientIdRouteImport } from './routes/admin.clients.$clientId'
+import { Route as AdminBlogTagsRouteImport } from './routes/admin.blog.tags'
+import { Route as AdminBlogNewRouteImport } from './routes/admin.blog.new'
+import { Route as AdminBlogCategoriesRouteImport } from './routes/admin.blog.categories'
+import { Route as AdminBlogAuthorsRouteImport } from './routes/admin.blog.authors'
+import { Route as AdminBlogPostIdRouteImport } from './routes/admin.blog.$postId'
+import { Route as AdminNewsletterSubscribersIndexRouteImport } from './routes/admin.newsletter.subscribers.index'
+import { Route as AdminNewsletterCampaignsIndexRouteImport } from './routes/admin.newsletter.campaigns.index'
+import { Route as ApiPaymentsRazorpayWebhookRouteImport } from './routes/api.payments.razorpay.webhook'
+import { Route as ApiClientSupportTicketIdRouteImport } from './routes/api/client/support/$ticketId'
+import { Route as ApiClientSecuritySessionsRouteImport } from './routes/api/client/security/sessions'
+import { Route as ApiClientSecurityPasswordRouteImport } from './routes/api/client/security/password'
+import { Route as ApiClientSecurityAccountDeletionRouteImport } from './routes/api/client/security/account-deletion'
+import { Route as ApiClientProjectsProjectIdRouteImport } from './routes/api/client/projects/$projectId'
+import { Route as ApiClientPaymentsVerifyRouteImport } from './routes/api/client/payments/verify'
+import { Route as ApiClientPaymentsOrdersRouteImport } from './routes/api/client/payments/orders'
+import { Route as ApiClientNotificationsMarkAllRouteImport } from './routes/api/client/notifications/mark-all'
+import { Route as ApiClientNotificationsNotificationIdRouteImport } from './routes/api/client/notifications/$notificationId'
+import { Route as ApiClientMaintenancePlanIdRouteImport } from './routes/api/client/maintenance/$planId'
+import { Route as ApiClientInvoicesInvoiceIdRouteImport } from './routes/api/client/invoices/$invoiceId'
+import { Route as ApiClientDeliveriesDeliveryIdRouteImport } from './routes/api/client/deliveries/$deliveryId'
 import { Route as ApiAuthLinkedinCallbackRouteImport } from './routes/api.auth.linkedin.callback'
 import { Route as ApiAuthGoogleCallbackRouteImport } from './routes/api.auth.google.callback'
+import { Route as ApiAdminUsersUserIdRouteImport } from './routes/api.admin.users.$userId'
+import { Route as ApiAdminTrustedBrandsBulkRouteImport } from './routes/api.admin.trusted-brands.bulk'
+import { Route as ApiAdminTrustedBrandsBrandIdRouteImport } from './routes/api.admin.trusted-brands.$brandId'
+import { Route as ApiAdminTestimonialsBulkRouteImport } from './routes/api.admin.testimonials.bulk'
+import { Route as ApiAdminTestimonialsTestimonialIdRouteImport } from './routes/api.admin.testimonials.$testimonialId'
+import { Route as ApiAdminTeamBulkRouteImport } from './routes/api.admin.team.bulk'
+import { Route as ApiAdminTeamMemberIdRouteImport } from './routes/api.admin.team.$memberId'
 import { Route as ApiAdminServicesBulkRouteImport } from './routes/api.admin.services.bulk'
 import { Route as ApiAdminServicesServiceIdRouteImport } from './routes/api.admin.services.$serviceId'
+import { Route as ApiAdminQuoteRequestsBulkRouteImport } from './routes/api.admin.quote-requests.bulk'
+import { Route as ApiAdminQuoteRequestsQuoteIdRouteImport } from './routes/api.admin.quote-requests.$quoteId'
 import { Route as ApiAdminProjectsBulkRouteImport } from './routes/api.admin.projects.bulk'
 import { Route as ApiAdminProjectsProjectIdRouteImport } from './routes/api.admin.projects.$projectId'
+import { Route as ApiAdminPaymentsPaymentIdRouteImport } from './routes/api.admin.payments.$paymentId'
+import { Route as ApiAdminNotificationsMarkAllRouteImport } from './routes/api.admin.notifications.mark-all'
+import { Route as ApiAdminNotificationsNotificationIdRouteImport } from './routes/api.admin.notifications.$notificationId'
+import { Route as ApiAdminNewsletterSubscribersRouteImport } from './routes/api.admin.newsletter.subscribers'
+import { Route as ApiAdminNewsletterCampaignsRouteImport } from './routes/api.admin.newsletter.campaigns'
+import { Route as ApiAdminMediaStorageHealthRouteImport } from './routes/api.admin.media.storage-health'
+import { Route as ApiAdminMediaBulkRouteImport } from './routes/api.admin.media.bulk'
+import { Route as ApiAdminMediaAssetIdRouteImport } from './routes/api.admin.media.$assetId'
+import { Route as ApiAdminMaintenancePlansPlanIdRouteImport } from './routes/api.admin.maintenance-plans.$planId'
+import { Route as ApiAdminLeadsBulkRouteImport } from './routes/api.admin.leads.bulk'
+import { Route as ApiAdminLeadsLeadIdRouteImport } from './routes/api.admin.leads.$leadId'
+import { Route as ApiAdminInvoicesInvoiceIdRouteImport } from './routes/api.admin.invoices.$invoiceId'
+import { Route as ApiAdminEmployeesEmployeeIdRouteImport } from './routes/api.admin.employees.$employeeId'
 import { Route as ApiAdminDeliveriesProjectIdRouteImport } from './routes/api.admin.deliveries.$projectId'
+import { Route as ApiAdminContactMessagesBulkRouteImport } from './routes/api.admin.contact-messages.bulk'
+import { Route as ApiAdminContactMessagesMessageIdRouteImport } from './routes/api.admin.contact-messages.$messageId'
+import { Route as ApiAdminClientsClientIdRouteImport } from './routes/api.admin.clients.$clientId'
+import { Route as ApiAdminBlogTagsRouteImport } from './routes/api.admin.blog.tags'
+import { Route as ApiAdminBlogCategoriesRouteImport } from './routes/api.admin.blog.categories'
+import { Route as ApiAdminBlogBulkRouteImport } from './routes/api.admin.blog.bulk'
+import { Route as ApiAdminBlogAuthorsRouteImport } from './routes/api.admin.blog.authors'
+import { Route as ApiAdminBlogPostIdRouteImport } from './routes/api.admin.blog.$postId'
+import { Route as AdminTrustedBrandsBrandIdEditRouteImport } from './routes/admin.trusted-brands.$brandId.edit'
+import { Route as AdminTestimonialsTestimonialIdEditRouteImport } from './routes/admin.testimonials.$testimonialId.edit'
+import { Route as AdminTeamMemberIdEditRouteImport } from './routes/admin.team.$memberId.edit'
 import { Route as AdminServicesServiceIdEditRouteImport } from './routes/admin.services.$serviceId.edit'
 import { Route as AdminProjectsProjectIdEditRouteImport } from './routes/admin.projects.$projectId.edit'
+import { Route as AdminNewsletterSubscribersSubscriberIdRouteImport } from './routes/admin.newsletter.subscribers.$subscriberId'
+import { Route as AdminNewsletterCampaignsNewRouteImport } from './routes/admin.newsletter.campaigns.new'
+import { Route as AdminNewsletterCampaignsCampaignIdRouteImport } from './routes/admin.newsletter.campaigns.$campaignId'
+import { Route as AdminMaintenancePlansPlanIdEditRouteImport } from './routes/admin.maintenance-plans.$planId.edit'
+import { Route as AdminInvoicesInvoiceIdEditRouteImport } from './routes/admin.invoices.$invoiceId.edit'
+import { Route as AdminEmployeesEmployeeIdEditRouteImport } from './routes/admin.employees.$employeeId.edit'
+import { Route as AdminBlogPostIdEditRouteImport } from './routes/admin.blog.$postId.edit'
+import { Route as ApiClientMaintenancePlanIdRequestRouteImport } from './routes/api/client/maintenance/$planId/request'
+import { Route as ApiClientInvoicesInvoiceIdPrintRouteImport } from './routes/api/client/invoices/$invoiceId/print'
+import { Route as ApiClientDeliveriesDeliveryIdRevisionsRouteImport } from './routes/api/client/deliveries/$deliveryId/revisions'
+import { Route as ApiClientDeliveriesDeliveryIdApprovalRouteImport } from './routes/api/client/deliveries/$deliveryId/approval'
+import { Route as ApiAdminUsersUserIdSessionsRouteImport } from './routes/api.admin.users.$userId.sessions'
 import { Route as ApiAdminServicesServiceIdDuplicateRouteImport } from './routes/api.admin.services.$serviceId.duplicate'
+import { Route as ApiAdminQuoteRequestsQuoteIdNotesRouteImport } from './routes/api.admin.quote-requests.$quoteId.notes'
+import { Route as ApiAdminQuoteRequestsQuoteIdConvertClientRouteImport } from './routes/api.admin.quote-requests.$quoteId.convert-client'
+import { Route as ApiAdminQuoteRequestsQuoteIdConvertRouteImport } from './routes/api.admin.quote-requests.$quoteId.convert'
 import { Route as ApiAdminProjectsProjectIdDuplicateRouteImport } from './routes/api.admin.projects.$projectId.duplicate'
+import { Route as ApiAdminNewsletterSubscribersBulkRouteImport } from './routes/api.admin.newsletter.subscribers.bulk'
+import { Route as ApiAdminNewsletterSubscribersSubscriberIdRouteImport } from './routes/api.admin.newsletter.subscribers.$subscriberId'
+import { Route as ApiAdminNewsletterCampaignsCampaignIdRouteImport } from './routes/api.admin.newsletter.campaigns.$campaignId'
+import { Route as ApiAdminLeadsLeadIdNotesRouteImport } from './routes/api.admin.leads.$leadId.notes'
+import { Route as ApiAdminLeadsLeadIdConvertRouteImport } from './routes/api.admin.leads.$leadId.convert'
+import { Route as ApiAdminInvoicesInvoiceIdPrintRouteImport } from './routes/api.admin.invoices.$invoiceId.print'
+import { Route as ApiAdminEmployeesPresetsPresetRouteImport } from './routes/api.admin.employees.presets.$preset'
+import { Route as ApiAdminContactMessagesMessageIdNotesRouteImport } from './routes/api.admin.contact-messages.$messageId.notes'
+import { Route as ApiAdminContactMessagesMessageIdConvertRouteImport } from './routes/api.admin.contact-messages.$messageId.convert'
+import { Route as ApiAdminBlogTagsMergeRouteImport } from './routes/api.admin.blog.tags.merge'
+import { Route as ApiAdminBlogTagsTagIdRouteImport } from './routes/api.admin.blog.tags.$tagId'
+import { Route as ApiAdminBlogCategoriesCategoryIdRouteImport } from './routes/api.admin.blog.categories.$categoryId'
+import { Route as ApiAdminBlogAuthorsAuthorIdRouteImport } from './routes/api.admin.blog.authors.$authorId'
+import { Route as ApiAdminBlogPostIdDuplicateRouteImport } from './routes/api.admin.blog.$postId.duplicate'
+import { Route as AdminNewsletterCampaignsCampaignIdEditRouteImport } from './routes/admin.newsletter.campaigns.$campaignId.edit'
+import { Route as ApiAdminNewsletterCampaignsCampaignIdActionRouteImport } from './routes/api.admin.newsletter.campaigns.$campaignId.action'
 
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
@@ -193,6 +388,11 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const ClientIndexRoute = ClientIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientRoute,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -213,9 +413,54 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const ClientSupportRoute = ClientSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientSecurityRoute = ClientSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientProjectsRoute = ClientProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientProfileRoute = ClientProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientPaymentsRoute = ClientPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientNotificationsRoute = ClientNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientMaintenanceRoute = ClientMaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => ClientRoute,
+} as any)
 const ClientLoginRoute = ClientLoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientInvoicesRoute = ClientInvoicesRouteImport.update({
+  id: '/invoices',
+  path: '/invoices',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientDeliveriesRoute = ClientDeliveriesRouteImport.update({
+  id: '/deliveries',
+  path: '/deliveries',
   getParentRoute: () => ClientRoute,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
@@ -223,9 +468,19 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const ApiTrustedBrandsRoute = ApiTrustedBrandsRouteImport.update({
+  id: '/api/trusted-brands',
+  path: '/api/trusted-brands',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiQuoteRoute = ApiQuoteRouteImport.update({
   id: '/api/quote',
   path: '/api/quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiContactRoute = ApiContactRouteImport.update({
@@ -233,9 +488,49 @@ const ApiContactRoute = ApiContactRouteImport.update({
   path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCapabilitiesRoute = ApiCapabilitiesRouteImport.update({
+  id: '/api/capabilities',
+  path: '/api/capabilities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminWebsiteSettingsRoute = AdminWebsiteSettingsRouteImport.update({
+  id: '/website-settings',
+  path: '/website-settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTrustedBrandsRoute = AdminTrustedBrandsRouteImport.update({
+  id: '/trusted-brands',
+  path: '/trusted-brands',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTestimonialsRoute = AdminTestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTeamRoute = AdminTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminServicesRoute = AdminServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSeoSettingsRoute = AdminSeoSettingsRouteImport.update({
+  id: '/seo-settings',
+  path: '/seo-settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminQuoteRequestsRoute = AdminQuoteRequestsRouteImport.update({
+  id: '/quote-requests',
+  path: '/quote-requests',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminProjectsRoute = AdminProjectsRouteImport.update({
@@ -248,9 +543,44 @@ const AdminProfileRoute = AdminProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNewsletterRoute = AdminNewsletterRouteImport.update({
+  id: '/newsletter',
+  path: '/newsletter',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMaintenancePlansRoute = AdminMaintenancePlansRouteImport.update({
+  id: '/maintenance-plans',
+  path: '/maintenance-plans',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeadsRoute = AdminLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminInvoicesRoute = AdminInvoicesRouteImport.update({
+  id: '/invoices',
+  path: '/invoices',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEmployeesRoute = AdminEmployeesRouteImport.update({
+  id: '/employees',
+  path: '/employees',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminDeliveriesRoute = AdminDeliveriesRouteImport.update({
@@ -258,20 +588,254 @@ const AdminDeliveriesRoute = AdminDeliveriesRouteImport.update({
   path: '/deliveries',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminContactMessagesRoute = AdminContactMessagesRouteImport.update({
+  id: '/contact-messages',
+  path: '/contact-messages',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminClientsRoute = AdminClientsRouteImport.update({
+  id: '/clients',
+  path: '/clients',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBlogRoute = AdminBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ClientSupportIndexRoute = ClientSupportIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientSupportRoute,
+} as any)
+const ClientProjectsIndexRoute = ClientProjectsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientProjectsRoute,
+} as any)
+const ClientMaintenanceIndexRoute = ClientMaintenanceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientMaintenanceRoute,
+} as any)
+const ClientInvoicesIndexRoute = ClientInvoicesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientInvoicesRoute,
+} as any)
+const ClientDeliveriesIndexRoute = ClientDeliveriesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientDeliveriesRoute,
+} as any)
+const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminUsersRoute,
+} as any)
+const AdminTrustedBrandsIndexRoute = AdminTrustedBrandsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminTrustedBrandsRoute,
+} as any)
+const AdminTestimonialsIndexRoute = AdminTestimonialsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminTestimonialsRoute,
+} as any)
+const AdminTeamIndexRoute = AdminTeamIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminTeamRoute,
+} as any)
 const AdminServicesIndexRoute = AdminServicesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminServicesRoute,
+} as any)
+const AdminQuoteRequestsIndexRoute = AdminQuoteRequestsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminQuoteRequestsRoute,
 } as any)
 const AdminProjectsIndexRoute = AdminProjectsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminProjectsRoute,
 } as any)
+const AdminPaymentsIndexRoute = AdminPaymentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminPaymentsRoute,
+} as any)
+const AdminNewsletterIndexRoute = AdminNewsletterIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminNewsletterRoute,
+} as any)
+const AdminMaintenancePlansIndexRoute =
+  AdminMaintenancePlansIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminMaintenancePlansRoute,
+  } as any)
+const AdminLeadsIndexRoute = AdminLeadsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLeadsRoute,
+} as any)
+const AdminInvoicesIndexRoute = AdminInvoicesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminInvoicesRoute,
+} as any)
+const AdminEmployeesIndexRoute = AdminEmployeesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminEmployeesRoute,
+} as any)
 const AdminDeliveriesIndexRoute = AdminDeliveriesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminDeliveriesRoute,
+} as any)
+const AdminContactMessagesIndexRoute =
+  AdminContactMessagesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminContactMessagesRoute,
+  } as any)
+const AdminClientsIndexRoute = AdminClientsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminClientsRoute,
+} as any)
+const AdminBlogIndexRoute = AdminBlogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminBlogRoute,
+} as any)
+const ClientSupportNewRoute = ClientSupportNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => ClientSupportRoute,
+} as any)
+const ClientSupportTicketIdRoute = ClientSupportTicketIdRouteImport.update({
+  id: '/$ticketId',
+  path: '/$ticketId',
+  getParentRoute: () => ClientSupportRoute,
+} as any)
+const ClientProjectsProjectIdRoute = ClientProjectsProjectIdRouteImport.update({
+  id: '/$projectId',
+  path: '/$projectId',
+  getParentRoute: () => ClientProjectsRoute,
+} as any)
+const ClientMaintenancePlanIdRoute = ClientMaintenancePlanIdRouteImport.update({
+  id: '/$planId',
+  path: '/$planId',
+  getParentRoute: () => ClientMaintenanceRoute,
+} as any)
+const ClientInvoicesInvoiceIdRoute = ClientInvoicesInvoiceIdRouteImport.update({
+  id: '/$invoiceId',
+  path: '/$invoiceId',
+  getParentRoute: () => ClientInvoicesRoute,
+} as any)
+const ClientDeliveriesDeliveryIdRoute =
+  ClientDeliveriesDeliveryIdRouteImport.update({
+    id: '/$deliveryId',
+    path: '/$deliveryId',
+    getParentRoute: () => ClientDeliveriesRoute,
+  } as any)
+const ApiNewsletterUnsubscribeRoute =
+  ApiNewsletterUnsubscribeRouteImport.update({
+    id: '/api/newsletter/unsubscribe',
+    path: '/api/newsletter/unsubscribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiNewsletterSubscribeRoute = ApiNewsletterSubscribeRouteImport.update({
+  id: '/api/newsletter/subscribe',
+  path: '/api/newsletter/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiJobsRunRoute = ApiJobsRunRouteImport.update({
+  id: '/api/jobs/run',
+  path: '/api/jobs/run',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHealthPaymentRoute = ApiHealthPaymentRouteImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => ApiHealthRoute,
+} as any)
+const ApiHealthMediaRoute = ApiHealthMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => ApiHealthRoute,
+} as any)
+const ApiHealthEmailRoute = ApiHealthEmailRouteImport.update({
+  id: '/email',
+  path: '/email',
+  getParentRoute: () => ApiHealthRoute,
+} as any)
+const ApiHealthDatabaseRoute = ApiHealthDatabaseRouteImport.update({
+  id: '/database',
+  path: '/database',
+  getParentRoute: () => ApiHealthRoute,
+} as any)
+const ApiClientSupportRoute = ApiClientSupportRouteImport.update({
+  id: '/api/client/support',
+  path: '/api/client/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientSecurityRoute = ApiClientSecurityRouteImport.update({
+  id: '/api/client/security',
+  path: '/api/client/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientProjectsRoute = ApiClientProjectsRouteImport.update({
+  id: '/api/client/projects',
+  path: '/api/client/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientProfileRoute = ApiClientProfileRouteImport.update({
+  id: '/api/client/profile',
+  path: '/api/client/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientPaymentsRoute = ApiClientPaymentsRouteImport.update({
+  id: '/api/client/payments',
+  path: '/api/client/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientNotificationsRoute = ApiClientNotificationsRouteImport.update({
+  id: '/api/client/notifications',
+  path: '/api/client/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientMaintenanceRoute = ApiClientMaintenanceRouteImport.update({
+  id: '/api/client/maintenance',
+  path: '/api/client/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientInvoicesRoute = ApiClientInvoicesRouteImport.update({
+  id: '/api/client/invoices',
+  path: '/api/client/invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientDeliveriesRoute = ApiClientDeliveriesRouteImport.update({
+  id: '/api/client/deliveries',
+  path: '/api/client/deliveries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClientDashboardRoute = ApiClientDashboardRouteImport.update({
+  id: '/api/client/dashboard',
+  path: '/api/client/dashboard',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthVerifyEmailRoute = ApiAuthVerifyEmailRouteImport.update({
   id: '/api/auth/verify-email',
@@ -323,9 +887,44 @@ const ApiAuthCsrfRoute = ApiAuthCsrfRouteImport.update({
   path: '/api/auth/csrf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminWebsiteSettingsRoute = ApiAdminWebsiteSettingsRouteImport.update({
+  id: '/api/admin/website-settings',
+  path: '/api/admin/website-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminUsersRoute = ApiAdminUsersRouteImport.update({
+  id: '/api/admin/users',
+  path: '/api/admin/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminTrustedBrandsRoute = ApiAdminTrustedBrandsRouteImport.update({
+  id: '/api/admin/trusted-brands',
+  path: '/api/admin/trusted-brands',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminTestimonialsRoute = ApiAdminTestimonialsRouteImport.update({
+  id: '/api/admin/testimonials',
+  path: '/api/admin/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminTeamRoute = ApiAdminTeamRouteImport.update({
+  id: '/api/admin/team',
+  path: '/api/admin/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminServicesRoute = ApiAdminServicesRouteImport.update({
   id: '/api/admin/services',
   path: '/api/admin/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminSeoSettingsRoute = ApiAdminSeoSettingsRouteImport.update({
+  id: '/api/admin/seo-settings',
+  path: '/api/admin/seo-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminQuoteRequestsRoute = ApiAdminQuoteRequestsRouteImport.update({
+  id: '/api/admin/quote-requests',
+  path: '/api/admin/quote-requests',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminProjectsRoute = ApiAdminProjectsRouteImport.update({
@@ -333,10 +932,103 @@ const ApiAdminProjectsRoute = ApiAdminProjectsRouteImport.update({
   path: '/api/admin/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminPaymentsRoute = ApiAdminPaymentsRouteImport.update({
+  id: '/api/admin/payments',
+  path: '/api/admin/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminNotificationsRoute = ApiAdminNotificationsRouteImport.update({
+  id: '/api/admin/notifications',
+  path: '/api/admin/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminMediaRoute = ApiAdminMediaRouteImport.update({
+  id: '/api/admin/media',
+  path: '/api/admin/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminMaintenancePlansRoute =
+  ApiAdminMaintenancePlansRouteImport.update({
+    id: '/api/admin/maintenance-plans',
+    path: '/api/admin/maintenance-plans',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminLeadsRoute = ApiAdminLeadsRouteImport.update({
+  id: '/api/admin/leads',
+  path: '/api/admin/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminInvoicesRoute = ApiAdminInvoicesRouteImport.update({
+  id: '/api/admin/invoices',
+  path: '/api/admin/invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminEmployeesRoute = ApiAdminEmployeesRouteImport.update({
+  id: '/api/admin/employees',
+  path: '/api/admin/employees',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminDeliveriesRoute = ApiAdminDeliveriesRouteImport.update({
   id: '/api/admin/deliveries',
   path: '/api/admin/deliveries',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminContentDashboardRoute =
+  ApiAdminContentDashboardRouteImport.update({
+    id: '/api/admin/content-dashboard',
+    path: '/api/admin/content-dashboard',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminContactMessagesRoute = ApiAdminContactMessagesRouteImport.update({
+  id: '/api/admin/contact-messages',
+  path: '/api/admin/contact-messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminClientsRoute = ApiAdminClientsRouteImport.update({
+  id: '/api/admin/clients',
+  path: '/api/admin/clients',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminBlogRoute = ApiAdminBlogRouteImport.update({
+  id: '/api/admin/blog',
+  path: '/api/admin/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminAnalyticsRoute = ApiAdminAnalyticsRouteImport.update({
+  id: '/api/admin/analytics',
+  path: '/api/admin/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => AdminUsersRoute,
+} as any)
+const AdminTrustedBrandsNewRoute = AdminTrustedBrandsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminTrustedBrandsRoute,
+} as any)
+const AdminTestimonialsNewRoute = AdminTestimonialsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminTestimonialsRoute,
+} as any)
+const AdminTestimonialsTestimonialIdRoute =
+  AdminTestimonialsTestimonialIdRouteImport.update({
+    id: '/$testimonialId',
+    path: '/$testimonialId',
+    getParentRoute: () => AdminTestimonialsRoute,
+  } as any)
+const AdminTeamNewRoute = AdminTeamNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminTeamRoute,
+} as any)
+const AdminTeamMemberIdRoute = AdminTeamMemberIdRouteImport.update({
+  id: '/$memberId',
+  path: '/$memberId',
+  getParentRoute: () => AdminTeamRoute,
 } as any)
 const AdminServicesNewRoute = AdminServicesNewRouteImport.update({
   id: '/new',
@@ -348,6 +1040,12 @@ const AdminServicesServiceIdRoute = AdminServicesServiceIdRouteImport.update({
   path: '/$serviceId',
   getParentRoute: () => AdminServicesRoute,
 } as any)
+const AdminQuoteRequestsQuoteIdRoute =
+  AdminQuoteRequestsQuoteIdRouteImport.update({
+    id: '/$quoteId',
+    path: '/$quoteId',
+    getParentRoute: () => AdminQuoteRequestsRoute,
+  } as any)
 const AdminProjectsNewRoute = AdminProjectsNewRouteImport.update({
   id: '/new',
   path: '/new',
@@ -358,11 +1056,190 @@ const AdminProjectsProjectIdRoute = AdminProjectsProjectIdRouteImport.update({
   path: '/$projectId',
   getParentRoute: () => AdminProjectsRoute,
 } as any)
+const AdminPaymentsPaymentIdRoute = AdminPaymentsPaymentIdRouteImport.update({
+  id: '/$paymentId',
+  path: '/$paymentId',
+  getParentRoute: () => AdminPaymentsRoute,
+} as any)
+const AdminNewsletterSubscribersRoute =
+  AdminNewsletterSubscribersRouteImport.update({
+    id: '/subscribers',
+    path: '/subscribers',
+    getParentRoute: () => AdminNewsletterRoute,
+  } as any)
+const AdminNewsletterCampaignsRoute =
+  AdminNewsletterCampaignsRouteImport.update({
+    id: '/campaigns',
+    path: '/campaigns',
+    getParentRoute: () => AdminNewsletterRoute,
+  } as any)
+const AdminMaintenancePlansNewRoute =
+  AdminMaintenancePlansNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AdminMaintenancePlansRoute,
+  } as any)
+const AdminMaintenancePlansPlanIdRoute =
+  AdminMaintenancePlansPlanIdRouteImport.update({
+    id: '/$planId',
+    path: '/$planId',
+    getParentRoute: () => AdminMaintenancePlansRoute,
+  } as any)
+const AdminLeadsLeadIdRoute = AdminLeadsLeadIdRouteImport.update({
+  id: '/$leadId',
+  path: '/$leadId',
+  getParentRoute: () => AdminLeadsRoute,
+} as any)
+const AdminInvoicesNewRoute = AdminInvoicesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminInvoicesRoute,
+} as any)
+const AdminInvoicesInvoiceIdRoute = AdminInvoicesInvoiceIdRouteImport.update({
+  id: '/$invoiceId',
+  path: '/$invoiceId',
+  getParentRoute: () => AdminInvoicesRoute,
+} as any)
+const AdminEmployeesNewRoute = AdminEmployeesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminEmployeesRoute,
+} as any)
+const AdminEmployeesEmployeeIdRoute =
+  AdminEmployeesEmployeeIdRouteImport.update({
+    id: '/$employeeId',
+    path: '/$employeeId',
+    getParentRoute: () => AdminEmployeesRoute,
+  } as any)
 const AdminDeliveriesProjectIdRoute =
   AdminDeliveriesProjectIdRouteImport.update({
     id: '/$projectId',
     path: '/$projectId',
     getParentRoute: () => AdminDeliveriesRoute,
+  } as any)
+const AdminContactMessagesMessageIdRoute =
+  AdminContactMessagesMessageIdRouteImport.update({
+    id: '/$messageId',
+    path: '/$messageId',
+    getParentRoute: () => AdminContactMessagesRoute,
+  } as any)
+const AdminClientsClientIdRoute = AdminClientsClientIdRouteImport.update({
+  id: '/$clientId',
+  path: '/$clientId',
+  getParentRoute: () => AdminClientsRoute,
+} as any)
+const AdminBlogTagsRoute = AdminBlogTagsRouteImport.update({
+  id: '/tags',
+  path: '/tags',
+  getParentRoute: () => AdminBlogRoute,
+} as any)
+const AdminBlogNewRoute = AdminBlogNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminBlogRoute,
+} as any)
+const AdminBlogCategoriesRoute = AdminBlogCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AdminBlogRoute,
+} as any)
+const AdminBlogAuthorsRoute = AdminBlogAuthorsRouteImport.update({
+  id: '/authors',
+  path: '/authors',
+  getParentRoute: () => AdminBlogRoute,
+} as any)
+const AdminBlogPostIdRoute = AdminBlogPostIdRouteImport.update({
+  id: '/$postId',
+  path: '/$postId',
+  getParentRoute: () => AdminBlogRoute,
+} as any)
+const AdminNewsletterSubscribersIndexRoute =
+  AdminNewsletterSubscribersIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminNewsletterSubscribersRoute,
+  } as any)
+const AdminNewsletterCampaignsIndexRoute =
+  AdminNewsletterCampaignsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminNewsletterCampaignsRoute,
+  } as any)
+const ApiPaymentsRazorpayWebhookRoute =
+  ApiPaymentsRazorpayWebhookRouteImport.update({
+    id: '/api/payments/razorpay/webhook',
+    path: '/api/payments/razorpay/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiClientSupportTicketIdRoute =
+  ApiClientSupportTicketIdRouteImport.update({
+    id: '/$ticketId',
+    path: '/$ticketId',
+    getParentRoute: () => ApiClientSupportRoute,
+  } as any)
+const ApiClientSecuritySessionsRoute =
+  ApiClientSecuritySessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => ApiClientSecurityRoute,
+  } as any)
+const ApiClientSecurityPasswordRoute =
+  ApiClientSecurityPasswordRouteImport.update({
+    id: '/password',
+    path: '/password',
+    getParentRoute: () => ApiClientSecurityRoute,
+  } as any)
+const ApiClientSecurityAccountDeletionRoute =
+  ApiClientSecurityAccountDeletionRouteImport.update({
+    id: '/account-deletion',
+    path: '/account-deletion',
+    getParentRoute: () => ApiClientSecurityRoute,
+  } as any)
+const ApiClientProjectsProjectIdRoute =
+  ApiClientProjectsProjectIdRouteImport.update({
+    id: '/$projectId',
+    path: '/$projectId',
+    getParentRoute: () => ApiClientProjectsRoute,
+  } as any)
+const ApiClientPaymentsVerifyRoute = ApiClientPaymentsVerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => ApiClientPaymentsRoute,
+} as any)
+const ApiClientPaymentsOrdersRoute = ApiClientPaymentsOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => ApiClientPaymentsRoute,
+} as any)
+const ApiClientNotificationsMarkAllRoute =
+  ApiClientNotificationsMarkAllRouteImport.update({
+    id: '/mark-all',
+    path: '/mark-all',
+    getParentRoute: () => ApiClientNotificationsRoute,
+  } as any)
+const ApiClientNotificationsNotificationIdRoute =
+  ApiClientNotificationsNotificationIdRouteImport.update({
+    id: '/$notificationId',
+    path: '/$notificationId',
+    getParentRoute: () => ApiClientNotificationsRoute,
+  } as any)
+const ApiClientMaintenancePlanIdRoute =
+  ApiClientMaintenancePlanIdRouteImport.update({
+    id: '/$planId',
+    path: '/$planId',
+    getParentRoute: () => ApiClientMaintenanceRoute,
+  } as any)
+const ApiClientInvoicesInvoiceIdRoute =
+  ApiClientInvoicesInvoiceIdRouteImport.update({
+    id: '/$invoiceId',
+    path: '/$invoiceId',
+    getParentRoute: () => ApiClientInvoicesRoute,
+  } as any)
+const ApiClientDeliveriesDeliveryIdRoute =
+  ApiClientDeliveriesDeliveryIdRouteImport.update({
+    id: '/$deliveryId',
+    path: '/$deliveryId',
+    getParentRoute: () => ApiClientDeliveriesRoute,
   } as any)
 const ApiAuthLinkedinCallbackRoute = ApiAuthLinkedinCallbackRouteImport.update({
   id: '/callback',
@@ -373,6 +1250,45 @@ const ApiAuthGoogleCallbackRoute = ApiAuthGoogleCallbackRouteImport.update({
   id: '/callback',
   path: '/callback',
   getParentRoute: () => ApiAuthGoogleRoute,
+} as any)
+const ApiAdminUsersUserIdRoute = ApiAdminUsersUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => ApiAdminUsersRoute,
+} as any)
+const ApiAdminTrustedBrandsBulkRoute =
+  ApiAdminTrustedBrandsBulkRouteImport.update({
+    id: '/bulk',
+    path: '/bulk',
+    getParentRoute: () => ApiAdminTrustedBrandsRoute,
+  } as any)
+const ApiAdminTrustedBrandsBrandIdRoute =
+  ApiAdminTrustedBrandsBrandIdRouteImport.update({
+    id: '/$brandId',
+    path: '/$brandId',
+    getParentRoute: () => ApiAdminTrustedBrandsRoute,
+  } as any)
+const ApiAdminTestimonialsBulkRoute =
+  ApiAdminTestimonialsBulkRouteImport.update({
+    id: '/bulk',
+    path: '/bulk',
+    getParentRoute: () => ApiAdminTestimonialsRoute,
+  } as any)
+const ApiAdminTestimonialsTestimonialIdRoute =
+  ApiAdminTestimonialsTestimonialIdRouteImport.update({
+    id: '/$testimonialId',
+    path: '/$testimonialId',
+    getParentRoute: () => ApiAdminTestimonialsRoute,
+  } as any)
+const ApiAdminTeamBulkRoute = ApiAdminTeamBulkRouteImport.update({
+  id: '/bulk',
+  path: '/bulk',
+  getParentRoute: () => ApiAdminTeamRoute,
+} as any)
+const ApiAdminTeamMemberIdRoute = ApiAdminTeamMemberIdRouteImport.update({
+  id: '/$memberId',
+  path: '/$memberId',
+  getParentRoute: () => ApiAdminTeamRoute,
 } as any)
 const ApiAdminServicesBulkRoute = ApiAdminServicesBulkRouteImport.update({
   id: '/bulk',
@@ -385,6 +1301,18 @@ const ApiAdminServicesServiceIdRoute =
     path: '/$serviceId',
     getParentRoute: () => ApiAdminServicesRoute,
   } as any)
+const ApiAdminQuoteRequestsBulkRoute =
+  ApiAdminQuoteRequestsBulkRouteImport.update({
+    id: '/bulk',
+    path: '/bulk',
+    getParentRoute: () => ApiAdminQuoteRequestsRoute,
+  } as any)
+const ApiAdminQuoteRequestsQuoteIdRoute =
+  ApiAdminQuoteRequestsQuoteIdRouteImport.update({
+    id: '/$quoteId',
+    path: '/$quoteId',
+    getParentRoute: () => ApiAdminQuoteRequestsRoute,
+  } as any)
 const ApiAdminProjectsBulkRoute = ApiAdminProjectsBulkRouteImport.update({
   id: '/bulk',
   path: '/bulk',
@@ -396,12 +1324,145 @@ const ApiAdminProjectsProjectIdRoute =
     path: '/$projectId',
     getParentRoute: () => ApiAdminProjectsRoute,
   } as any)
+const ApiAdminPaymentsPaymentIdRoute =
+  ApiAdminPaymentsPaymentIdRouteImport.update({
+    id: '/$paymentId',
+    path: '/$paymentId',
+    getParentRoute: () => ApiAdminPaymentsRoute,
+  } as any)
+const ApiAdminNotificationsMarkAllRoute =
+  ApiAdminNotificationsMarkAllRouteImport.update({
+    id: '/mark-all',
+    path: '/mark-all',
+    getParentRoute: () => ApiAdminNotificationsRoute,
+  } as any)
+const ApiAdminNotificationsNotificationIdRoute =
+  ApiAdminNotificationsNotificationIdRouteImport.update({
+    id: '/$notificationId',
+    path: '/$notificationId',
+    getParentRoute: () => ApiAdminNotificationsRoute,
+  } as any)
+const ApiAdminNewsletterSubscribersRoute =
+  ApiAdminNewsletterSubscribersRouteImport.update({
+    id: '/api/admin/newsletter/subscribers',
+    path: '/api/admin/newsletter/subscribers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminNewsletterCampaignsRoute =
+  ApiAdminNewsletterCampaignsRouteImport.update({
+    id: '/api/admin/newsletter/campaigns',
+    path: '/api/admin/newsletter/campaigns',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminMediaStorageHealthRoute =
+  ApiAdminMediaStorageHealthRouteImport.update({
+    id: '/storage-health',
+    path: '/storage-health',
+    getParentRoute: () => ApiAdminMediaRoute,
+  } as any)
+const ApiAdminMediaBulkRoute = ApiAdminMediaBulkRouteImport.update({
+  id: '/bulk',
+  path: '/bulk',
+  getParentRoute: () => ApiAdminMediaRoute,
+} as any)
+const ApiAdminMediaAssetIdRoute = ApiAdminMediaAssetIdRouteImport.update({
+  id: '/$assetId',
+  path: '/$assetId',
+  getParentRoute: () => ApiAdminMediaRoute,
+} as any)
+const ApiAdminMaintenancePlansPlanIdRoute =
+  ApiAdminMaintenancePlansPlanIdRouteImport.update({
+    id: '/$planId',
+    path: '/$planId',
+    getParentRoute: () => ApiAdminMaintenancePlansRoute,
+  } as any)
+const ApiAdminLeadsBulkRoute = ApiAdminLeadsBulkRouteImport.update({
+  id: '/bulk',
+  path: '/bulk',
+  getParentRoute: () => ApiAdminLeadsRoute,
+} as any)
+const ApiAdminLeadsLeadIdRoute = ApiAdminLeadsLeadIdRouteImport.update({
+  id: '/$leadId',
+  path: '/$leadId',
+  getParentRoute: () => ApiAdminLeadsRoute,
+} as any)
+const ApiAdminInvoicesInvoiceIdRoute =
+  ApiAdminInvoicesInvoiceIdRouteImport.update({
+    id: '/$invoiceId',
+    path: '/$invoiceId',
+    getParentRoute: () => ApiAdminInvoicesRoute,
+  } as any)
+const ApiAdminEmployeesEmployeeIdRoute =
+  ApiAdminEmployeesEmployeeIdRouteImport.update({
+    id: '/$employeeId',
+    path: '/$employeeId',
+    getParentRoute: () => ApiAdminEmployeesRoute,
+  } as any)
 const ApiAdminDeliveriesProjectIdRoute =
   ApiAdminDeliveriesProjectIdRouteImport.update({
     id: '/$projectId',
     path: '/$projectId',
     getParentRoute: () => ApiAdminDeliveriesRoute,
   } as any)
+const ApiAdminContactMessagesBulkRoute =
+  ApiAdminContactMessagesBulkRouteImport.update({
+    id: '/bulk',
+    path: '/bulk',
+    getParentRoute: () => ApiAdminContactMessagesRoute,
+  } as any)
+const ApiAdminContactMessagesMessageIdRoute =
+  ApiAdminContactMessagesMessageIdRouteImport.update({
+    id: '/$messageId',
+    path: '/$messageId',
+    getParentRoute: () => ApiAdminContactMessagesRoute,
+  } as any)
+const ApiAdminClientsClientIdRoute = ApiAdminClientsClientIdRouteImport.update({
+  id: '/$clientId',
+  path: '/$clientId',
+  getParentRoute: () => ApiAdminClientsRoute,
+} as any)
+const ApiAdminBlogTagsRoute = ApiAdminBlogTagsRouteImport.update({
+  id: '/tags',
+  path: '/tags',
+  getParentRoute: () => ApiAdminBlogRoute,
+} as any)
+const ApiAdminBlogCategoriesRoute = ApiAdminBlogCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => ApiAdminBlogRoute,
+} as any)
+const ApiAdminBlogBulkRoute = ApiAdminBlogBulkRouteImport.update({
+  id: '/bulk',
+  path: '/bulk',
+  getParentRoute: () => ApiAdminBlogRoute,
+} as any)
+const ApiAdminBlogAuthorsRoute = ApiAdminBlogAuthorsRouteImport.update({
+  id: '/authors',
+  path: '/authors',
+  getParentRoute: () => ApiAdminBlogRoute,
+} as any)
+const ApiAdminBlogPostIdRoute = ApiAdminBlogPostIdRouteImport.update({
+  id: '/$postId',
+  path: '/$postId',
+  getParentRoute: () => ApiAdminBlogRoute,
+} as any)
+const AdminTrustedBrandsBrandIdEditRoute =
+  AdminTrustedBrandsBrandIdEditRouteImport.update({
+    id: '/$brandId/edit',
+    path: '/$brandId/edit',
+    getParentRoute: () => AdminTrustedBrandsRoute,
+  } as any)
+const AdminTestimonialsTestimonialIdEditRoute =
+  AdminTestimonialsTestimonialIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AdminTestimonialsTestimonialIdRoute,
+  } as any)
+const AdminTeamMemberIdEditRoute = AdminTeamMemberIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AdminTeamMemberIdRoute,
+} as any)
 const AdminServicesServiceIdEditRoute =
   AdminServicesServiceIdEditRouteImport.update({
     id: '/edit',
@@ -414,17 +1475,200 @@ const AdminProjectsProjectIdEditRoute =
     path: '/edit',
     getParentRoute: () => AdminProjectsProjectIdRoute,
   } as any)
+const AdminNewsletterSubscribersSubscriberIdRoute =
+  AdminNewsletterSubscribersSubscriberIdRouteImport.update({
+    id: '/$subscriberId',
+    path: '/$subscriberId',
+    getParentRoute: () => AdminNewsletterSubscribersRoute,
+  } as any)
+const AdminNewsletterCampaignsNewRoute =
+  AdminNewsletterCampaignsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AdminNewsletterCampaignsRoute,
+  } as any)
+const AdminNewsletterCampaignsCampaignIdRoute =
+  AdminNewsletterCampaignsCampaignIdRouteImport.update({
+    id: '/$campaignId',
+    path: '/$campaignId',
+    getParentRoute: () => AdminNewsletterCampaignsRoute,
+  } as any)
+const AdminMaintenancePlansPlanIdEditRoute =
+  AdminMaintenancePlansPlanIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AdminMaintenancePlansPlanIdRoute,
+  } as any)
+const AdminInvoicesInvoiceIdEditRoute =
+  AdminInvoicesInvoiceIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AdminInvoicesInvoiceIdRoute,
+  } as any)
+const AdminEmployeesEmployeeIdEditRoute =
+  AdminEmployeesEmployeeIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AdminEmployeesEmployeeIdRoute,
+  } as any)
+const AdminBlogPostIdEditRoute = AdminBlogPostIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AdminBlogPostIdRoute,
+} as any)
+const ApiClientMaintenancePlanIdRequestRoute =
+  ApiClientMaintenancePlanIdRequestRouteImport.update({
+    id: '/request',
+    path: '/request',
+    getParentRoute: () => ApiClientMaintenancePlanIdRoute,
+  } as any)
+const ApiClientInvoicesInvoiceIdPrintRoute =
+  ApiClientInvoicesInvoiceIdPrintRouteImport.update({
+    id: '/print',
+    path: '/print',
+    getParentRoute: () => ApiClientInvoicesInvoiceIdRoute,
+  } as any)
+const ApiClientDeliveriesDeliveryIdRevisionsRoute =
+  ApiClientDeliveriesDeliveryIdRevisionsRouteImport.update({
+    id: '/revisions',
+    path: '/revisions',
+    getParentRoute: () => ApiClientDeliveriesDeliveryIdRoute,
+  } as any)
+const ApiClientDeliveriesDeliveryIdApprovalRoute =
+  ApiClientDeliveriesDeliveryIdApprovalRouteImport.update({
+    id: '/approval',
+    path: '/approval',
+    getParentRoute: () => ApiClientDeliveriesDeliveryIdRoute,
+  } as any)
+const ApiAdminUsersUserIdSessionsRoute =
+  ApiAdminUsersUserIdSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => ApiAdminUsersUserIdRoute,
+  } as any)
 const ApiAdminServicesServiceIdDuplicateRoute =
   ApiAdminServicesServiceIdDuplicateRouteImport.update({
     id: '/duplicate',
     path: '/duplicate',
     getParentRoute: () => ApiAdminServicesServiceIdRoute,
   } as any)
+const ApiAdminQuoteRequestsQuoteIdNotesRoute =
+  ApiAdminQuoteRequestsQuoteIdNotesRouteImport.update({
+    id: '/notes',
+    path: '/notes',
+    getParentRoute: () => ApiAdminQuoteRequestsQuoteIdRoute,
+  } as any)
+const ApiAdminQuoteRequestsQuoteIdConvertClientRoute =
+  ApiAdminQuoteRequestsQuoteIdConvertClientRouteImport.update({
+    id: '/convert-client',
+    path: '/convert-client',
+    getParentRoute: () => ApiAdminQuoteRequestsQuoteIdRoute,
+  } as any)
+const ApiAdminQuoteRequestsQuoteIdConvertRoute =
+  ApiAdminQuoteRequestsQuoteIdConvertRouteImport.update({
+    id: '/convert',
+    path: '/convert',
+    getParentRoute: () => ApiAdminQuoteRequestsQuoteIdRoute,
+  } as any)
 const ApiAdminProjectsProjectIdDuplicateRoute =
   ApiAdminProjectsProjectIdDuplicateRouteImport.update({
     id: '/duplicate',
     path: '/duplicate',
     getParentRoute: () => ApiAdminProjectsProjectIdRoute,
+  } as any)
+const ApiAdminNewsletterSubscribersBulkRoute =
+  ApiAdminNewsletterSubscribersBulkRouteImport.update({
+    id: '/bulk',
+    path: '/bulk',
+    getParentRoute: () => ApiAdminNewsletterSubscribersRoute,
+  } as any)
+const ApiAdminNewsletterSubscribersSubscriberIdRoute =
+  ApiAdminNewsletterSubscribersSubscriberIdRouteImport.update({
+    id: '/$subscriberId',
+    path: '/$subscriberId',
+    getParentRoute: () => ApiAdminNewsletterSubscribersRoute,
+  } as any)
+const ApiAdminNewsletterCampaignsCampaignIdRoute =
+  ApiAdminNewsletterCampaignsCampaignIdRouteImport.update({
+    id: '/$campaignId',
+    path: '/$campaignId',
+    getParentRoute: () => ApiAdminNewsletterCampaignsRoute,
+  } as any)
+const ApiAdminLeadsLeadIdNotesRoute =
+  ApiAdminLeadsLeadIdNotesRouteImport.update({
+    id: '/notes',
+    path: '/notes',
+    getParentRoute: () => ApiAdminLeadsLeadIdRoute,
+  } as any)
+const ApiAdminLeadsLeadIdConvertRoute =
+  ApiAdminLeadsLeadIdConvertRouteImport.update({
+    id: '/convert',
+    path: '/convert',
+    getParentRoute: () => ApiAdminLeadsLeadIdRoute,
+  } as any)
+const ApiAdminInvoicesInvoiceIdPrintRoute =
+  ApiAdminInvoicesInvoiceIdPrintRouteImport.update({
+    id: '/print',
+    path: '/print',
+    getParentRoute: () => ApiAdminInvoicesInvoiceIdRoute,
+  } as any)
+const ApiAdminEmployeesPresetsPresetRoute =
+  ApiAdminEmployeesPresetsPresetRouteImport.update({
+    id: '/presets/$preset',
+    path: '/presets/$preset',
+    getParentRoute: () => ApiAdminEmployeesRoute,
+  } as any)
+const ApiAdminContactMessagesMessageIdNotesRoute =
+  ApiAdminContactMessagesMessageIdNotesRouteImport.update({
+    id: '/notes',
+    path: '/notes',
+    getParentRoute: () => ApiAdminContactMessagesMessageIdRoute,
+  } as any)
+const ApiAdminContactMessagesMessageIdConvertRoute =
+  ApiAdminContactMessagesMessageIdConvertRouteImport.update({
+    id: '/convert',
+    path: '/convert',
+    getParentRoute: () => ApiAdminContactMessagesMessageIdRoute,
+  } as any)
+const ApiAdminBlogTagsMergeRoute = ApiAdminBlogTagsMergeRouteImport.update({
+  id: '/merge',
+  path: '/merge',
+  getParentRoute: () => ApiAdminBlogTagsRoute,
+} as any)
+const ApiAdminBlogTagsTagIdRoute = ApiAdminBlogTagsTagIdRouteImport.update({
+  id: '/$tagId',
+  path: '/$tagId',
+  getParentRoute: () => ApiAdminBlogTagsRoute,
+} as any)
+const ApiAdminBlogCategoriesCategoryIdRoute =
+  ApiAdminBlogCategoriesCategoryIdRouteImport.update({
+    id: '/$categoryId',
+    path: '/$categoryId',
+    getParentRoute: () => ApiAdminBlogCategoriesRoute,
+  } as any)
+const ApiAdminBlogAuthorsAuthorIdRoute =
+  ApiAdminBlogAuthorsAuthorIdRouteImport.update({
+    id: '/$authorId',
+    path: '/$authorId',
+    getParentRoute: () => ApiAdminBlogAuthorsRoute,
+  } as any)
+const ApiAdminBlogPostIdDuplicateRoute =
+  ApiAdminBlogPostIdDuplicateRouteImport.update({
+    id: '/duplicate',
+    path: '/duplicate',
+    getParentRoute: () => ApiAdminBlogPostIdRoute,
+  } as any)
+const AdminNewsletterCampaignsCampaignIdEditRoute =
+  AdminNewsletterCampaignsCampaignIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AdminNewsletterCampaignsCampaignIdRoute,
+  } as any)
+const ApiAdminNewsletterCampaignsCampaignIdActionRoute =
+  ApiAdminNewsletterCampaignsCampaignIdActionRouteImport.update({
+    id: '/action',
+    path: '/action',
+    getParentRoute: () => ApiAdminNewsletterCampaignsCampaignIdRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -449,29 +1693,103 @@ export interface FileRoutesByFullPath {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/blog': typeof AdminBlogRouteWithChildren
+  '/admin/clients': typeof AdminClientsRouteWithChildren
+  '/admin/contact-messages': typeof AdminContactMessagesRouteWithChildren
   '/admin/deliveries': typeof AdminDeliveriesRouteWithChildren
+  '/admin/employees': typeof AdminEmployeesRouteWithChildren
+  '/admin/invoices': typeof AdminInvoicesRouteWithChildren
+  '/admin/leads': typeof AdminLeadsRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/admin/maintenance-plans': typeof AdminMaintenancePlansRouteWithChildren
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/newsletter': typeof AdminNewsletterRouteWithChildren
+  '/admin/payments': typeof AdminPaymentsRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
   '/admin/projects': typeof AdminProjectsRouteWithChildren
+  '/admin/quote-requests': typeof AdminQuoteRequestsRouteWithChildren
+  '/admin/seo-settings': typeof AdminSeoSettingsRoute
   '/admin/services': typeof AdminServicesRouteWithChildren
+  '/admin/team': typeof AdminTeamRouteWithChildren
+  '/admin/testimonials': typeof AdminTestimonialsRouteWithChildren
+  '/admin/trusted-brands': typeof AdminTrustedBrandsRouteWithChildren
+  '/admin/users': typeof AdminUsersRouteWithChildren
+  '/admin/website-settings': typeof AdminWebsiteSettingsRoute
+  '/api/capabilities': typeof ApiCapabilitiesRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/health': typeof ApiHealthRouteWithChildren
   '/api/quote': typeof ApiQuoteRoute
+  '/api/trusted-brands': typeof ApiTrustedBrandsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/client/deliveries': typeof ClientDeliveriesRouteWithChildren
+  '/client/invoices': typeof ClientInvoicesRouteWithChildren
   '/client/login': typeof ClientLoginRoute
+  '/client/maintenance': typeof ClientMaintenanceRouteWithChildren
+  '/client/notifications': typeof ClientNotificationsRoute
+  '/client/payments': typeof ClientPaymentsRoute
+  '/client/profile': typeof ClientProfileRoute
+  '/client/projects': typeof ClientProjectsRouteWithChildren
+  '/client/security': typeof ClientSecurityRoute
+  '/client/support': typeof ClientSupportRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/client/': typeof ClientIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRouteWithChildren
+  '/admin/blog/authors': typeof AdminBlogAuthorsRoute
+  '/admin/blog/categories': typeof AdminBlogCategoriesRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
+  '/admin/blog/tags': typeof AdminBlogTagsRoute
+  '/admin/clients/$clientId': typeof AdminClientsClientIdRoute
+  '/admin/contact-messages/$messageId': typeof AdminContactMessagesMessageIdRoute
   '/admin/deliveries/$projectId': typeof AdminDeliveriesProjectIdRoute
+  '/admin/employees/$employeeId': typeof AdminEmployeesEmployeeIdRouteWithChildren
+  '/admin/employees/new': typeof AdminEmployeesNewRoute
+  '/admin/invoices/$invoiceId': typeof AdminInvoicesInvoiceIdRouteWithChildren
+  '/admin/invoices/new': typeof AdminInvoicesNewRoute
+  '/admin/leads/$leadId': typeof AdminLeadsLeadIdRoute
+  '/admin/maintenance-plans/$planId': typeof AdminMaintenancePlansPlanIdRouteWithChildren
+  '/admin/maintenance-plans/new': typeof AdminMaintenancePlansNewRoute
+  '/admin/newsletter/campaigns': typeof AdminNewsletterCampaignsRouteWithChildren
+  '/admin/newsletter/subscribers': typeof AdminNewsletterSubscribersRouteWithChildren
+  '/admin/payments/$paymentId': typeof AdminPaymentsPaymentIdRoute
   '/admin/projects/$projectId': typeof AdminProjectsProjectIdRouteWithChildren
   '/admin/projects/new': typeof AdminProjectsNewRoute
+  '/admin/quote-requests/$quoteId': typeof AdminQuoteRequestsQuoteIdRoute
   '/admin/services/$serviceId': typeof AdminServicesServiceIdRouteWithChildren
   '/admin/services/new': typeof AdminServicesNewRoute
+  '/admin/team/$memberId': typeof AdminTeamMemberIdRouteWithChildren
+  '/admin/team/new': typeof AdminTeamNewRoute
+  '/admin/testimonials/$testimonialId': typeof AdminTestimonialsTestimonialIdRouteWithChildren
+  '/admin/testimonials/new': typeof AdminTestimonialsNewRoute
+  '/admin/trusted-brands/new': typeof AdminTrustedBrandsNewRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/blog': typeof ApiAdminBlogRouteWithChildren
+  '/api/admin/clients': typeof ApiAdminClientsRouteWithChildren
+  '/api/admin/contact-messages': typeof ApiAdminContactMessagesRouteWithChildren
+  '/api/admin/content-dashboard': typeof ApiAdminContentDashboardRoute
   '/api/admin/deliveries': typeof ApiAdminDeliveriesRouteWithChildren
+  '/api/admin/employees': typeof ApiAdminEmployeesRouteWithChildren
+  '/api/admin/invoices': typeof ApiAdminInvoicesRouteWithChildren
+  '/api/admin/leads': typeof ApiAdminLeadsRouteWithChildren
+  '/api/admin/maintenance-plans': typeof ApiAdminMaintenancePlansRouteWithChildren
+  '/api/admin/media': typeof ApiAdminMediaRouteWithChildren
+  '/api/admin/notifications': typeof ApiAdminNotificationsRouteWithChildren
+  '/api/admin/payments': typeof ApiAdminPaymentsRouteWithChildren
   '/api/admin/projects': typeof ApiAdminProjectsRouteWithChildren
+  '/api/admin/quote-requests': typeof ApiAdminQuoteRequestsRouteWithChildren
+  '/api/admin/seo-settings': typeof ApiAdminSeoSettingsRoute
   '/api/admin/services': typeof ApiAdminServicesRouteWithChildren
+  '/api/admin/team': typeof ApiAdminTeamRouteWithChildren
+  '/api/admin/testimonials': typeof ApiAdminTestimonialsRouteWithChildren
+  '/api/admin/trusted-brands': typeof ApiAdminTrustedBrandsRouteWithChildren
+  '/api/admin/users': typeof ApiAdminUsersRouteWithChildren
+  '/api/admin/website-settings': typeof ApiAdminWebsiteSettingsRoute
   '/api/auth/csrf': typeof ApiAuthCsrfRoute
   '/api/auth/forgot-password': typeof ApiAuthForgotPasswordRoute
   '/api/auth/google': typeof ApiAuthGoogleRouteWithChildren
@@ -482,25 +1800,145 @@ export interface FileRoutesByFullPath {
   '/api/auth/reset-password': typeof ApiAuthResetPasswordRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/auth/verify-email': typeof ApiAuthVerifyEmailRoute
+  '/api/client/dashboard': typeof ApiClientDashboardRoute
+  '/api/client/deliveries': typeof ApiClientDeliveriesRouteWithChildren
+  '/api/client/invoices': typeof ApiClientInvoicesRouteWithChildren
+  '/api/client/maintenance': typeof ApiClientMaintenanceRouteWithChildren
+  '/api/client/notifications': typeof ApiClientNotificationsRouteWithChildren
+  '/api/client/payments': typeof ApiClientPaymentsRouteWithChildren
+  '/api/client/profile': typeof ApiClientProfileRoute
+  '/api/client/projects': typeof ApiClientProjectsRouteWithChildren
+  '/api/client/security': typeof ApiClientSecurityRouteWithChildren
+  '/api/client/support': typeof ApiClientSupportRouteWithChildren
+  '/api/health/database': typeof ApiHealthDatabaseRoute
+  '/api/health/email': typeof ApiHealthEmailRoute
+  '/api/health/media': typeof ApiHealthMediaRoute
+  '/api/health/payment': typeof ApiHealthPaymentRoute
+  '/api/jobs/run': typeof ApiJobsRunRoute
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
+  '/client/deliveries/$deliveryId': typeof ClientDeliveriesDeliveryIdRoute
+  '/client/invoices/$invoiceId': typeof ClientInvoicesInvoiceIdRoute
+  '/client/maintenance/$planId': typeof ClientMaintenancePlanIdRoute
+  '/client/projects/$projectId': typeof ClientProjectsProjectIdRoute
+  '/client/support/$ticketId': typeof ClientSupportTicketIdRoute
+  '/client/support/new': typeof ClientSupportNewRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
+  '/admin/clients/': typeof AdminClientsIndexRoute
+  '/admin/contact-messages/': typeof AdminContactMessagesIndexRoute
   '/admin/deliveries/': typeof AdminDeliveriesIndexRoute
+  '/admin/employees/': typeof AdminEmployeesIndexRoute
+  '/admin/invoices/': typeof AdminInvoicesIndexRoute
+  '/admin/leads/': typeof AdminLeadsIndexRoute
+  '/admin/maintenance-plans/': typeof AdminMaintenancePlansIndexRoute
+  '/admin/newsletter/': typeof AdminNewsletterIndexRoute
+  '/admin/payments/': typeof AdminPaymentsIndexRoute
   '/admin/projects/': typeof AdminProjectsIndexRoute
+  '/admin/quote-requests/': typeof AdminQuoteRequestsIndexRoute
   '/admin/services/': typeof AdminServicesIndexRoute
+  '/admin/team/': typeof AdminTeamIndexRoute
+  '/admin/testimonials/': typeof AdminTestimonialsIndexRoute
+  '/admin/trusted-brands/': typeof AdminTrustedBrandsIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/client/deliveries/': typeof ClientDeliveriesIndexRoute
+  '/client/invoices/': typeof ClientInvoicesIndexRoute
+  '/client/maintenance/': typeof ClientMaintenanceIndexRoute
+  '/client/projects/': typeof ClientProjectsIndexRoute
+  '/client/support/': typeof ClientSupportIndexRoute
+  '/admin/blog/$postId/edit': typeof AdminBlogPostIdEditRoute
+  '/admin/employees/$employeeId/edit': typeof AdminEmployeesEmployeeIdEditRoute
+  '/admin/invoices/$invoiceId/edit': typeof AdminInvoicesInvoiceIdEditRoute
+  '/admin/maintenance-plans/$planId/edit': typeof AdminMaintenancePlansPlanIdEditRoute
+  '/admin/newsletter/campaigns/$campaignId': typeof AdminNewsletterCampaignsCampaignIdRouteWithChildren
+  '/admin/newsletter/campaigns/new': typeof AdminNewsletterCampaignsNewRoute
+  '/admin/newsletter/subscribers/$subscriberId': typeof AdminNewsletterSubscribersSubscriberIdRoute
   '/admin/projects/$projectId/edit': typeof AdminProjectsProjectIdEditRoute
   '/admin/services/$serviceId/edit': typeof AdminServicesServiceIdEditRoute
+  '/admin/team/$memberId/edit': typeof AdminTeamMemberIdEditRoute
+  '/admin/testimonials/$testimonialId/edit': typeof AdminTestimonialsTestimonialIdEditRoute
+  '/admin/trusted-brands/$brandId/edit': typeof AdminTrustedBrandsBrandIdEditRoute
+  '/api/admin/blog/$postId': typeof ApiAdminBlogPostIdRouteWithChildren
+  '/api/admin/blog/authors': typeof ApiAdminBlogAuthorsRouteWithChildren
+  '/api/admin/blog/bulk': typeof ApiAdminBlogBulkRoute
+  '/api/admin/blog/categories': typeof ApiAdminBlogCategoriesRouteWithChildren
+  '/api/admin/blog/tags': typeof ApiAdminBlogTagsRouteWithChildren
+  '/api/admin/clients/$clientId': typeof ApiAdminClientsClientIdRoute
+  '/api/admin/contact-messages/$messageId': typeof ApiAdminContactMessagesMessageIdRouteWithChildren
+  '/api/admin/contact-messages/bulk': typeof ApiAdminContactMessagesBulkRoute
   '/api/admin/deliveries/$projectId': typeof ApiAdminDeliveriesProjectIdRoute
+  '/api/admin/employees/$employeeId': typeof ApiAdminEmployeesEmployeeIdRoute
+  '/api/admin/invoices/$invoiceId': typeof ApiAdminInvoicesInvoiceIdRouteWithChildren
+  '/api/admin/leads/$leadId': typeof ApiAdminLeadsLeadIdRouteWithChildren
+  '/api/admin/leads/bulk': typeof ApiAdminLeadsBulkRoute
+  '/api/admin/maintenance-plans/$planId': typeof ApiAdminMaintenancePlansPlanIdRoute
+  '/api/admin/media/$assetId': typeof ApiAdminMediaAssetIdRoute
+  '/api/admin/media/bulk': typeof ApiAdminMediaBulkRoute
+  '/api/admin/media/storage-health': typeof ApiAdminMediaStorageHealthRoute
+  '/api/admin/newsletter/campaigns': typeof ApiAdminNewsletterCampaignsRouteWithChildren
+  '/api/admin/newsletter/subscribers': typeof ApiAdminNewsletterSubscribersRouteWithChildren
+  '/api/admin/notifications/$notificationId': typeof ApiAdminNotificationsNotificationIdRoute
+  '/api/admin/notifications/mark-all': typeof ApiAdminNotificationsMarkAllRoute
+  '/api/admin/payments/$paymentId': typeof ApiAdminPaymentsPaymentIdRoute
   '/api/admin/projects/$projectId': typeof ApiAdminProjectsProjectIdRouteWithChildren
   '/api/admin/projects/bulk': typeof ApiAdminProjectsBulkRoute
+  '/api/admin/quote-requests/$quoteId': typeof ApiAdminQuoteRequestsQuoteIdRouteWithChildren
+  '/api/admin/quote-requests/bulk': typeof ApiAdminQuoteRequestsBulkRoute
   '/api/admin/services/$serviceId': typeof ApiAdminServicesServiceIdRouteWithChildren
   '/api/admin/services/bulk': typeof ApiAdminServicesBulkRoute
+  '/api/admin/team/$memberId': typeof ApiAdminTeamMemberIdRoute
+  '/api/admin/team/bulk': typeof ApiAdminTeamBulkRoute
+  '/api/admin/testimonials/$testimonialId': typeof ApiAdminTestimonialsTestimonialIdRoute
+  '/api/admin/testimonials/bulk': typeof ApiAdminTestimonialsBulkRoute
+  '/api/admin/trusted-brands/$brandId': typeof ApiAdminTrustedBrandsBrandIdRoute
+  '/api/admin/trusted-brands/bulk': typeof ApiAdminTrustedBrandsBulkRoute
+  '/api/admin/users/$userId': typeof ApiAdminUsersUserIdRouteWithChildren
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/auth/linkedin/callback': typeof ApiAuthLinkedinCallbackRoute
+  '/api/client/deliveries/$deliveryId': typeof ApiClientDeliveriesDeliveryIdRouteWithChildren
+  '/api/client/invoices/$invoiceId': typeof ApiClientInvoicesInvoiceIdRouteWithChildren
+  '/api/client/maintenance/$planId': typeof ApiClientMaintenancePlanIdRouteWithChildren
+  '/api/client/notifications/$notificationId': typeof ApiClientNotificationsNotificationIdRoute
+  '/api/client/notifications/mark-all': typeof ApiClientNotificationsMarkAllRoute
+  '/api/client/payments/orders': typeof ApiClientPaymentsOrdersRoute
+  '/api/client/payments/verify': typeof ApiClientPaymentsVerifyRoute
+  '/api/client/projects/$projectId': typeof ApiClientProjectsProjectIdRoute
+  '/api/client/security/account-deletion': typeof ApiClientSecurityAccountDeletionRoute
+  '/api/client/security/password': typeof ApiClientSecurityPasswordRoute
+  '/api/client/security/sessions': typeof ApiClientSecuritySessionsRoute
+  '/api/client/support/$ticketId': typeof ApiClientSupportTicketIdRoute
+  '/api/payments/razorpay/webhook': typeof ApiPaymentsRazorpayWebhookRoute
+  '/admin/newsletter/campaigns/': typeof AdminNewsletterCampaignsIndexRoute
+  '/admin/newsletter/subscribers/': typeof AdminNewsletterSubscribersIndexRoute
+  '/admin/newsletter/campaigns/$campaignId/edit': typeof AdminNewsletterCampaignsCampaignIdEditRoute
+  '/api/admin/blog/$postId/duplicate': typeof ApiAdminBlogPostIdDuplicateRoute
+  '/api/admin/blog/authors/$authorId': typeof ApiAdminBlogAuthorsAuthorIdRoute
+  '/api/admin/blog/categories/$categoryId': typeof ApiAdminBlogCategoriesCategoryIdRoute
+  '/api/admin/blog/tags/$tagId': typeof ApiAdminBlogTagsTagIdRoute
+  '/api/admin/blog/tags/merge': typeof ApiAdminBlogTagsMergeRoute
+  '/api/admin/contact-messages/$messageId/convert': typeof ApiAdminContactMessagesMessageIdConvertRoute
+  '/api/admin/contact-messages/$messageId/notes': typeof ApiAdminContactMessagesMessageIdNotesRoute
+  '/api/admin/employees/presets/$preset': typeof ApiAdminEmployeesPresetsPresetRoute
+  '/api/admin/invoices/$invoiceId/print': typeof ApiAdminInvoicesInvoiceIdPrintRoute
+  '/api/admin/leads/$leadId/convert': typeof ApiAdminLeadsLeadIdConvertRoute
+  '/api/admin/leads/$leadId/notes': typeof ApiAdminLeadsLeadIdNotesRoute
+  '/api/admin/newsletter/campaigns/$campaignId': typeof ApiAdminNewsletterCampaignsCampaignIdRouteWithChildren
+  '/api/admin/newsletter/subscribers/$subscriberId': typeof ApiAdminNewsletterSubscribersSubscriberIdRoute
+  '/api/admin/newsletter/subscribers/bulk': typeof ApiAdminNewsletterSubscribersBulkRoute
   '/api/admin/projects/$projectId/duplicate': typeof ApiAdminProjectsProjectIdDuplicateRoute
+  '/api/admin/quote-requests/$quoteId/convert': typeof ApiAdminQuoteRequestsQuoteIdConvertRoute
+  '/api/admin/quote-requests/$quoteId/convert-client': typeof ApiAdminQuoteRequestsQuoteIdConvertClientRoute
+  '/api/admin/quote-requests/$quoteId/notes': typeof ApiAdminQuoteRequestsQuoteIdNotesRoute
   '/api/admin/services/$serviceId/duplicate': typeof ApiAdminServicesServiceIdDuplicateRoute
+  '/api/admin/users/$userId/sessions': typeof ApiAdminUsersUserIdSessionsRoute
+  '/api/client/deliveries/$deliveryId/approval': typeof ApiClientDeliveriesDeliveryIdApprovalRoute
+  '/api/client/deliveries/$deliveryId/revisions': typeof ApiClientDeliveriesDeliveryIdRevisionsRoute
+  '/api/client/invoices/$invoiceId/print': typeof ApiClientInvoicesInvoiceIdPrintRoute
+  '/api/client/maintenance/$planId/request': typeof ApiClientMaintenancePlanIdRequestRoute
+  '/api/admin/newsletter/campaigns/$campaignId/action': typeof ApiAdminNewsletterCampaignsCampaignIdActionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/client': typeof ClientRouteWithChildren
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -515,26 +1953,79 @@ export interface FileRoutesByTo {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/profile': typeof AdminProfileRoute
+  '/admin/seo-settings': typeof AdminSeoSettingsRoute
+  '/admin/website-settings': typeof AdminWebsiteSettingsRoute
+  '/api/capabilities': typeof ApiCapabilitiesRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/health': typeof ApiHealthRouteWithChildren
   '/api/quote': typeof ApiQuoteRoute
+  '/api/trusted-brands': typeof ApiTrustedBrandsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/client/login': typeof ClientLoginRoute
+  '/client/notifications': typeof ClientNotificationsRoute
+  '/client/payments': typeof ClientPaymentsRoute
+  '/client/profile': typeof ClientProfileRoute
+  '/client/security': typeof ClientSecurityRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/client': typeof ClientIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRouteWithChildren
+  '/admin/blog/authors': typeof AdminBlogAuthorsRoute
+  '/admin/blog/categories': typeof AdminBlogCategoriesRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
+  '/admin/blog/tags': typeof AdminBlogTagsRoute
+  '/admin/clients/$clientId': typeof AdminClientsClientIdRoute
+  '/admin/contact-messages/$messageId': typeof AdminContactMessagesMessageIdRoute
   '/admin/deliveries/$projectId': typeof AdminDeliveriesProjectIdRoute
+  '/admin/employees/$employeeId': typeof AdminEmployeesEmployeeIdRouteWithChildren
+  '/admin/employees/new': typeof AdminEmployeesNewRoute
+  '/admin/invoices/$invoiceId': typeof AdminInvoicesInvoiceIdRouteWithChildren
+  '/admin/invoices/new': typeof AdminInvoicesNewRoute
+  '/admin/leads/$leadId': typeof AdminLeadsLeadIdRoute
+  '/admin/maintenance-plans/$planId': typeof AdminMaintenancePlansPlanIdRouteWithChildren
+  '/admin/maintenance-plans/new': typeof AdminMaintenancePlansNewRoute
+  '/admin/payments/$paymentId': typeof AdminPaymentsPaymentIdRoute
   '/admin/projects/$projectId': typeof AdminProjectsProjectIdRouteWithChildren
   '/admin/projects/new': typeof AdminProjectsNewRoute
+  '/admin/quote-requests/$quoteId': typeof AdminQuoteRequestsQuoteIdRoute
   '/admin/services/$serviceId': typeof AdminServicesServiceIdRouteWithChildren
   '/admin/services/new': typeof AdminServicesNewRoute
+  '/admin/team/$memberId': typeof AdminTeamMemberIdRouteWithChildren
+  '/admin/team/new': typeof AdminTeamNewRoute
+  '/admin/testimonials/$testimonialId': typeof AdminTestimonialsTestimonialIdRouteWithChildren
+  '/admin/testimonials/new': typeof AdminTestimonialsNewRoute
+  '/admin/trusted-brands/new': typeof AdminTrustedBrandsNewRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/blog': typeof ApiAdminBlogRouteWithChildren
+  '/api/admin/clients': typeof ApiAdminClientsRouteWithChildren
+  '/api/admin/contact-messages': typeof ApiAdminContactMessagesRouteWithChildren
+  '/api/admin/content-dashboard': typeof ApiAdminContentDashboardRoute
   '/api/admin/deliveries': typeof ApiAdminDeliveriesRouteWithChildren
+  '/api/admin/employees': typeof ApiAdminEmployeesRouteWithChildren
+  '/api/admin/invoices': typeof ApiAdminInvoicesRouteWithChildren
+  '/api/admin/leads': typeof ApiAdminLeadsRouteWithChildren
+  '/api/admin/maintenance-plans': typeof ApiAdminMaintenancePlansRouteWithChildren
+  '/api/admin/media': typeof ApiAdminMediaRouteWithChildren
+  '/api/admin/notifications': typeof ApiAdminNotificationsRouteWithChildren
+  '/api/admin/payments': typeof ApiAdminPaymentsRouteWithChildren
   '/api/admin/projects': typeof ApiAdminProjectsRouteWithChildren
+  '/api/admin/quote-requests': typeof ApiAdminQuoteRequestsRouteWithChildren
+  '/api/admin/seo-settings': typeof ApiAdminSeoSettingsRoute
   '/api/admin/services': typeof ApiAdminServicesRouteWithChildren
+  '/api/admin/team': typeof ApiAdminTeamRouteWithChildren
+  '/api/admin/testimonials': typeof ApiAdminTestimonialsRouteWithChildren
+  '/api/admin/trusted-brands': typeof ApiAdminTrustedBrandsRouteWithChildren
+  '/api/admin/users': typeof ApiAdminUsersRouteWithChildren
+  '/api/admin/website-settings': typeof ApiAdminWebsiteSettingsRoute
   '/api/auth/csrf': typeof ApiAuthCsrfRoute
   '/api/auth/forgot-password': typeof ApiAuthForgotPasswordRoute
   '/api/auth/google': typeof ApiAuthGoogleRouteWithChildren
@@ -545,20 +2036,141 @@ export interface FileRoutesByTo {
   '/api/auth/reset-password': typeof ApiAuthResetPasswordRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/auth/verify-email': typeof ApiAuthVerifyEmailRoute
+  '/api/client/dashboard': typeof ApiClientDashboardRoute
+  '/api/client/deliveries': typeof ApiClientDeliveriesRouteWithChildren
+  '/api/client/invoices': typeof ApiClientInvoicesRouteWithChildren
+  '/api/client/maintenance': typeof ApiClientMaintenanceRouteWithChildren
+  '/api/client/notifications': typeof ApiClientNotificationsRouteWithChildren
+  '/api/client/payments': typeof ApiClientPaymentsRouteWithChildren
+  '/api/client/profile': typeof ApiClientProfileRoute
+  '/api/client/projects': typeof ApiClientProjectsRouteWithChildren
+  '/api/client/security': typeof ApiClientSecurityRouteWithChildren
+  '/api/client/support': typeof ApiClientSupportRouteWithChildren
+  '/api/health/database': typeof ApiHealthDatabaseRoute
+  '/api/health/email': typeof ApiHealthEmailRoute
+  '/api/health/media': typeof ApiHealthMediaRoute
+  '/api/health/payment': typeof ApiHealthPaymentRoute
+  '/api/jobs/run': typeof ApiJobsRunRoute
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
+  '/client/deliveries/$deliveryId': typeof ClientDeliveriesDeliveryIdRoute
+  '/client/invoices/$invoiceId': typeof ClientInvoicesInvoiceIdRoute
+  '/client/maintenance/$planId': typeof ClientMaintenancePlanIdRoute
+  '/client/projects/$projectId': typeof ClientProjectsProjectIdRoute
+  '/client/support/$ticketId': typeof ClientSupportTicketIdRoute
+  '/client/support/new': typeof ClientSupportNewRoute
+  '/admin/blog': typeof AdminBlogIndexRoute
+  '/admin/clients': typeof AdminClientsIndexRoute
+  '/admin/contact-messages': typeof AdminContactMessagesIndexRoute
   '/admin/deliveries': typeof AdminDeliveriesIndexRoute
+  '/admin/employees': typeof AdminEmployeesIndexRoute
+  '/admin/invoices': typeof AdminInvoicesIndexRoute
+  '/admin/leads': typeof AdminLeadsIndexRoute
+  '/admin/maintenance-plans': typeof AdminMaintenancePlansIndexRoute
+  '/admin/newsletter': typeof AdminNewsletterIndexRoute
+  '/admin/payments': typeof AdminPaymentsIndexRoute
   '/admin/projects': typeof AdminProjectsIndexRoute
+  '/admin/quote-requests': typeof AdminQuoteRequestsIndexRoute
   '/admin/services': typeof AdminServicesIndexRoute
+  '/admin/team': typeof AdminTeamIndexRoute
+  '/admin/testimonials': typeof AdminTestimonialsIndexRoute
+  '/admin/trusted-brands': typeof AdminTrustedBrandsIndexRoute
+  '/admin/users': typeof AdminUsersIndexRoute
+  '/client/deliveries': typeof ClientDeliveriesIndexRoute
+  '/client/invoices': typeof ClientInvoicesIndexRoute
+  '/client/maintenance': typeof ClientMaintenanceIndexRoute
+  '/client/projects': typeof ClientProjectsIndexRoute
+  '/client/support': typeof ClientSupportIndexRoute
+  '/admin/blog/$postId/edit': typeof AdminBlogPostIdEditRoute
+  '/admin/employees/$employeeId/edit': typeof AdminEmployeesEmployeeIdEditRoute
+  '/admin/invoices/$invoiceId/edit': typeof AdminInvoicesInvoiceIdEditRoute
+  '/admin/maintenance-plans/$planId/edit': typeof AdminMaintenancePlansPlanIdEditRoute
+  '/admin/newsletter/campaigns/$campaignId': typeof AdminNewsletterCampaignsCampaignIdRouteWithChildren
+  '/admin/newsletter/campaigns/new': typeof AdminNewsletterCampaignsNewRoute
+  '/admin/newsletter/subscribers/$subscriberId': typeof AdminNewsletterSubscribersSubscriberIdRoute
   '/admin/projects/$projectId/edit': typeof AdminProjectsProjectIdEditRoute
   '/admin/services/$serviceId/edit': typeof AdminServicesServiceIdEditRoute
+  '/admin/team/$memberId/edit': typeof AdminTeamMemberIdEditRoute
+  '/admin/testimonials/$testimonialId/edit': typeof AdminTestimonialsTestimonialIdEditRoute
+  '/admin/trusted-brands/$brandId/edit': typeof AdminTrustedBrandsBrandIdEditRoute
+  '/api/admin/blog/$postId': typeof ApiAdminBlogPostIdRouteWithChildren
+  '/api/admin/blog/authors': typeof ApiAdminBlogAuthorsRouteWithChildren
+  '/api/admin/blog/bulk': typeof ApiAdminBlogBulkRoute
+  '/api/admin/blog/categories': typeof ApiAdminBlogCategoriesRouteWithChildren
+  '/api/admin/blog/tags': typeof ApiAdminBlogTagsRouteWithChildren
+  '/api/admin/clients/$clientId': typeof ApiAdminClientsClientIdRoute
+  '/api/admin/contact-messages/$messageId': typeof ApiAdminContactMessagesMessageIdRouteWithChildren
+  '/api/admin/contact-messages/bulk': typeof ApiAdminContactMessagesBulkRoute
   '/api/admin/deliveries/$projectId': typeof ApiAdminDeliveriesProjectIdRoute
+  '/api/admin/employees/$employeeId': typeof ApiAdminEmployeesEmployeeIdRoute
+  '/api/admin/invoices/$invoiceId': typeof ApiAdminInvoicesInvoiceIdRouteWithChildren
+  '/api/admin/leads/$leadId': typeof ApiAdminLeadsLeadIdRouteWithChildren
+  '/api/admin/leads/bulk': typeof ApiAdminLeadsBulkRoute
+  '/api/admin/maintenance-plans/$planId': typeof ApiAdminMaintenancePlansPlanIdRoute
+  '/api/admin/media/$assetId': typeof ApiAdminMediaAssetIdRoute
+  '/api/admin/media/bulk': typeof ApiAdminMediaBulkRoute
+  '/api/admin/media/storage-health': typeof ApiAdminMediaStorageHealthRoute
+  '/api/admin/newsletter/campaigns': typeof ApiAdminNewsletterCampaignsRouteWithChildren
+  '/api/admin/newsletter/subscribers': typeof ApiAdminNewsletterSubscribersRouteWithChildren
+  '/api/admin/notifications/$notificationId': typeof ApiAdminNotificationsNotificationIdRoute
+  '/api/admin/notifications/mark-all': typeof ApiAdminNotificationsMarkAllRoute
+  '/api/admin/payments/$paymentId': typeof ApiAdminPaymentsPaymentIdRoute
   '/api/admin/projects/$projectId': typeof ApiAdminProjectsProjectIdRouteWithChildren
   '/api/admin/projects/bulk': typeof ApiAdminProjectsBulkRoute
+  '/api/admin/quote-requests/$quoteId': typeof ApiAdminQuoteRequestsQuoteIdRouteWithChildren
+  '/api/admin/quote-requests/bulk': typeof ApiAdminQuoteRequestsBulkRoute
   '/api/admin/services/$serviceId': typeof ApiAdminServicesServiceIdRouteWithChildren
   '/api/admin/services/bulk': typeof ApiAdminServicesBulkRoute
+  '/api/admin/team/$memberId': typeof ApiAdminTeamMemberIdRoute
+  '/api/admin/team/bulk': typeof ApiAdminTeamBulkRoute
+  '/api/admin/testimonials/$testimonialId': typeof ApiAdminTestimonialsTestimonialIdRoute
+  '/api/admin/testimonials/bulk': typeof ApiAdminTestimonialsBulkRoute
+  '/api/admin/trusted-brands/$brandId': typeof ApiAdminTrustedBrandsBrandIdRoute
+  '/api/admin/trusted-brands/bulk': typeof ApiAdminTrustedBrandsBulkRoute
+  '/api/admin/users/$userId': typeof ApiAdminUsersUserIdRouteWithChildren
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/auth/linkedin/callback': typeof ApiAuthLinkedinCallbackRoute
+  '/api/client/deliveries/$deliveryId': typeof ApiClientDeliveriesDeliveryIdRouteWithChildren
+  '/api/client/invoices/$invoiceId': typeof ApiClientInvoicesInvoiceIdRouteWithChildren
+  '/api/client/maintenance/$planId': typeof ApiClientMaintenancePlanIdRouteWithChildren
+  '/api/client/notifications/$notificationId': typeof ApiClientNotificationsNotificationIdRoute
+  '/api/client/notifications/mark-all': typeof ApiClientNotificationsMarkAllRoute
+  '/api/client/payments/orders': typeof ApiClientPaymentsOrdersRoute
+  '/api/client/payments/verify': typeof ApiClientPaymentsVerifyRoute
+  '/api/client/projects/$projectId': typeof ApiClientProjectsProjectIdRoute
+  '/api/client/security/account-deletion': typeof ApiClientSecurityAccountDeletionRoute
+  '/api/client/security/password': typeof ApiClientSecurityPasswordRoute
+  '/api/client/security/sessions': typeof ApiClientSecuritySessionsRoute
+  '/api/client/support/$ticketId': typeof ApiClientSupportTicketIdRoute
+  '/api/payments/razorpay/webhook': typeof ApiPaymentsRazorpayWebhookRoute
+  '/admin/newsletter/campaigns': typeof AdminNewsletterCampaignsIndexRoute
+  '/admin/newsletter/subscribers': typeof AdminNewsletterSubscribersIndexRoute
+  '/admin/newsletter/campaigns/$campaignId/edit': typeof AdminNewsletterCampaignsCampaignIdEditRoute
+  '/api/admin/blog/$postId/duplicate': typeof ApiAdminBlogPostIdDuplicateRoute
+  '/api/admin/blog/authors/$authorId': typeof ApiAdminBlogAuthorsAuthorIdRoute
+  '/api/admin/blog/categories/$categoryId': typeof ApiAdminBlogCategoriesCategoryIdRoute
+  '/api/admin/blog/tags/$tagId': typeof ApiAdminBlogTagsTagIdRoute
+  '/api/admin/blog/tags/merge': typeof ApiAdminBlogTagsMergeRoute
+  '/api/admin/contact-messages/$messageId/convert': typeof ApiAdminContactMessagesMessageIdConvertRoute
+  '/api/admin/contact-messages/$messageId/notes': typeof ApiAdminContactMessagesMessageIdNotesRoute
+  '/api/admin/employees/presets/$preset': typeof ApiAdminEmployeesPresetsPresetRoute
+  '/api/admin/invoices/$invoiceId/print': typeof ApiAdminInvoicesInvoiceIdPrintRoute
+  '/api/admin/leads/$leadId/convert': typeof ApiAdminLeadsLeadIdConvertRoute
+  '/api/admin/leads/$leadId/notes': typeof ApiAdminLeadsLeadIdNotesRoute
+  '/api/admin/newsletter/campaigns/$campaignId': typeof ApiAdminNewsletterCampaignsCampaignIdRouteWithChildren
+  '/api/admin/newsletter/subscribers/$subscriberId': typeof ApiAdminNewsletterSubscribersSubscriberIdRoute
+  '/api/admin/newsletter/subscribers/bulk': typeof ApiAdminNewsletterSubscribersBulkRoute
   '/api/admin/projects/$projectId/duplicate': typeof ApiAdminProjectsProjectIdDuplicateRoute
+  '/api/admin/quote-requests/$quoteId/convert': typeof ApiAdminQuoteRequestsQuoteIdConvertRoute
+  '/api/admin/quote-requests/$quoteId/convert-client': typeof ApiAdminQuoteRequestsQuoteIdConvertClientRoute
+  '/api/admin/quote-requests/$quoteId/notes': typeof ApiAdminQuoteRequestsQuoteIdNotesRoute
   '/api/admin/services/$serviceId/duplicate': typeof ApiAdminServicesServiceIdDuplicateRoute
+  '/api/admin/users/$userId/sessions': typeof ApiAdminUsersUserIdSessionsRoute
+  '/api/client/deliveries/$deliveryId/approval': typeof ApiClientDeliveriesDeliveryIdApprovalRoute
+  '/api/client/deliveries/$deliveryId/revisions': typeof ApiClientDeliveriesDeliveryIdRevisionsRoute
+  '/api/client/invoices/$invoiceId/print': typeof ApiClientInvoicesInvoiceIdPrintRoute
+  '/api/client/maintenance/$planId/request': typeof ApiClientMaintenancePlanIdRequestRoute
+  '/api/admin/newsletter/campaigns/$campaignId/action': typeof ApiAdminNewsletterCampaignsCampaignIdActionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -583,29 +2195,103 @@ export interface FileRoutesById {
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/unauthorized': typeof UnauthorizedRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/blog': typeof AdminBlogRouteWithChildren
+  '/admin/clients': typeof AdminClientsRouteWithChildren
+  '/admin/contact-messages': typeof AdminContactMessagesRouteWithChildren
   '/admin/deliveries': typeof AdminDeliveriesRouteWithChildren
+  '/admin/employees': typeof AdminEmployeesRouteWithChildren
+  '/admin/invoices': typeof AdminInvoicesRouteWithChildren
+  '/admin/leads': typeof AdminLeadsRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/admin/maintenance-plans': typeof AdminMaintenancePlansRouteWithChildren
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/newsletter': typeof AdminNewsletterRouteWithChildren
+  '/admin/payments': typeof AdminPaymentsRouteWithChildren
   '/admin/profile': typeof AdminProfileRoute
   '/admin/projects': typeof AdminProjectsRouteWithChildren
+  '/admin/quote-requests': typeof AdminQuoteRequestsRouteWithChildren
+  '/admin/seo-settings': typeof AdminSeoSettingsRoute
   '/admin/services': typeof AdminServicesRouteWithChildren
+  '/admin/team': typeof AdminTeamRouteWithChildren
+  '/admin/testimonials': typeof AdminTestimonialsRouteWithChildren
+  '/admin/trusted-brands': typeof AdminTrustedBrandsRouteWithChildren
+  '/admin/users': typeof AdminUsersRouteWithChildren
+  '/admin/website-settings': typeof AdminWebsiteSettingsRoute
+  '/api/capabilities': typeof ApiCapabilitiesRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/health': typeof ApiHealthRouteWithChildren
   '/api/quote': typeof ApiQuoteRoute
+  '/api/trusted-brands': typeof ApiTrustedBrandsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/client/deliveries': typeof ClientDeliveriesRouteWithChildren
+  '/client/invoices': typeof ClientInvoicesRouteWithChildren
   '/client/login': typeof ClientLoginRoute
+  '/client/maintenance': typeof ClientMaintenanceRouteWithChildren
+  '/client/notifications': typeof ClientNotificationsRoute
+  '/client/payments': typeof ClientPaymentsRoute
+  '/client/profile': typeof ClientProfileRoute
+  '/client/projects': typeof ClientProjectsRouteWithChildren
+  '/client/security': typeof ClientSecurityRoute
+  '/client/support': typeof ClientSupportRouteWithChildren
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/client/': typeof ClientIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRouteWithChildren
+  '/admin/blog/authors': typeof AdminBlogAuthorsRoute
+  '/admin/blog/categories': typeof AdminBlogCategoriesRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
+  '/admin/blog/tags': typeof AdminBlogTagsRoute
+  '/admin/clients/$clientId': typeof AdminClientsClientIdRoute
+  '/admin/contact-messages/$messageId': typeof AdminContactMessagesMessageIdRoute
   '/admin/deliveries/$projectId': typeof AdminDeliveriesProjectIdRoute
+  '/admin/employees/$employeeId': typeof AdminEmployeesEmployeeIdRouteWithChildren
+  '/admin/employees/new': typeof AdminEmployeesNewRoute
+  '/admin/invoices/$invoiceId': typeof AdminInvoicesInvoiceIdRouteWithChildren
+  '/admin/invoices/new': typeof AdminInvoicesNewRoute
+  '/admin/leads/$leadId': typeof AdminLeadsLeadIdRoute
+  '/admin/maintenance-plans/$planId': typeof AdminMaintenancePlansPlanIdRouteWithChildren
+  '/admin/maintenance-plans/new': typeof AdminMaintenancePlansNewRoute
+  '/admin/newsletter/campaigns': typeof AdminNewsletterCampaignsRouteWithChildren
+  '/admin/newsletter/subscribers': typeof AdminNewsletterSubscribersRouteWithChildren
+  '/admin/payments/$paymentId': typeof AdminPaymentsPaymentIdRoute
   '/admin/projects/$projectId': typeof AdminProjectsProjectIdRouteWithChildren
   '/admin/projects/new': typeof AdminProjectsNewRoute
+  '/admin/quote-requests/$quoteId': typeof AdminQuoteRequestsQuoteIdRoute
   '/admin/services/$serviceId': typeof AdminServicesServiceIdRouteWithChildren
   '/admin/services/new': typeof AdminServicesNewRoute
+  '/admin/team/$memberId': typeof AdminTeamMemberIdRouteWithChildren
+  '/admin/team/new': typeof AdminTeamNewRoute
+  '/admin/testimonials/$testimonialId': typeof AdminTestimonialsTestimonialIdRouteWithChildren
+  '/admin/testimonials/new': typeof AdminTestimonialsNewRoute
+  '/admin/trusted-brands/new': typeof AdminTrustedBrandsNewRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/api/admin/analytics': typeof ApiAdminAnalyticsRoute
+  '/api/admin/blog': typeof ApiAdminBlogRouteWithChildren
+  '/api/admin/clients': typeof ApiAdminClientsRouteWithChildren
+  '/api/admin/contact-messages': typeof ApiAdminContactMessagesRouteWithChildren
+  '/api/admin/content-dashboard': typeof ApiAdminContentDashboardRoute
   '/api/admin/deliveries': typeof ApiAdminDeliveriesRouteWithChildren
+  '/api/admin/employees': typeof ApiAdminEmployeesRouteWithChildren
+  '/api/admin/invoices': typeof ApiAdminInvoicesRouteWithChildren
+  '/api/admin/leads': typeof ApiAdminLeadsRouteWithChildren
+  '/api/admin/maintenance-plans': typeof ApiAdminMaintenancePlansRouteWithChildren
+  '/api/admin/media': typeof ApiAdminMediaRouteWithChildren
+  '/api/admin/notifications': typeof ApiAdminNotificationsRouteWithChildren
+  '/api/admin/payments': typeof ApiAdminPaymentsRouteWithChildren
   '/api/admin/projects': typeof ApiAdminProjectsRouteWithChildren
+  '/api/admin/quote-requests': typeof ApiAdminQuoteRequestsRouteWithChildren
+  '/api/admin/seo-settings': typeof ApiAdminSeoSettingsRoute
   '/api/admin/services': typeof ApiAdminServicesRouteWithChildren
+  '/api/admin/team': typeof ApiAdminTeamRouteWithChildren
+  '/api/admin/testimonials': typeof ApiAdminTestimonialsRouteWithChildren
+  '/api/admin/trusted-brands': typeof ApiAdminTrustedBrandsRouteWithChildren
+  '/api/admin/users': typeof ApiAdminUsersRouteWithChildren
+  '/api/admin/website-settings': typeof ApiAdminWebsiteSettingsRoute
   '/api/auth/csrf': typeof ApiAuthCsrfRoute
   '/api/auth/forgot-password': typeof ApiAuthForgotPasswordRoute
   '/api/auth/google': typeof ApiAuthGoogleRouteWithChildren
@@ -616,20 +2302,141 @@ export interface FileRoutesById {
   '/api/auth/reset-password': typeof ApiAuthResetPasswordRoute
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/auth/verify-email': typeof ApiAuthVerifyEmailRoute
+  '/api/client/dashboard': typeof ApiClientDashboardRoute
+  '/api/client/deliveries': typeof ApiClientDeliveriesRouteWithChildren
+  '/api/client/invoices': typeof ApiClientInvoicesRouteWithChildren
+  '/api/client/maintenance': typeof ApiClientMaintenanceRouteWithChildren
+  '/api/client/notifications': typeof ApiClientNotificationsRouteWithChildren
+  '/api/client/payments': typeof ApiClientPaymentsRouteWithChildren
+  '/api/client/profile': typeof ApiClientProfileRoute
+  '/api/client/projects': typeof ApiClientProjectsRouteWithChildren
+  '/api/client/security': typeof ApiClientSecurityRouteWithChildren
+  '/api/client/support': typeof ApiClientSupportRouteWithChildren
+  '/api/health/database': typeof ApiHealthDatabaseRoute
+  '/api/health/email': typeof ApiHealthEmailRoute
+  '/api/health/media': typeof ApiHealthMediaRoute
+  '/api/health/payment': typeof ApiHealthPaymentRoute
+  '/api/jobs/run': typeof ApiJobsRunRoute
+  '/api/newsletter/subscribe': typeof ApiNewsletterSubscribeRoute
+  '/api/newsletter/unsubscribe': typeof ApiNewsletterUnsubscribeRoute
+  '/client/deliveries/$deliveryId': typeof ClientDeliveriesDeliveryIdRoute
+  '/client/invoices/$invoiceId': typeof ClientInvoicesInvoiceIdRoute
+  '/client/maintenance/$planId': typeof ClientMaintenancePlanIdRoute
+  '/client/projects/$projectId': typeof ClientProjectsProjectIdRoute
+  '/client/support/$ticketId': typeof ClientSupportTicketIdRoute
+  '/client/support/new': typeof ClientSupportNewRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
+  '/admin/clients/': typeof AdminClientsIndexRoute
+  '/admin/contact-messages/': typeof AdminContactMessagesIndexRoute
   '/admin/deliveries/': typeof AdminDeliveriesIndexRoute
+  '/admin/employees/': typeof AdminEmployeesIndexRoute
+  '/admin/invoices/': typeof AdminInvoicesIndexRoute
+  '/admin/leads/': typeof AdminLeadsIndexRoute
+  '/admin/maintenance-plans/': typeof AdminMaintenancePlansIndexRoute
+  '/admin/newsletter/': typeof AdminNewsletterIndexRoute
+  '/admin/payments/': typeof AdminPaymentsIndexRoute
   '/admin/projects/': typeof AdminProjectsIndexRoute
+  '/admin/quote-requests/': typeof AdminQuoteRequestsIndexRoute
   '/admin/services/': typeof AdminServicesIndexRoute
+  '/admin/team/': typeof AdminTeamIndexRoute
+  '/admin/testimonials/': typeof AdminTestimonialsIndexRoute
+  '/admin/trusted-brands/': typeof AdminTrustedBrandsIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/client/deliveries/': typeof ClientDeliveriesIndexRoute
+  '/client/invoices/': typeof ClientInvoicesIndexRoute
+  '/client/maintenance/': typeof ClientMaintenanceIndexRoute
+  '/client/projects/': typeof ClientProjectsIndexRoute
+  '/client/support/': typeof ClientSupportIndexRoute
+  '/admin/blog/$postId/edit': typeof AdminBlogPostIdEditRoute
+  '/admin/employees/$employeeId/edit': typeof AdminEmployeesEmployeeIdEditRoute
+  '/admin/invoices/$invoiceId/edit': typeof AdminInvoicesInvoiceIdEditRoute
+  '/admin/maintenance-plans/$planId/edit': typeof AdminMaintenancePlansPlanIdEditRoute
+  '/admin/newsletter/campaigns/$campaignId': typeof AdminNewsletterCampaignsCampaignIdRouteWithChildren
+  '/admin/newsletter/campaigns/new': typeof AdminNewsletterCampaignsNewRoute
+  '/admin/newsletter/subscribers/$subscriberId': typeof AdminNewsletterSubscribersSubscriberIdRoute
   '/admin/projects/$projectId/edit': typeof AdminProjectsProjectIdEditRoute
   '/admin/services/$serviceId/edit': typeof AdminServicesServiceIdEditRoute
+  '/admin/team/$memberId/edit': typeof AdminTeamMemberIdEditRoute
+  '/admin/testimonials/$testimonialId/edit': typeof AdminTestimonialsTestimonialIdEditRoute
+  '/admin/trusted-brands/$brandId/edit': typeof AdminTrustedBrandsBrandIdEditRoute
+  '/api/admin/blog/$postId': typeof ApiAdminBlogPostIdRouteWithChildren
+  '/api/admin/blog/authors': typeof ApiAdminBlogAuthorsRouteWithChildren
+  '/api/admin/blog/bulk': typeof ApiAdminBlogBulkRoute
+  '/api/admin/blog/categories': typeof ApiAdminBlogCategoriesRouteWithChildren
+  '/api/admin/blog/tags': typeof ApiAdminBlogTagsRouteWithChildren
+  '/api/admin/clients/$clientId': typeof ApiAdminClientsClientIdRoute
+  '/api/admin/contact-messages/$messageId': typeof ApiAdminContactMessagesMessageIdRouteWithChildren
+  '/api/admin/contact-messages/bulk': typeof ApiAdminContactMessagesBulkRoute
   '/api/admin/deliveries/$projectId': typeof ApiAdminDeliveriesProjectIdRoute
+  '/api/admin/employees/$employeeId': typeof ApiAdminEmployeesEmployeeIdRoute
+  '/api/admin/invoices/$invoiceId': typeof ApiAdminInvoicesInvoiceIdRouteWithChildren
+  '/api/admin/leads/$leadId': typeof ApiAdminLeadsLeadIdRouteWithChildren
+  '/api/admin/leads/bulk': typeof ApiAdminLeadsBulkRoute
+  '/api/admin/maintenance-plans/$planId': typeof ApiAdminMaintenancePlansPlanIdRoute
+  '/api/admin/media/$assetId': typeof ApiAdminMediaAssetIdRoute
+  '/api/admin/media/bulk': typeof ApiAdminMediaBulkRoute
+  '/api/admin/media/storage-health': typeof ApiAdminMediaStorageHealthRoute
+  '/api/admin/newsletter/campaigns': typeof ApiAdminNewsletterCampaignsRouteWithChildren
+  '/api/admin/newsletter/subscribers': typeof ApiAdminNewsletterSubscribersRouteWithChildren
+  '/api/admin/notifications/$notificationId': typeof ApiAdminNotificationsNotificationIdRoute
+  '/api/admin/notifications/mark-all': typeof ApiAdminNotificationsMarkAllRoute
+  '/api/admin/payments/$paymentId': typeof ApiAdminPaymentsPaymentIdRoute
   '/api/admin/projects/$projectId': typeof ApiAdminProjectsProjectIdRouteWithChildren
   '/api/admin/projects/bulk': typeof ApiAdminProjectsBulkRoute
+  '/api/admin/quote-requests/$quoteId': typeof ApiAdminQuoteRequestsQuoteIdRouteWithChildren
+  '/api/admin/quote-requests/bulk': typeof ApiAdminQuoteRequestsBulkRoute
   '/api/admin/services/$serviceId': typeof ApiAdminServicesServiceIdRouteWithChildren
   '/api/admin/services/bulk': typeof ApiAdminServicesBulkRoute
+  '/api/admin/team/$memberId': typeof ApiAdminTeamMemberIdRoute
+  '/api/admin/team/bulk': typeof ApiAdminTeamBulkRoute
+  '/api/admin/testimonials/$testimonialId': typeof ApiAdminTestimonialsTestimonialIdRoute
+  '/api/admin/testimonials/bulk': typeof ApiAdminTestimonialsBulkRoute
+  '/api/admin/trusted-brands/$brandId': typeof ApiAdminTrustedBrandsBrandIdRoute
+  '/api/admin/trusted-brands/bulk': typeof ApiAdminTrustedBrandsBulkRoute
+  '/api/admin/users/$userId': typeof ApiAdminUsersUserIdRouteWithChildren
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/auth/linkedin/callback': typeof ApiAuthLinkedinCallbackRoute
+  '/api/client/deliveries/$deliveryId': typeof ApiClientDeliveriesDeliveryIdRouteWithChildren
+  '/api/client/invoices/$invoiceId': typeof ApiClientInvoicesInvoiceIdRouteWithChildren
+  '/api/client/maintenance/$planId': typeof ApiClientMaintenancePlanIdRouteWithChildren
+  '/api/client/notifications/$notificationId': typeof ApiClientNotificationsNotificationIdRoute
+  '/api/client/notifications/mark-all': typeof ApiClientNotificationsMarkAllRoute
+  '/api/client/payments/orders': typeof ApiClientPaymentsOrdersRoute
+  '/api/client/payments/verify': typeof ApiClientPaymentsVerifyRoute
+  '/api/client/projects/$projectId': typeof ApiClientProjectsProjectIdRoute
+  '/api/client/security/account-deletion': typeof ApiClientSecurityAccountDeletionRoute
+  '/api/client/security/password': typeof ApiClientSecurityPasswordRoute
+  '/api/client/security/sessions': typeof ApiClientSecuritySessionsRoute
+  '/api/client/support/$ticketId': typeof ApiClientSupportTicketIdRoute
+  '/api/payments/razorpay/webhook': typeof ApiPaymentsRazorpayWebhookRoute
+  '/admin/newsletter/campaigns/': typeof AdminNewsletterCampaignsIndexRoute
+  '/admin/newsletter/subscribers/': typeof AdminNewsletterSubscribersIndexRoute
+  '/admin/newsletter/campaigns/$campaignId/edit': typeof AdminNewsletterCampaignsCampaignIdEditRoute
+  '/api/admin/blog/$postId/duplicate': typeof ApiAdminBlogPostIdDuplicateRoute
+  '/api/admin/blog/authors/$authorId': typeof ApiAdminBlogAuthorsAuthorIdRoute
+  '/api/admin/blog/categories/$categoryId': typeof ApiAdminBlogCategoriesCategoryIdRoute
+  '/api/admin/blog/tags/$tagId': typeof ApiAdminBlogTagsTagIdRoute
+  '/api/admin/blog/tags/merge': typeof ApiAdminBlogTagsMergeRoute
+  '/api/admin/contact-messages/$messageId/convert': typeof ApiAdminContactMessagesMessageIdConvertRoute
+  '/api/admin/contact-messages/$messageId/notes': typeof ApiAdminContactMessagesMessageIdNotesRoute
+  '/api/admin/employees/presets/$preset': typeof ApiAdminEmployeesPresetsPresetRoute
+  '/api/admin/invoices/$invoiceId/print': typeof ApiAdminInvoicesInvoiceIdPrintRoute
+  '/api/admin/leads/$leadId/convert': typeof ApiAdminLeadsLeadIdConvertRoute
+  '/api/admin/leads/$leadId/notes': typeof ApiAdminLeadsLeadIdNotesRoute
+  '/api/admin/newsletter/campaigns/$campaignId': typeof ApiAdminNewsletterCampaignsCampaignIdRouteWithChildren
+  '/api/admin/newsletter/subscribers/$subscriberId': typeof ApiAdminNewsletterSubscribersSubscriberIdRoute
+  '/api/admin/newsletter/subscribers/bulk': typeof ApiAdminNewsletterSubscribersBulkRoute
   '/api/admin/projects/$projectId/duplicate': typeof ApiAdminProjectsProjectIdDuplicateRoute
+  '/api/admin/quote-requests/$quoteId/convert': typeof ApiAdminQuoteRequestsQuoteIdConvertRoute
+  '/api/admin/quote-requests/$quoteId/convert-client': typeof ApiAdminQuoteRequestsQuoteIdConvertClientRoute
+  '/api/admin/quote-requests/$quoteId/notes': typeof ApiAdminQuoteRequestsQuoteIdNotesRoute
   '/api/admin/services/$serviceId/duplicate': typeof ApiAdminServicesServiceIdDuplicateRoute
+  '/api/admin/users/$userId/sessions': typeof ApiAdminUsersUserIdSessionsRoute
+  '/api/client/deliveries/$deliveryId/approval': typeof ApiClientDeliveriesDeliveryIdApprovalRoute
+  '/api/client/deliveries/$deliveryId/revisions': typeof ApiClientDeliveriesDeliveryIdRevisionsRoute
+  '/api/client/invoices/$invoiceId/print': typeof ApiClientInvoicesInvoiceIdPrintRoute
+  '/api/client/maintenance/$planId/request': typeof ApiClientMaintenancePlanIdRequestRoute
+  '/api/admin/newsletter/campaigns/$campaignId/action': typeof ApiAdminNewsletterCampaignsCampaignIdActionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -655,29 +2462,103 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unauthorized'
     | '/verify-email'
+    | '/admin/analytics'
+    | '/admin/blog'
+    | '/admin/clients'
+    | '/admin/contact-messages'
     | '/admin/deliveries'
+    | '/admin/employees'
+    | '/admin/invoices'
+    | '/admin/leads'
     | '/admin/login'
+    | '/admin/maintenance-plans'
+    | '/admin/media'
+    | '/admin/newsletter'
+    | '/admin/payments'
     | '/admin/profile'
     | '/admin/projects'
+    | '/admin/quote-requests'
+    | '/admin/seo-settings'
     | '/admin/services'
+    | '/admin/team'
+    | '/admin/testimonials'
+    | '/admin/trusted-brands'
+    | '/admin/users'
+    | '/admin/website-settings'
+    | '/api/capabilities'
     | '/api/contact'
+    | '/api/health'
     | '/api/quote'
+    | '/api/trusted-brands'
     | '/blog/$slug'
+    | '/client/deliveries'
+    | '/client/invoices'
     | '/client/login'
+    | '/client/maintenance'
+    | '/client/notifications'
+    | '/client/payments'
+    | '/client/profile'
+    | '/client/projects'
+    | '/client/security'
+    | '/client/support'
     | '/projects/$slug'
     | '/services/$slug'
     | '/admin/'
     | '/blog/'
+    | '/client/'
     | '/projects/'
     | '/services/'
+    | '/admin/blog/$postId'
+    | '/admin/blog/authors'
+    | '/admin/blog/categories'
+    | '/admin/blog/new'
+    | '/admin/blog/tags'
+    | '/admin/clients/$clientId'
+    | '/admin/contact-messages/$messageId'
     | '/admin/deliveries/$projectId'
+    | '/admin/employees/$employeeId'
+    | '/admin/employees/new'
+    | '/admin/invoices/$invoiceId'
+    | '/admin/invoices/new'
+    | '/admin/leads/$leadId'
+    | '/admin/maintenance-plans/$planId'
+    | '/admin/maintenance-plans/new'
+    | '/admin/newsletter/campaigns'
+    | '/admin/newsletter/subscribers'
+    | '/admin/payments/$paymentId'
     | '/admin/projects/$projectId'
     | '/admin/projects/new'
+    | '/admin/quote-requests/$quoteId'
     | '/admin/services/$serviceId'
     | '/admin/services/new'
+    | '/admin/team/$memberId'
+    | '/admin/team/new'
+    | '/admin/testimonials/$testimonialId'
+    | '/admin/testimonials/new'
+    | '/admin/trusted-brands/new'
+    | '/admin/users/$userId'
+    | '/api/admin/analytics'
+    | '/api/admin/blog'
+    | '/api/admin/clients'
+    | '/api/admin/contact-messages'
+    | '/api/admin/content-dashboard'
     | '/api/admin/deliveries'
+    | '/api/admin/employees'
+    | '/api/admin/invoices'
+    | '/api/admin/leads'
+    | '/api/admin/maintenance-plans'
+    | '/api/admin/media'
+    | '/api/admin/notifications'
+    | '/api/admin/payments'
     | '/api/admin/projects'
+    | '/api/admin/quote-requests'
+    | '/api/admin/seo-settings'
     | '/api/admin/services'
+    | '/api/admin/team'
+    | '/api/admin/testimonials'
+    | '/api/admin/trusted-brands'
+    | '/api/admin/users'
+    | '/api/admin/website-settings'
     | '/api/auth/csrf'
     | '/api/auth/forgot-password'
     | '/api/auth/google'
@@ -688,25 +2569,145 @@ export interface FileRouteTypes {
     | '/api/auth/reset-password'
     | '/api/auth/signup'
     | '/api/auth/verify-email'
+    | '/api/client/dashboard'
+    | '/api/client/deliveries'
+    | '/api/client/invoices'
+    | '/api/client/maintenance'
+    | '/api/client/notifications'
+    | '/api/client/payments'
+    | '/api/client/profile'
+    | '/api/client/projects'
+    | '/api/client/security'
+    | '/api/client/support'
+    | '/api/health/database'
+    | '/api/health/email'
+    | '/api/health/media'
+    | '/api/health/payment'
+    | '/api/jobs/run'
+    | '/api/newsletter/subscribe'
+    | '/api/newsletter/unsubscribe'
+    | '/client/deliveries/$deliveryId'
+    | '/client/invoices/$invoiceId'
+    | '/client/maintenance/$planId'
+    | '/client/projects/$projectId'
+    | '/client/support/$ticketId'
+    | '/client/support/new'
+    | '/admin/blog/'
+    | '/admin/clients/'
+    | '/admin/contact-messages/'
     | '/admin/deliveries/'
+    | '/admin/employees/'
+    | '/admin/invoices/'
+    | '/admin/leads/'
+    | '/admin/maintenance-plans/'
+    | '/admin/newsletter/'
+    | '/admin/payments/'
     | '/admin/projects/'
+    | '/admin/quote-requests/'
     | '/admin/services/'
+    | '/admin/team/'
+    | '/admin/testimonials/'
+    | '/admin/trusted-brands/'
+    | '/admin/users/'
+    | '/client/deliveries/'
+    | '/client/invoices/'
+    | '/client/maintenance/'
+    | '/client/projects/'
+    | '/client/support/'
+    | '/admin/blog/$postId/edit'
+    | '/admin/employees/$employeeId/edit'
+    | '/admin/invoices/$invoiceId/edit'
+    | '/admin/maintenance-plans/$planId/edit'
+    | '/admin/newsletter/campaigns/$campaignId'
+    | '/admin/newsletter/campaigns/new'
+    | '/admin/newsletter/subscribers/$subscriberId'
     | '/admin/projects/$projectId/edit'
     | '/admin/services/$serviceId/edit'
+    | '/admin/team/$memberId/edit'
+    | '/admin/testimonials/$testimonialId/edit'
+    | '/admin/trusted-brands/$brandId/edit'
+    | '/api/admin/blog/$postId'
+    | '/api/admin/blog/authors'
+    | '/api/admin/blog/bulk'
+    | '/api/admin/blog/categories'
+    | '/api/admin/blog/tags'
+    | '/api/admin/clients/$clientId'
+    | '/api/admin/contact-messages/$messageId'
+    | '/api/admin/contact-messages/bulk'
     | '/api/admin/deliveries/$projectId'
+    | '/api/admin/employees/$employeeId'
+    | '/api/admin/invoices/$invoiceId'
+    | '/api/admin/leads/$leadId'
+    | '/api/admin/leads/bulk'
+    | '/api/admin/maintenance-plans/$planId'
+    | '/api/admin/media/$assetId'
+    | '/api/admin/media/bulk'
+    | '/api/admin/media/storage-health'
+    | '/api/admin/newsletter/campaigns'
+    | '/api/admin/newsletter/subscribers'
+    | '/api/admin/notifications/$notificationId'
+    | '/api/admin/notifications/mark-all'
+    | '/api/admin/payments/$paymentId'
     | '/api/admin/projects/$projectId'
     | '/api/admin/projects/bulk'
+    | '/api/admin/quote-requests/$quoteId'
+    | '/api/admin/quote-requests/bulk'
     | '/api/admin/services/$serviceId'
     | '/api/admin/services/bulk'
+    | '/api/admin/team/$memberId'
+    | '/api/admin/team/bulk'
+    | '/api/admin/testimonials/$testimonialId'
+    | '/api/admin/testimonials/bulk'
+    | '/api/admin/trusted-brands/$brandId'
+    | '/api/admin/trusted-brands/bulk'
+    | '/api/admin/users/$userId'
     | '/api/auth/google/callback'
     | '/api/auth/linkedin/callback'
+    | '/api/client/deliveries/$deliveryId'
+    | '/api/client/invoices/$invoiceId'
+    | '/api/client/maintenance/$planId'
+    | '/api/client/notifications/$notificationId'
+    | '/api/client/notifications/mark-all'
+    | '/api/client/payments/orders'
+    | '/api/client/payments/verify'
+    | '/api/client/projects/$projectId'
+    | '/api/client/security/account-deletion'
+    | '/api/client/security/password'
+    | '/api/client/security/sessions'
+    | '/api/client/support/$ticketId'
+    | '/api/payments/razorpay/webhook'
+    | '/admin/newsletter/campaigns/'
+    | '/admin/newsletter/subscribers/'
+    | '/admin/newsletter/campaigns/$campaignId/edit'
+    | '/api/admin/blog/$postId/duplicate'
+    | '/api/admin/blog/authors/$authorId'
+    | '/api/admin/blog/categories/$categoryId'
+    | '/api/admin/blog/tags/$tagId'
+    | '/api/admin/blog/tags/merge'
+    | '/api/admin/contact-messages/$messageId/convert'
+    | '/api/admin/contact-messages/$messageId/notes'
+    | '/api/admin/employees/presets/$preset'
+    | '/api/admin/invoices/$invoiceId/print'
+    | '/api/admin/leads/$leadId/convert'
+    | '/api/admin/leads/$leadId/notes'
+    | '/api/admin/newsletter/campaigns/$campaignId'
+    | '/api/admin/newsletter/subscribers/$subscriberId'
+    | '/api/admin/newsletter/subscribers/bulk'
     | '/api/admin/projects/$projectId/duplicate'
+    | '/api/admin/quote-requests/$quoteId/convert'
+    | '/api/admin/quote-requests/$quoteId/convert-client'
+    | '/api/admin/quote-requests/$quoteId/notes'
     | '/api/admin/services/$serviceId/duplicate'
+    | '/api/admin/users/$userId/sessions'
+    | '/api/client/deliveries/$deliveryId/approval'
+    | '/api/client/deliveries/$deliveryId/revisions'
+    | '/api/client/invoices/$invoiceId/print'
+    | '/api/client/maintenance/$planId/request'
+    | '/api/admin/newsletter/campaigns/$campaignId/action'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/client'
     | '/contact'
     | '/cookie-policy'
     | '/forgot-password'
@@ -721,26 +2722,79 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unauthorized'
     | '/verify-email'
+    | '/admin/analytics'
     | '/admin/login'
+    | '/admin/media'
     | '/admin/profile'
+    | '/admin/seo-settings'
+    | '/admin/website-settings'
+    | '/api/capabilities'
     | '/api/contact'
+    | '/api/health'
     | '/api/quote'
+    | '/api/trusted-brands'
     | '/blog/$slug'
     | '/client/login'
+    | '/client/notifications'
+    | '/client/payments'
+    | '/client/profile'
+    | '/client/security'
     | '/projects/$slug'
     | '/services/$slug'
     | '/admin'
     | '/blog'
+    | '/client'
     | '/projects'
     | '/services'
+    | '/admin/blog/$postId'
+    | '/admin/blog/authors'
+    | '/admin/blog/categories'
+    | '/admin/blog/new'
+    | '/admin/blog/tags'
+    | '/admin/clients/$clientId'
+    | '/admin/contact-messages/$messageId'
     | '/admin/deliveries/$projectId'
+    | '/admin/employees/$employeeId'
+    | '/admin/employees/new'
+    | '/admin/invoices/$invoiceId'
+    | '/admin/invoices/new'
+    | '/admin/leads/$leadId'
+    | '/admin/maintenance-plans/$planId'
+    | '/admin/maintenance-plans/new'
+    | '/admin/payments/$paymentId'
     | '/admin/projects/$projectId'
     | '/admin/projects/new'
+    | '/admin/quote-requests/$quoteId'
     | '/admin/services/$serviceId'
     | '/admin/services/new'
+    | '/admin/team/$memberId'
+    | '/admin/team/new'
+    | '/admin/testimonials/$testimonialId'
+    | '/admin/testimonials/new'
+    | '/admin/trusted-brands/new'
+    | '/admin/users/$userId'
+    | '/api/admin/analytics'
+    | '/api/admin/blog'
+    | '/api/admin/clients'
+    | '/api/admin/contact-messages'
+    | '/api/admin/content-dashboard'
     | '/api/admin/deliveries'
+    | '/api/admin/employees'
+    | '/api/admin/invoices'
+    | '/api/admin/leads'
+    | '/api/admin/maintenance-plans'
+    | '/api/admin/media'
+    | '/api/admin/notifications'
+    | '/api/admin/payments'
     | '/api/admin/projects'
+    | '/api/admin/quote-requests'
+    | '/api/admin/seo-settings'
     | '/api/admin/services'
+    | '/api/admin/team'
+    | '/api/admin/testimonials'
+    | '/api/admin/trusted-brands'
+    | '/api/admin/users'
+    | '/api/admin/website-settings'
     | '/api/auth/csrf'
     | '/api/auth/forgot-password'
     | '/api/auth/google'
@@ -751,20 +2805,141 @@ export interface FileRouteTypes {
     | '/api/auth/reset-password'
     | '/api/auth/signup'
     | '/api/auth/verify-email'
+    | '/api/client/dashboard'
+    | '/api/client/deliveries'
+    | '/api/client/invoices'
+    | '/api/client/maintenance'
+    | '/api/client/notifications'
+    | '/api/client/payments'
+    | '/api/client/profile'
+    | '/api/client/projects'
+    | '/api/client/security'
+    | '/api/client/support'
+    | '/api/health/database'
+    | '/api/health/email'
+    | '/api/health/media'
+    | '/api/health/payment'
+    | '/api/jobs/run'
+    | '/api/newsletter/subscribe'
+    | '/api/newsletter/unsubscribe'
+    | '/client/deliveries/$deliveryId'
+    | '/client/invoices/$invoiceId'
+    | '/client/maintenance/$planId'
+    | '/client/projects/$projectId'
+    | '/client/support/$ticketId'
+    | '/client/support/new'
+    | '/admin/blog'
+    | '/admin/clients'
+    | '/admin/contact-messages'
     | '/admin/deliveries'
+    | '/admin/employees'
+    | '/admin/invoices'
+    | '/admin/leads'
+    | '/admin/maintenance-plans'
+    | '/admin/newsletter'
+    | '/admin/payments'
     | '/admin/projects'
+    | '/admin/quote-requests'
     | '/admin/services'
+    | '/admin/team'
+    | '/admin/testimonials'
+    | '/admin/trusted-brands'
+    | '/admin/users'
+    | '/client/deliveries'
+    | '/client/invoices'
+    | '/client/maintenance'
+    | '/client/projects'
+    | '/client/support'
+    | '/admin/blog/$postId/edit'
+    | '/admin/employees/$employeeId/edit'
+    | '/admin/invoices/$invoiceId/edit'
+    | '/admin/maintenance-plans/$planId/edit'
+    | '/admin/newsletter/campaigns/$campaignId'
+    | '/admin/newsletter/campaigns/new'
+    | '/admin/newsletter/subscribers/$subscriberId'
     | '/admin/projects/$projectId/edit'
     | '/admin/services/$serviceId/edit'
+    | '/admin/team/$memberId/edit'
+    | '/admin/testimonials/$testimonialId/edit'
+    | '/admin/trusted-brands/$brandId/edit'
+    | '/api/admin/blog/$postId'
+    | '/api/admin/blog/authors'
+    | '/api/admin/blog/bulk'
+    | '/api/admin/blog/categories'
+    | '/api/admin/blog/tags'
+    | '/api/admin/clients/$clientId'
+    | '/api/admin/contact-messages/$messageId'
+    | '/api/admin/contact-messages/bulk'
     | '/api/admin/deliveries/$projectId'
+    | '/api/admin/employees/$employeeId'
+    | '/api/admin/invoices/$invoiceId'
+    | '/api/admin/leads/$leadId'
+    | '/api/admin/leads/bulk'
+    | '/api/admin/maintenance-plans/$planId'
+    | '/api/admin/media/$assetId'
+    | '/api/admin/media/bulk'
+    | '/api/admin/media/storage-health'
+    | '/api/admin/newsletter/campaigns'
+    | '/api/admin/newsletter/subscribers'
+    | '/api/admin/notifications/$notificationId'
+    | '/api/admin/notifications/mark-all'
+    | '/api/admin/payments/$paymentId'
     | '/api/admin/projects/$projectId'
     | '/api/admin/projects/bulk'
+    | '/api/admin/quote-requests/$quoteId'
+    | '/api/admin/quote-requests/bulk'
     | '/api/admin/services/$serviceId'
     | '/api/admin/services/bulk'
+    | '/api/admin/team/$memberId'
+    | '/api/admin/team/bulk'
+    | '/api/admin/testimonials/$testimonialId'
+    | '/api/admin/testimonials/bulk'
+    | '/api/admin/trusted-brands/$brandId'
+    | '/api/admin/trusted-brands/bulk'
+    | '/api/admin/users/$userId'
     | '/api/auth/google/callback'
     | '/api/auth/linkedin/callback'
+    | '/api/client/deliveries/$deliveryId'
+    | '/api/client/invoices/$invoiceId'
+    | '/api/client/maintenance/$planId'
+    | '/api/client/notifications/$notificationId'
+    | '/api/client/notifications/mark-all'
+    | '/api/client/payments/orders'
+    | '/api/client/payments/verify'
+    | '/api/client/projects/$projectId'
+    | '/api/client/security/account-deletion'
+    | '/api/client/security/password'
+    | '/api/client/security/sessions'
+    | '/api/client/support/$ticketId'
+    | '/api/payments/razorpay/webhook'
+    | '/admin/newsletter/campaigns'
+    | '/admin/newsletter/subscribers'
+    | '/admin/newsletter/campaigns/$campaignId/edit'
+    | '/api/admin/blog/$postId/duplicate'
+    | '/api/admin/blog/authors/$authorId'
+    | '/api/admin/blog/categories/$categoryId'
+    | '/api/admin/blog/tags/$tagId'
+    | '/api/admin/blog/tags/merge'
+    | '/api/admin/contact-messages/$messageId/convert'
+    | '/api/admin/contact-messages/$messageId/notes'
+    | '/api/admin/employees/presets/$preset'
+    | '/api/admin/invoices/$invoiceId/print'
+    | '/api/admin/leads/$leadId/convert'
+    | '/api/admin/leads/$leadId/notes'
+    | '/api/admin/newsletter/campaigns/$campaignId'
+    | '/api/admin/newsletter/subscribers/$subscriberId'
+    | '/api/admin/newsletter/subscribers/bulk'
     | '/api/admin/projects/$projectId/duplicate'
+    | '/api/admin/quote-requests/$quoteId/convert'
+    | '/api/admin/quote-requests/$quoteId/convert-client'
+    | '/api/admin/quote-requests/$quoteId/notes'
     | '/api/admin/services/$serviceId/duplicate'
+    | '/api/admin/users/$userId/sessions'
+    | '/api/client/deliveries/$deliveryId/approval'
+    | '/api/client/deliveries/$deliveryId/revisions'
+    | '/api/client/invoices/$invoiceId/print'
+    | '/api/client/maintenance/$planId/request'
+    | '/api/admin/newsletter/campaigns/$campaignId/action'
   id:
     | '__root__'
     | '/'
@@ -788,29 +2963,103 @@ export interface FileRouteTypes {
     | '/terms-and-conditions'
     | '/unauthorized'
     | '/verify-email'
+    | '/admin/analytics'
+    | '/admin/blog'
+    | '/admin/clients'
+    | '/admin/contact-messages'
     | '/admin/deliveries'
+    | '/admin/employees'
+    | '/admin/invoices'
+    | '/admin/leads'
     | '/admin/login'
+    | '/admin/maintenance-plans'
+    | '/admin/media'
+    | '/admin/newsletter'
+    | '/admin/payments'
     | '/admin/profile'
     | '/admin/projects'
+    | '/admin/quote-requests'
+    | '/admin/seo-settings'
     | '/admin/services'
+    | '/admin/team'
+    | '/admin/testimonials'
+    | '/admin/trusted-brands'
+    | '/admin/users'
+    | '/admin/website-settings'
+    | '/api/capabilities'
     | '/api/contact'
+    | '/api/health'
     | '/api/quote'
+    | '/api/trusted-brands'
     | '/blog/$slug'
+    | '/client/deliveries'
+    | '/client/invoices'
     | '/client/login'
+    | '/client/maintenance'
+    | '/client/notifications'
+    | '/client/payments'
+    | '/client/profile'
+    | '/client/projects'
+    | '/client/security'
+    | '/client/support'
     | '/projects/$slug'
     | '/services/$slug'
     | '/admin/'
     | '/blog/'
+    | '/client/'
     | '/projects/'
     | '/services/'
+    | '/admin/blog/$postId'
+    | '/admin/blog/authors'
+    | '/admin/blog/categories'
+    | '/admin/blog/new'
+    | '/admin/blog/tags'
+    | '/admin/clients/$clientId'
+    | '/admin/contact-messages/$messageId'
     | '/admin/deliveries/$projectId'
+    | '/admin/employees/$employeeId'
+    | '/admin/employees/new'
+    | '/admin/invoices/$invoiceId'
+    | '/admin/invoices/new'
+    | '/admin/leads/$leadId'
+    | '/admin/maintenance-plans/$planId'
+    | '/admin/maintenance-plans/new'
+    | '/admin/newsletter/campaigns'
+    | '/admin/newsletter/subscribers'
+    | '/admin/payments/$paymentId'
     | '/admin/projects/$projectId'
     | '/admin/projects/new'
+    | '/admin/quote-requests/$quoteId'
     | '/admin/services/$serviceId'
     | '/admin/services/new'
+    | '/admin/team/$memberId'
+    | '/admin/team/new'
+    | '/admin/testimonials/$testimonialId'
+    | '/admin/testimonials/new'
+    | '/admin/trusted-brands/new'
+    | '/admin/users/$userId'
+    | '/api/admin/analytics'
+    | '/api/admin/blog'
+    | '/api/admin/clients'
+    | '/api/admin/contact-messages'
+    | '/api/admin/content-dashboard'
     | '/api/admin/deliveries'
+    | '/api/admin/employees'
+    | '/api/admin/invoices'
+    | '/api/admin/leads'
+    | '/api/admin/maintenance-plans'
+    | '/api/admin/media'
+    | '/api/admin/notifications'
+    | '/api/admin/payments'
     | '/api/admin/projects'
+    | '/api/admin/quote-requests'
+    | '/api/admin/seo-settings'
     | '/api/admin/services'
+    | '/api/admin/team'
+    | '/api/admin/testimonials'
+    | '/api/admin/trusted-brands'
+    | '/api/admin/users'
+    | '/api/admin/website-settings'
     | '/api/auth/csrf'
     | '/api/auth/forgot-password'
     | '/api/auth/google'
@@ -821,20 +3070,141 @@ export interface FileRouteTypes {
     | '/api/auth/reset-password'
     | '/api/auth/signup'
     | '/api/auth/verify-email'
+    | '/api/client/dashboard'
+    | '/api/client/deliveries'
+    | '/api/client/invoices'
+    | '/api/client/maintenance'
+    | '/api/client/notifications'
+    | '/api/client/payments'
+    | '/api/client/profile'
+    | '/api/client/projects'
+    | '/api/client/security'
+    | '/api/client/support'
+    | '/api/health/database'
+    | '/api/health/email'
+    | '/api/health/media'
+    | '/api/health/payment'
+    | '/api/jobs/run'
+    | '/api/newsletter/subscribe'
+    | '/api/newsletter/unsubscribe'
+    | '/client/deliveries/$deliveryId'
+    | '/client/invoices/$invoiceId'
+    | '/client/maintenance/$planId'
+    | '/client/projects/$projectId'
+    | '/client/support/$ticketId'
+    | '/client/support/new'
+    | '/admin/blog/'
+    | '/admin/clients/'
+    | '/admin/contact-messages/'
     | '/admin/deliveries/'
+    | '/admin/employees/'
+    | '/admin/invoices/'
+    | '/admin/leads/'
+    | '/admin/maintenance-plans/'
+    | '/admin/newsletter/'
+    | '/admin/payments/'
     | '/admin/projects/'
+    | '/admin/quote-requests/'
     | '/admin/services/'
+    | '/admin/team/'
+    | '/admin/testimonials/'
+    | '/admin/trusted-brands/'
+    | '/admin/users/'
+    | '/client/deliveries/'
+    | '/client/invoices/'
+    | '/client/maintenance/'
+    | '/client/projects/'
+    | '/client/support/'
+    | '/admin/blog/$postId/edit'
+    | '/admin/employees/$employeeId/edit'
+    | '/admin/invoices/$invoiceId/edit'
+    | '/admin/maintenance-plans/$planId/edit'
+    | '/admin/newsletter/campaigns/$campaignId'
+    | '/admin/newsletter/campaigns/new'
+    | '/admin/newsletter/subscribers/$subscriberId'
     | '/admin/projects/$projectId/edit'
     | '/admin/services/$serviceId/edit'
+    | '/admin/team/$memberId/edit'
+    | '/admin/testimonials/$testimonialId/edit'
+    | '/admin/trusted-brands/$brandId/edit'
+    | '/api/admin/blog/$postId'
+    | '/api/admin/blog/authors'
+    | '/api/admin/blog/bulk'
+    | '/api/admin/blog/categories'
+    | '/api/admin/blog/tags'
+    | '/api/admin/clients/$clientId'
+    | '/api/admin/contact-messages/$messageId'
+    | '/api/admin/contact-messages/bulk'
     | '/api/admin/deliveries/$projectId'
+    | '/api/admin/employees/$employeeId'
+    | '/api/admin/invoices/$invoiceId'
+    | '/api/admin/leads/$leadId'
+    | '/api/admin/leads/bulk'
+    | '/api/admin/maintenance-plans/$planId'
+    | '/api/admin/media/$assetId'
+    | '/api/admin/media/bulk'
+    | '/api/admin/media/storage-health'
+    | '/api/admin/newsletter/campaigns'
+    | '/api/admin/newsletter/subscribers'
+    | '/api/admin/notifications/$notificationId'
+    | '/api/admin/notifications/mark-all'
+    | '/api/admin/payments/$paymentId'
     | '/api/admin/projects/$projectId'
     | '/api/admin/projects/bulk'
+    | '/api/admin/quote-requests/$quoteId'
+    | '/api/admin/quote-requests/bulk'
     | '/api/admin/services/$serviceId'
     | '/api/admin/services/bulk'
+    | '/api/admin/team/$memberId'
+    | '/api/admin/team/bulk'
+    | '/api/admin/testimonials/$testimonialId'
+    | '/api/admin/testimonials/bulk'
+    | '/api/admin/trusted-brands/$brandId'
+    | '/api/admin/trusted-brands/bulk'
+    | '/api/admin/users/$userId'
     | '/api/auth/google/callback'
     | '/api/auth/linkedin/callback'
+    | '/api/client/deliveries/$deliveryId'
+    | '/api/client/invoices/$invoiceId'
+    | '/api/client/maintenance/$planId'
+    | '/api/client/notifications/$notificationId'
+    | '/api/client/notifications/mark-all'
+    | '/api/client/payments/orders'
+    | '/api/client/payments/verify'
+    | '/api/client/projects/$projectId'
+    | '/api/client/security/account-deletion'
+    | '/api/client/security/password'
+    | '/api/client/security/sessions'
+    | '/api/client/support/$ticketId'
+    | '/api/payments/razorpay/webhook'
+    | '/admin/newsletter/campaigns/'
+    | '/admin/newsletter/subscribers/'
+    | '/admin/newsletter/campaigns/$campaignId/edit'
+    | '/api/admin/blog/$postId/duplicate'
+    | '/api/admin/blog/authors/$authorId'
+    | '/api/admin/blog/categories/$categoryId'
+    | '/api/admin/blog/tags/$tagId'
+    | '/api/admin/blog/tags/merge'
+    | '/api/admin/contact-messages/$messageId/convert'
+    | '/api/admin/contact-messages/$messageId/notes'
+    | '/api/admin/employees/presets/$preset'
+    | '/api/admin/invoices/$invoiceId/print'
+    | '/api/admin/leads/$leadId/convert'
+    | '/api/admin/leads/$leadId/notes'
+    | '/api/admin/newsletter/campaigns/$campaignId'
+    | '/api/admin/newsletter/subscribers/$subscriberId'
+    | '/api/admin/newsletter/subscribers/bulk'
     | '/api/admin/projects/$projectId/duplicate'
+    | '/api/admin/quote-requests/$quoteId/convert'
+    | '/api/admin/quote-requests/$quoteId/convert-client'
+    | '/api/admin/quote-requests/$quoteId/notes'
     | '/api/admin/services/$serviceId/duplicate'
+    | '/api/admin/users/$userId/sessions'
+    | '/api/client/deliveries/$deliveryId/approval'
+    | '/api/client/deliveries/$deliveryId/revisions'
+    | '/api/client/invoices/$invoiceId/print'
+    | '/api/client/maintenance/$planId/request'
+    | '/api/admin/newsletter/campaigns/$campaignId/action'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -859,11 +3229,33 @@ export interface RootRouteChildren {
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ApiCapabilitiesRoute: typeof ApiCapabilitiesRoute
   ApiContactRoute: typeof ApiContactRoute
+  ApiHealthRoute: typeof ApiHealthRouteWithChildren
   ApiQuoteRoute: typeof ApiQuoteRoute
+  ApiTrustedBrandsRoute: typeof ApiTrustedBrandsRoute
+  ApiAdminAnalyticsRoute: typeof ApiAdminAnalyticsRoute
+  ApiAdminBlogRoute: typeof ApiAdminBlogRouteWithChildren
+  ApiAdminClientsRoute: typeof ApiAdminClientsRouteWithChildren
+  ApiAdminContactMessagesRoute: typeof ApiAdminContactMessagesRouteWithChildren
+  ApiAdminContentDashboardRoute: typeof ApiAdminContentDashboardRoute
   ApiAdminDeliveriesRoute: typeof ApiAdminDeliveriesRouteWithChildren
+  ApiAdminEmployeesRoute: typeof ApiAdminEmployeesRouteWithChildren
+  ApiAdminInvoicesRoute: typeof ApiAdminInvoicesRouteWithChildren
+  ApiAdminLeadsRoute: typeof ApiAdminLeadsRouteWithChildren
+  ApiAdminMaintenancePlansRoute: typeof ApiAdminMaintenancePlansRouteWithChildren
+  ApiAdminMediaRoute: typeof ApiAdminMediaRouteWithChildren
+  ApiAdminNotificationsRoute: typeof ApiAdminNotificationsRouteWithChildren
+  ApiAdminPaymentsRoute: typeof ApiAdminPaymentsRouteWithChildren
   ApiAdminProjectsRoute: typeof ApiAdminProjectsRouteWithChildren
+  ApiAdminQuoteRequestsRoute: typeof ApiAdminQuoteRequestsRouteWithChildren
+  ApiAdminSeoSettingsRoute: typeof ApiAdminSeoSettingsRoute
   ApiAdminServicesRoute: typeof ApiAdminServicesRouteWithChildren
+  ApiAdminTeamRoute: typeof ApiAdminTeamRouteWithChildren
+  ApiAdminTestimonialsRoute: typeof ApiAdminTestimonialsRouteWithChildren
+  ApiAdminTrustedBrandsRoute: typeof ApiAdminTrustedBrandsRouteWithChildren
+  ApiAdminUsersRoute: typeof ApiAdminUsersRouteWithChildren
+  ApiAdminWebsiteSettingsRoute: typeof ApiAdminWebsiteSettingsRoute
   ApiAuthCsrfRoute: typeof ApiAuthCsrfRoute
   ApiAuthForgotPasswordRoute: typeof ApiAuthForgotPasswordRoute
   ApiAuthGoogleRoute: typeof ApiAuthGoogleRouteWithChildren
@@ -874,6 +3266,22 @@ export interface RootRouteChildren {
   ApiAuthResetPasswordRoute: typeof ApiAuthResetPasswordRoute
   ApiAuthSignupRoute: typeof ApiAuthSignupRoute
   ApiAuthVerifyEmailRoute: typeof ApiAuthVerifyEmailRoute
+  ApiClientDashboardRoute: typeof ApiClientDashboardRoute
+  ApiClientDeliveriesRoute: typeof ApiClientDeliveriesRouteWithChildren
+  ApiClientInvoicesRoute: typeof ApiClientInvoicesRouteWithChildren
+  ApiClientMaintenanceRoute: typeof ApiClientMaintenanceRouteWithChildren
+  ApiClientNotificationsRoute: typeof ApiClientNotificationsRouteWithChildren
+  ApiClientPaymentsRoute: typeof ApiClientPaymentsRouteWithChildren
+  ApiClientProfileRoute: typeof ApiClientProfileRoute
+  ApiClientProjectsRoute: typeof ApiClientProjectsRouteWithChildren
+  ApiClientSecurityRoute: typeof ApiClientSecurityRouteWithChildren
+  ApiClientSupportRoute: typeof ApiClientSupportRouteWithChildren
+  ApiJobsRunRoute: typeof ApiJobsRunRoute
+  ApiNewsletterSubscribeRoute: typeof ApiNewsletterSubscribeRoute
+  ApiNewsletterUnsubscribeRoute: typeof ApiNewsletterUnsubscribeRoute
+  ApiAdminNewsletterCampaignsRoute: typeof ApiAdminNewsletterCampaignsRouteWithChildren
+  ApiAdminNewsletterSubscribersRoute: typeof ApiAdminNewsletterSubscribersRouteWithChildren
+  ApiPaymentsRazorpayWebhookRoute: typeof ApiPaymentsRazorpayWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1039,6 +3447,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/client/': {
+      id: '/client/'
+      path: '/'
+      fullPath: '/client/'
+      preLoaderRoute: typeof ClientIndexRouteImport
+      parentRoute: typeof ClientRoute
+    }
     '/blog/': {
       id: '/blog/'
       path: '/'
@@ -1067,11 +3482,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/client/support': {
+      id: '/client/support'
+      path: '/support'
+      fullPath: '/client/support'
+      preLoaderRoute: typeof ClientSupportRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/security': {
+      id: '/client/security'
+      path: '/security'
+      fullPath: '/client/security'
+      preLoaderRoute: typeof ClientSecurityRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/projects': {
+      id: '/client/projects'
+      path: '/projects'
+      fullPath: '/client/projects'
+      preLoaderRoute: typeof ClientProjectsRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/profile': {
+      id: '/client/profile'
+      path: '/profile'
+      fullPath: '/client/profile'
+      preLoaderRoute: typeof ClientProfileRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/payments': {
+      id: '/client/payments'
+      path: '/payments'
+      fullPath: '/client/payments'
+      preLoaderRoute: typeof ClientPaymentsRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/notifications': {
+      id: '/client/notifications'
+      path: '/notifications'
+      fullPath: '/client/notifications'
+      preLoaderRoute: typeof ClientNotificationsRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/maintenance': {
+      id: '/client/maintenance'
+      path: '/maintenance'
+      fullPath: '/client/maintenance'
+      preLoaderRoute: typeof ClientMaintenanceRouteImport
+      parentRoute: typeof ClientRoute
+    }
     '/client/login': {
       id: '/client/login'
       path: '/login'
       fullPath: '/client/login'
       preLoaderRoute: typeof ClientLoginRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/invoices': {
+      id: '/client/invoices'
+      path: '/invoices'
+      fullPath: '/client/invoices'
+      preLoaderRoute: typeof ClientInvoicesRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/deliveries': {
+      id: '/client/deliveries'
+      path: '/deliveries'
+      fullPath: '/client/deliveries'
+      preLoaderRoute: typeof ClientDeliveriesRouteImport
       parentRoute: typeof ClientRoute
     }
     '/blog/$slug': {
@@ -1081,11 +3559,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/api/trusted-brands': {
+      id: '/api/trusted-brands'
+      path: '/api/trusted-brands'
+      fullPath: '/api/trusted-brands'
+      preLoaderRoute: typeof ApiTrustedBrandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/quote': {
       id: '/api/quote'
       path: '/api/quote'
       fullPath: '/api/quote'
       preLoaderRoute: typeof ApiQuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/contact': {
@@ -1095,11 +3587,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/capabilities': {
+      id: '/api/capabilities'
+      path: '/api/capabilities'
+      fullPath: '/api/capabilities'
+      preLoaderRoute: typeof ApiCapabilitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/website-settings': {
+      id: '/admin/website-settings'
+      path: '/website-settings'
+      fullPath: '/admin/website-settings'
+      preLoaderRoute: typeof AdminWebsiteSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/trusted-brands': {
+      id: '/admin/trusted-brands'
+      path: '/trusted-brands'
+      fullPath: '/admin/trusted-brands'
+      preLoaderRoute: typeof AdminTrustedBrandsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/testimonials': {
+      id: '/admin/testimonials'
+      path: '/testimonials'
+      fullPath: '/admin/testimonials'
+      preLoaderRoute: typeof AdminTestimonialsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/team': {
+      id: '/admin/team'
+      path: '/team'
+      fullPath: '/admin/team'
+      preLoaderRoute: typeof AdminTeamRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/services': {
       id: '/admin/services'
       path: '/services'
       fullPath: '/admin/services'
       preLoaderRoute: typeof AdminServicesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/seo-settings': {
+      id: '/admin/seo-settings'
+      path: '/seo-settings'
+      fullPath: '/admin/seo-settings'
+      preLoaderRoute: typeof AdminSeoSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/quote-requests': {
+      id: '/admin/quote-requests'
+      path: '/quote-requests'
+      fullPath: '/admin/quote-requests'
+      preLoaderRoute: typeof AdminQuoteRequestsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/projects': {
@@ -1116,11 +3664,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProfileRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/payments': {
+      id: '/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminPaymentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/newsletter': {
+      id: '/admin/newsletter'
+      path: '/newsletter'
+      fullPath: '/admin/newsletter'
+      preLoaderRoute: typeof AdminNewsletterRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/maintenance-plans': {
+      id: '/admin/maintenance-plans'
+      path: '/maintenance-plans'
+      fullPath: '/admin/maintenance-plans'
+      preLoaderRoute: typeof AdminMaintenancePlansRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/leads': {
+      id: '/admin/leads'
+      path: '/leads'
+      fullPath: '/admin/leads'
+      preLoaderRoute: typeof AdminLeadsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/invoices': {
+      id: '/admin/invoices'
+      path: '/invoices'
+      fullPath: '/admin/invoices'
+      preLoaderRoute: typeof AdminInvoicesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/employees': {
+      id: '/admin/employees'
+      path: '/employees'
+      fullPath: '/admin/employees'
+      preLoaderRoute: typeof AdminEmployeesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/deliveries': {
@@ -1130,12 +3727,110 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDeliveriesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/contact-messages': {
+      id: '/admin/contact-messages'
+      path: '/contact-messages'
+      fullPath: '/admin/contact-messages'
+      preLoaderRoute: typeof AdminContactMessagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/clients': {
+      id: '/admin/clients'
+      path: '/clients'
+      fullPath: '/admin/clients'
+      preLoaderRoute: typeof AdminClientsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/blog': {
+      id: '/admin/blog'
+      path: '/blog'
+      fullPath: '/admin/blog'
+      preLoaderRoute: typeof AdminBlogRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/client/support/': {
+      id: '/client/support/'
+      path: '/'
+      fullPath: '/client/support/'
+      preLoaderRoute: typeof ClientSupportIndexRouteImport
+      parentRoute: typeof ClientSupportRoute
+    }
+    '/client/projects/': {
+      id: '/client/projects/'
+      path: '/'
+      fullPath: '/client/projects/'
+      preLoaderRoute: typeof ClientProjectsIndexRouteImport
+      parentRoute: typeof ClientProjectsRoute
+    }
+    '/client/maintenance/': {
+      id: '/client/maintenance/'
+      path: '/'
+      fullPath: '/client/maintenance/'
+      preLoaderRoute: typeof ClientMaintenanceIndexRouteImport
+      parentRoute: typeof ClientMaintenanceRoute
+    }
+    '/client/invoices/': {
+      id: '/client/invoices/'
+      path: '/'
+      fullPath: '/client/invoices/'
+      preLoaderRoute: typeof ClientInvoicesIndexRouteImport
+      parentRoute: typeof ClientInvoicesRoute
+    }
+    '/client/deliveries/': {
+      id: '/client/deliveries/'
+      path: '/'
+      fullPath: '/client/deliveries/'
+      preLoaderRoute: typeof ClientDeliveriesIndexRouteImport
+      parentRoute: typeof ClientDeliveriesRoute
+    }
+    '/admin/users/': {
+      id: '/admin/users/'
+      path: '/'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AdminUsersIndexRouteImport
+      parentRoute: typeof AdminUsersRoute
+    }
+    '/admin/trusted-brands/': {
+      id: '/admin/trusted-brands/'
+      path: '/'
+      fullPath: '/admin/trusted-brands/'
+      preLoaderRoute: typeof AdminTrustedBrandsIndexRouteImport
+      parentRoute: typeof AdminTrustedBrandsRoute
+    }
+    '/admin/testimonials/': {
+      id: '/admin/testimonials/'
+      path: '/'
+      fullPath: '/admin/testimonials/'
+      preLoaderRoute: typeof AdminTestimonialsIndexRouteImport
+      parentRoute: typeof AdminTestimonialsRoute
+    }
+    '/admin/team/': {
+      id: '/admin/team/'
+      path: '/'
+      fullPath: '/admin/team/'
+      preLoaderRoute: typeof AdminTeamIndexRouteImport
+      parentRoute: typeof AdminTeamRoute
+    }
     '/admin/services/': {
       id: '/admin/services/'
       path: '/'
       fullPath: '/admin/services/'
       preLoaderRoute: typeof AdminServicesIndexRouteImport
       parentRoute: typeof AdminServicesRoute
+    }
+    '/admin/quote-requests/': {
+      id: '/admin/quote-requests/'
+      path: '/'
+      fullPath: '/admin/quote-requests/'
+      preLoaderRoute: typeof AdminQuoteRequestsIndexRouteImport
+      parentRoute: typeof AdminQuoteRequestsRoute
     }
     '/admin/projects/': {
       id: '/admin/projects/'
@@ -1144,12 +3839,236 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProjectsIndexRouteImport
       parentRoute: typeof AdminProjectsRoute
     }
+    '/admin/payments/': {
+      id: '/admin/payments/'
+      path: '/'
+      fullPath: '/admin/payments/'
+      preLoaderRoute: typeof AdminPaymentsIndexRouteImport
+      parentRoute: typeof AdminPaymentsRoute
+    }
+    '/admin/newsletter/': {
+      id: '/admin/newsletter/'
+      path: '/'
+      fullPath: '/admin/newsletter/'
+      preLoaderRoute: typeof AdminNewsletterIndexRouteImport
+      parentRoute: typeof AdminNewsletterRoute
+    }
+    '/admin/maintenance-plans/': {
+      id: '/admin/maintenance-plans/'
+      path: '/'
+      fullPath: '/admin/maintenance-plans/'
+      preLoaderRoute: typeof AdminMaintenancePlansIndexRouteImport
+      parentRoute: typeof AdminMaintenancePlansRoute
+    }
+    '/admin/leads/': {
+      id: '/admin/leads/'
+      path: '/'
+      fullPath: '/admin/leads/'
+      preLoaderRoute: typeof AdminLeadsIndexRouteImport
+      parentRoute: typeof AdminLeadsRoute
+    }
+    '/admin/invoices/': {
+      id: '/admin/invoices/'
+      path: '/'
+      fullPath: '/admin/invoices/'
+      preLoaderRoute: typeof AdminInvoicesIndexRouteImport
+      parentRoute: typeof AdminInvoicesRoute
+    }
+    '/admin/employees/': {
+      id: '/admin/employees/'
+      path: '/'
+      fullPath: '/admin/employees/'
+      preLoaderRoute: typeof AdminEmployeesIndexRouteImport
+      parentRoute: typeof AdminEmployeesRoute
+    }
     '/admin/deliveries/': {
       id: '/admin/deliveries/'
       path: '/'
       fullPath: '/admin/deliveries/'
       preLoaderRoute: typeof AdminDeliveriesIndexRouteImport
       parentRoute: typeof AdminDeliveriesRoute
+    }
+    '/admin/contact-messages/': {
+      id: '/admin/contact-messages/'
+      path: '/'
+      fullPath: '/admin/contact-messages/'
+      preLoaderRoute: typeof AdminContactMessagesIndexRouteImport
+      parentRoute: typeof AdminContactMessagesRoute
+    }
+    '/admin/clients/': {
+      id: '/admin/clients/'
+      path: '/'
+      fullPath: '/admin/clients/'
+      preLoaderRoute: typeof AdminClientsIndexRouteImport
+      parentRoute: typeof AdminClientsRoute
+    }
+    '/admin/blog/': {
+      id: '/admin/blog/'
+      path: '/'
+      fullPath: '/admin/blog/'
+      preLoaderRoute: typeof AdminBlogIndexRouteImport
+      parentRoute: typeof AdminBlogRoute
+    }
+    '/client/support/new': {
+      id: '/client/support/new'
+      path: '/new'
+      fullPath: '/client/support/new'
+      preLoaderRoute: typeof ClientSupportNewRouteImport
+      parentRoute: typeof ClientSupportRoute
+    }
+    '/client/support/$ticketId': {
+      id: '/client/support/$ticketId'
+      path: '/$ticketId'
+      fullPath: '/client/support/$ticketId'
+      preLoaderRoute: typeof ClientSupportTicketIdRouteImport
+      parentRoute: typeof ClientSupportRoute
+    }
+    '/client/projects/$projectId': {
+      id: '/client/projects/$projectId'
+      path: '/$projectId'
+      fullPath: '/client/projects/$projectId'
+      preLoaderRoute: typeof ClientProjectsProjectIdRouteImport
+      parentRoute: typeof ClientProjectsRoute
+    }
+    '/client/maintenance/$planId': {
+      id: '/client/maintenance/$planId'
+      path: '/$planId'
+      fullPath: '/client/maintenance/$planId'
+      preLoaderRoute: typeof ClientMaintenancePlanIdRouteImport
+      parentRoute: typeof ClientMaintenanceRoute
+    }
+    '/client/invoices/$invoiceId': {
+      id: '/client/invoices/$invoiceId'
+      path: '/$invoiceId'
+      fullPath: '/client/invoices/$invoiceId'
+      preLoaderRoute: typeof ClientInvoicesInvoiceIdRouteImport
+      parentRoute: typeof ClientInvoicesRoute
+    }
+    '/client/deliveries/$deliveryId': {
+      id: '/client/deliveries/$deliveryId'
+      path: '/$deliveryId'
+      fullPath: '/client/deliveries/$deliveryId'
+      preLoaderRoute: typeof ClientDeliveriesDeliveryIdRouteImport
+      parentRoute: typeof ClientDeliveriesRoute
+    }
+    '/api/newsletter/unsubscribe': {
+      id: '/api/newsletter/unsubscribe'
+      path: '/api/newsletter/unsubscribe'
+      fullPath: '/api/newsletter/unsubscribe'
+      preLoaderRoute: typeof ApiNewsletterUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/newsletter/subscribe': {
+      id: '/api/newsletter/subscribe'
+      path: '/api/newsletter/subscribe'
+      fullPath: '/api/newsletter/subscribe'
+      preLoaderRoute: typeof ApiNewsletterSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/jobs/run': {
+      id: '/api/jobs/run'
+      path: '/api/jobs/run'
+      fullPath: '/api/jobs/run'
+      preLoaderRoute: typeof ApiJobsRunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/health/payment': {
+      id: '/api/health/payment'
+      path: '/payment'
+      fullPath: '/api/health/payment'
+      preLoaderRoute: typeof ApiHealthPaymentRouteImport
+      parentRoute: typeof ApiHealthRoute
+    }
+    '/api/health/media': {
+      id: '/api/health/media'
+      path: '/media'
+      fullPath: '/api/health/media'
+      preLoaderRoute: typeof ApiHealthMediaRouteImport
+      parentRoute: typeof ApiHealthRoute
+    }
+    '/api/health/email': {
+      id: '/api/health/email'
+      path: '/email'
+      fullPath: '/api/health/email'
+      preLoaderRoute: typeof ApiHealthEmailRouteImport
+      parentRoute: typeof ApiHealthRoute
+    }
+    '/api/health/database': {
+      id: '/api/health/database'
+      path: '/database'
+      fullPath: '/api/health/database'
+      preLoaderRoute: typeof ApiHealthDatabaseRouteImport
+      parentRoute: typeof ApiHealthRoute
+    }
+    '/api/client/support': {
+      id: '/api/client/support'
+      path: '/api/client/support'
+      fullPath: '/api/client/support'
+      preLoaderRoute: typeof ApiClientSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/security': {
+      id: '/api/client/security'
+      path: '/api/client/security'
+      fullPath: '/api/client/security'
+      preLoaderRoute: typeof ApiClientSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/projects': {
+      id: '/api/client/projects'
+      path: '/api/client/projects'
+      fullPath: '/api/client/projects'
+      preLoaderRoute: typeof ApiClientProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/profile': {
+      id: '/api/client/profile'
+      path: '/api/client/profile'
+      fullPath: '/api/client/profile'
+      preLoaderRoute: typeof ApiClientProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/payments': {
+      id: '/api/client/payments'
+      path: '/api/client/payments'
+      fullPath: '/api/client/payments'
+      preLoaderRoute: typeof ApiClientPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/notifications': {
+      id: '/api/client/notifications'
+      path: '/api/client/notifications'
+      fullPath: '/api/client/notifications'
+      preLoaderRoute: typeof ApiClientNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/maintenance': {
+      id: '/api/client/maintenance'
+      path: '/api/client/maintenance'
+      fullPath: '/api/client/maintenance'
+      preLoaderRoute: typeof ApiClientMaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/invoices': {
+      id: '/api/client/invoices'
+      path: '/api/client/invoices'
+      fullPath: '/api/client/invoices'
+      preLoaderRoute: typeof ApiClientInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/deliveries': {
+      id: '/api/client/deliveries'
+      path: '/api/client/deliveries'
+      fullPath: '/api/client/deliveries'
+      preLoaderRoute: typeof ApiClientDeliveriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/dashboard': {
+      id: '/api/client/dashboard'
+      path: '/api/client/dashboard'
+      fullPath: '/api/client/dashboard'
+      preLoaderRoute: typeof ApiClientDashboardRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/auth/verify-email': {
       id: '/api/auth/verify-email'
@@ -1221,11 +4140,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthCsrfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/website-settings': {
+      id: '/api/admin/website-settings'
+      path: '/api/admin/website-settings'
+      fullPath: '/api/admin/website-settings'
+      preLoaderRoute: typeof ApiAdminWebsiteSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/users': {
+      id: '/api/admin/users'
+      path: '/api/admin/users'
+      fullPath: '/api/admin/users'
+      preLoaderRoute: typeof ApiAdminUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/trusted-brands': {
+      id: '/api/admin/trusted-brands'
+      path: '/api/admin/trusted-brands'
+      fullPath: '/api/admin/trusted-brands'
+      preLoaderRoute: typeof ApiAdminTrustedBrandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/testimonials': {
+      id: '/api/admin/testimonials'
+      path: '/api/admin/testimonials'
+      fullPath: '/api/admin/testimonials'
+      preLoaderRoute: typeof ApiAdminTestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/team': {
+      id: '/api/admin/team'
+      path: '/api/admin/team'
+      fullPath: '/api/admin/team'
+      preLoaderRoute: typeof ApiAdminTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/services': {
       id: '/api/admin/services'
       path: '/api/admin/services'
       fullPath: '/api/admin/services'
       preLoaderRoute: typeof ApiAdminServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/seo-settings': {
+      id: '/api/admin/seo-settings'
+      path: '/api/admin/seo-settings'
+      fullPath: '/api/admin/seo-settings'
+      preLoaderRoute: typeof ApiAdminSeoSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/quote-requests': {
+      id: '/api/admin/quote-requests'
+      path: '/api/admin/quote-requests'
+      fullPath: '/api/admin/quote-requests'
+      preLoaderRoute: typeof ApiAdminQuoteRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/projects': {
@@ -1235,12 +4203,138 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/payments': {
+      id: '/api/admin/payments'
+      path: '/api/admin/payments'
+      fullPath: '/api/admin/payments'
+      preLoaderRoute: typeof ApiAdminPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/notifications': {
+      id: '/api/admin/notifications'
+      path: '/api/admin/notifications'
+      fullPath: '/api/admin/notifications'
+      preLoaderRoute: typeof ApiAdminNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/media': {
+      id: '/api/admin/media'
+      path: '/api/admin/media'
+      fullPath: '/api/admin/media'
+      preLoaderRoute: typeof ApiAdminMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/maintenance-plans': {
+      id: '/api/admin/maintenance-plans'
+      path: '/api/admin/maintenance-plans'
+      fullPath: '/api/admin/maintenance-plans'
+      preLoaderRoute: typeof ApiAdminMaintenancePlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/leads': {
+      id: '/api/admin/leads'
+      path: '/api/admin/leads'
+      fullPath: '/api/admin/leads'
+      preLoaderRoute: typeof ApiAdminLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/invoices': {
+      id: '/api/admin/invoices'
+      path: '/api/admin/invoices'
+      fullPath: '/api/admin/invoices'
+      preLoaderRoute: typeof ApiAdminInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/employees': {
+      id: '/api/admin/employees'
+      path: '/api/admin/employees'
+      fullPath: '/api/admin/employees'
+      preLoaderRoute: typeof ApiAdminEmployeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/deliveries': {
       id: '/api/admin/deliveries'
       path: '/api/admin/deliveries'
       fullPath: '/api/admin/deliveries'
       preLoaderRoute: typeof ApiAdminDeliveriesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/content-dashboard': {
+      id: '/api/admin/content-dashboard'
+      path: '/api/admin/content-dashboard'
+      fullPath: '/api/admin/content-dashboard'
+      preLoaderRoute: typeof ApiAdminContentDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/contact-messages': {
+      id: '/api/admin/contact-messages'
+      path: '/api/admin/contact-messages'
+      fullPath: '/api/admin/contact-messages'
+      preLoaderRoute: typeof ApiAdminContactMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/clients': {
+      id: '/api/admin/clients'
+      path: '/api/admin/clients'
+      fullPath: '/api/admin/clients'
+      preLoaderRoute: typeof ApiAdminClientsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/blog': {
+      id: '/api/admin/blog'
+      path: '/api/admin/blog'
+      fullPath: '/api/admin/blog'
+      preLoaderRoute: typeof ApiAdminBlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/analytics': {
+      id: '/api/admin/analytics'
+      path: '/api/admin/analytics'
+      fullPath: '/api/admin/analytics'
+      preLoaderRoute: typeof ApiAdminAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/users/$userId': {
+      id: '/admin/users/$userId'
+      path: '/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AdminUsersUserIdRouteImport
+      parentRoute: typeof AdminUsersRoute
+    }
+    '/admin/trusted-brands/new': {
+      id: '/admin/trusted-brands/new'
+      path: '/new'
+      fullPath: '/admin/trusted-brands/new'
+      preLoaderRoute: typeof AdminTrustedBrandsNewRouteImport
+      parentRoute: typeof AdminTrustedBrandsRoute
+    }
+    '/admin/testimonials/new': {
+      id: '/admin/testimonials/new'
+      path: '/new'
+      fullPath: '/admin/testimonials/new'
+      preLoaderRoute: typeof AdminTestimonialsNewRouteImport
+      parentRoute: typeof AdminTestimonialsRoute
+    }
+    '/admin/testimonials/$testimonialId': {
+      id: '/admin/testimonials/$testimonialId'
+      path: '/$testimonialId'
+      fullPath: '/admin/testimonials/$testimonialId'
+      preLoaderRoute: typeof AdminTestimonialsTestimonialIdRouteImport
+      parentRoute: typeof AdminTestimonialsRoute
+    }
+    '/admin/team/new': {
+      id: '/admin/team/new'
+      path: '/new'
+      fullPath: '/admin/team/new'
+      preLoaderRoute: typeof AdminTeamNewRouteImport
+      parentRoute: typeof AdminTeamRoute
+    }
+    '/admin/team/$memberId': {
+      id: '/admin/team/$memberId'
+      path: '/$memberId'
+      fullPath: '/admin/team/$memberId'
+      preLoaderRoute: typeof AdminTeamMemberIdRouteImport
+      parentRoute: typeof AdminTeamRoute
     }
     '/admin/services/new': {
       id: '/admin/services/new'
@@ -1256,6 +4350,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminServicesServiceIdRouteImport
       parentRoute: typeof AdminServicesRoute
     }
+    '/admin/quote-requests/$quoteId': {
+      id: '/admin/quote-requests/$quoteId'
+      path: '/$quoteId'
+      fullPath: '/admin/quote-requests/$quoteId'
+      preLoaderRoute: typeof AdminQuoteRequestsQuoteIdRouteImport
+      parentRoute: typeof AdminQuoteRequestsRoute
+    }
     '/admin/projects/new': {
       id: '/admin/projects/new'
       path: '/new'
@@ -1270,12 +4371,236 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProjectsProjectIdRouteImport
       parentRoute: typeof AdminProjectsRoute
     }
+    '/admin/payments/$paymentId': {
+      id: '/admin/payments/$paymentId'
+      path: '/$paymentId'
+      fullPath: '/admin/payments/$paymentId'
+      preLoaderRoute: typeof AdminPaymentsPaymentIdRouteImport
+      parentRoute: typeof AdminPaymentsRoute
+    }
+    '/admin/newsletter/subscribers': {
+      id: '/admin/newsletter/subscribers'
+      path: '/subscribers'
+      fullPath: '/admin/newsletter/subscribers'
+      preLoaderRoute: typeof AdminNewsletterSubscribersRouteImport
+      parentRoute: typeof AdminNewsletterRoute
+    }
+    '/admin/newsletter/campaigns': {
+      id: '/admin/newsletter/campaigns'
+      path: '/campaigns'
+      fullPath: '/admin/newsletter/campaigns'
+      preLoaderRoute: typeof AdminNewsletterCampaignsRouteImport
+      parentRoute: typeof AdminNewsletterRoute
+    }
+    '/admin/maintenance-plans/new': {
+      id: '/admin/maintenance-plans/new'
+      path: '/new'
+      fullPath: '/admin/maintenance-plans/new'
+      preLoaderRoute: typeof AdminMaintenancePlansNewRouteImport
+      parentRoute: typeof AdminMaintenancePlansRoute
+    }
+    '/admin/maintenance-plans/$planId': {
+      id: '/admin/maintenance-plans/$planId'
+      path: '/$planId'
+      fullPath: '/admin/maintenance-plans/$planId'
+      preLoaderRoute: typeof AdminMaintenancePlansPlanIdRouteImport
+      parentRoute: typeof AdminMaintenancePlansRoute
+    }
+    '/admin/leads/$leadId': {
+      id: '/admin/leads/$leadId'
+      path: '/$leadId'
+      fullPath: '/admin/leads/$leadId'
+      preLoaderRoute: typeof AdminLeadsLeadIdRouteImport
+      parentRoute: typeof AdminLeadsRoute
+    }
+    '/admin/invoices/new': {
+      id: '/admin/invoices/new'
+      path: '/new'
+      fullPath: '/admin/invoices/new'
+      preLoaderRoute: typeof AdminInvoicesNewRouteImport
+      parentRoute: typeof AdminInvoicesRoute
+    }
+    '/admin/invoices/$invoiceId': {
+      id: '/admin/invoices/$invoiceId'
+      path: '/$invoiceId'
+      fullPath: '/admin/invoices/$invoiceId'
+      preLoaderRoute: typeof AdminInvoicesInvoiceIdRouteImport
+      parentRoute: typeof AdminInvoicesRoute
+    }
+    '/admin/employees/new': {
+      id: '/admin/employees/new'
+      path: '/new'
+      fullPath: '/admin/employees/new'
+      preLoaderRoute: typeof AdminEmployeesNewRouteImport
+      parentRoute: typeof AdminEmployeesRoute
+    }
+    '/admin/employees/$employeeId': {
+      id: '/admin/employees/$employeeId'
+      path: '/$employeeId'
+      fullPath: '/admin/employees/$employeeId'
+      preLoaderRoute: typeof AdminEmployeesEmployeeIdRouteImport
+      parentRoute: typeof AdminEmployeesRoute
+    }
     '/admin/deliveries/$projectId': {
       id: '/admin/deliveries/$projectId'
       path: '/$projectId'
       fullPath: '/admin/deliveries/$projectId'
       preLoaderRoute: typeof AdminDeliveriesProjectIdRouteImport
       parentRoute: typeof AdminDeliveriesRoute
+    }
+    '/admin/contact-messages/$messageId': {
+      id: '/admin/contact-messages/$messageId'
+      path: '/$messageId'
+      fullPath: '/admin/contact-messages/$messageId'
+      preLoaderRoute: typeof AdminContactMessagesMessageIdRouteImport
+      parentRoute: typeof AdminContactMessagesRoute
+    }
+    '/admin/clients/$clientId': {
+      id: '/admin/clients/$clientId'
+      path: '/$clientId'
+      fullPath: '/admin/clients/$clientId'
+      preLoaderRoute: typeof AdminClientsClientIdRouteImport
+      parentRoute: typeof AdminClientsRoute
+    }
+    '/admin/blog/tags': {
+      id: '/admin/blog/tags'
+      path: '/tags'
+      fullPath: '/admin/blog/tags'
+      preLoaderRoute: typeof AdminBlogTagsRouteImport
+      parentRoute: typeof AdminBlogRoute
+    }
+    '/admin/blog/new': {
+      id: '/admin/blog/new'
+      path: '/new'
+      fullPath: '/admin/blog/new'
+      preLoaderRoute: typeof AdminBlogNewRouteImport
+      parentRoute: typeof AdminBlogRoute
+    }
+    '/admin/blog/categories': {
+      id: '/admin/blog/categories'
+      path: '/categories'
+      fullPath: '/admin/blog/categories'
+      preLoaderRoute: typeof AdminBlogCategoriesRouteImport
+      parentRoute: typeof AdminBlogRoute
+    }
+    '/admin/blog/authors': {
+      id: '/admin/blog/authors'
+      path: '/authors'
+      fullPath: '/admin/blog/authors'
+      preLoaderRoute: typeof AdminBlogAuthorsRouteImport
+      parentRoute: typeof AdminBlogRoute
+    }
+    '/admin/blog/$postId': {
+      id: '/admin/blog/$postId'
+      path: '/$postId'
+      fullPath: '/admin/blog/$postId'
+      preLoaderRoute: typeof AdminBlogPostIdRouteImport
+      parentRoute: typeof AdminBlogRoute
+    }
+    '/admin/newsletter/subscribers/': {
+      id: '/admin/newsletter/subscribers/'
+      path: '/'
+      fullPath: '/admin/newsletter/subscribers/'
+      preLoaderRoute: typeof AdminNewsletterSubscribersIndexRouteImport
+      parentRoute: typeof AdminNewsletterSubscribersRoute
+    }
+    '/admin/newsletter/campaigns/': {
+      id: '/admin/newsletter/campaigns/'
+      path: '/'
+      fullPath: '/admin/newsletter/campaigns/'
+      preLoaderRoute: typeof AdminNewsletterCampaignsIndexRouteImport
+      parentRoute: typeof AdminNewsletterCampaignsRoute
+    }
+    '/api/payments/razorpay/webhook': {
+      id: '/api/payments/razorpay/webhook'
+      path: '/api/payments/razorpay/webhook'
+      fullPath: '/api/payments/razorpay/webhook'
+      preLoaderRoute: typeof ApiPaymentsRazorpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/client/support/$ticketId': {
+      id: '/api/client/support/$ticketId'
+      path: '/$ticketId'
+      fullPath: '/api/client/support/$ticketId'
+      preLoaderRoute: typeof ApiClientSupportTicketIdRouteImport
+      parentRoute: typeof ApiClientSupportRoute
+    }
+    '/api/client/security/sessions': {
+      id: '/api/client/security/sessions'
+      path: '/sessions'
+      fullPath: '/api/client/security/sessions'
+      preLoaderRoute: typeof ApiClientSecuritySessionsRouteImport
+      parentRoute: typeof ApiClientSecurityRoute
+    }
+    '/api/client/security/password': {
+      id: '/api/client/security/password'
+      path: '/password'
+      fullPath: '/api/client/security/password'
+      preLoaderRoute: typeof ApiClientSecurityPasswordRouteImport
+      parentRoute: typeof ApiClientSecurityRoute
+    }
+    '/api/client/security/account-deletion': {
+      id: '/api/client/security/account-deletion'
+      path: '/account-deletion'
+      fullPath: '/api/client/security/account-deletion'
+      preLoaderRoute: typeof ApiClientSecurityAccountDeletionRouteImport
+      parentRoute: typeof ApiClientSecurityRoute
+    }
+    '/api/client/projects/$projectId': {
+      id: '/api/client/projects/$projectId'
+      path: '/$projectId'
+      fullPath: '/api/client/projects/$projectId'
+      preLoaderRoute: typeof ApiClientProjectsProjectIdRouteImport
+      parentRoute: typeof ApiClientProjectsRoute
+    }
+    '/api/client/payments/verify': {
+      id: '/api/client/payments/verify'
+      path: '/verify'
+      fullPath: '/api/client/payments/verify'
+      preLoaderRoute: typeof ApiClientPaymentsVerifyRouteImport
+      parentRoute: typeof ApiClientPaymentsRoute
+    }
+    '/api/client/payments/orders': {
+      id: '/api/client/payments/orders'
+      path: '/orders'
+      fullPath: '/api/client/payments/orders'
+      preLoaderRoute: typeof ApiClientPaymentsOrdersRouteImport
+      parentRoute: typeof ApiClientPaymentsRoute
+    }
+    '/api/client/notifications/mark-all': {
+      id: '/api/client/notifications/mark-all'
+      path: '/mark-all'
+      fullPath: '/api/client/notifications/mark-all'
+      preLoaderRoute: typeof ApiClientNotificationsMarkAllRouteImport
+      parentRoute: typeof ApiClientNotificationsRoute
+    }
+    '/api/client/notifications/$notificationId': {
+      id: '/api/client/notifications/$notificationId'
+      path: '/$notificationId'
+      fullPath: '/api/client/notifications/$notificationId'
+      preLoaderRoute: typeof ApiClientNotificationsNotificationIdRouteImport
+      parentRoute: typeof ApiClientNotificationsRoute
+    }
+    '/api/client/maintenance/$planId': {
+      id: '/api/client/maintenance/$planId'
+      path: '/$planId'
+      fullPath: '/api/client/maintenance/$planId'
+      preLoaderRoute: typeof ApiClientMaintenancePlanIdRouteImport
+      parentRoute: typeof ApiClientMaintenanceRoute
+    }
+    '/api/client/invoices/$invoiceId': {
+      id: '/api/client/invoices/$invoiceId'
+      path: '/$invoiceId'
+      fullPath: '/api/client/invoices/$invoiceId'
+      preLoaderRoute: typeof ApiClientInvoicesInvoiceIdRouteImport
+      parentRoute: typeof ApiClientInvoicesRoute
+    }
+    '/api/client/deliveries/$deliveryId': {
+      id: '/api/client/deliveries/$deliveryId'
+      path: '/$deliveryId'
+      fullPath: '/api/client/deliveries/$deliveryId'
+      preLoaderRoute: typeof ApiClientDeliveriesDeliveryIdRouteImport
+      parentRoute: typeof ApiClientDeliveriesRoute
     }
     '/api/auth/linkedin/callback': {
       id: '/api/auth/linkedin/callback'
@@ -1291,6 +4616,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthGoogleCallbackRouteImport
       parentRoute: typeof ApiAuthGoogleRoute
     }
+    '/api/admin/users/$userId': {
+      id: '/api/admin/users/$userId'
+      path: '/$userId'
+      fullPath: '/api/admin/users/$userId'
+      preLoaderRoute: typeof ApiAdminUsersUserIdRouteImport
+      parentRoute: typeof ApiAdminUsersRoute
+    }
+    '/api/admin/trusted-brands/bulk': {
+      id: '/api/admin/trusted-brands/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/trusted-brands/bulk'
+      preLoaderRoute: typeof ApiAdminTrustedBrandsBulkRouteImport
+      parentRoute: typeof ApiAdminTrustedBrandsRoute
+    }
+    '/api/admin/trusted-brands/$brandId': {
+      id: '/api/admin/trusted-brands/$brandId'
+      path: '/$brandId'
+      fullPath: '/api/admin/trusted-brands/$brandId'
+      preLoaderRoute: typeof ApiAdminTrustedBrandsBrandIdRouteImport
+      parentRoute: typeof ApiAdminTrustedBrandsRoute
+    }
+    '/api/admin/testimonials/bulk': {
+      id: '/api/admin/testimonials/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/testimonials/bulk'
+      preLoaderRoute: typeof ApiAdminTestimonialsBulkRouteImport
+      parentRoute: typeof ApiAdminTestimonialsRoute
+    }
+    '/api/admin/testimonials/$testimonialId': {
+      id: '/api/admin/testimonials/$testimonialId'
+      path: '/$testimonialId'
+      fullPath: '/api/admin/testimonials/$testimonialId'
+      preLoaderRoute: typeof ApiAdminTestimonialsTestimonialIdRouteImport
+      parentRoute: typeof ApiAdminTestimonialsRoute
+    }
+    '/api/admin/team/bulk': {
+      id: '/api/admin/team/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/team/bulk'
+      preLoaderRoute: typeof ApiAdminTeamBulkRouteImport
+      parentRoute: typeof ApiAdminTeamRoute
+    }
+    '/api/admin/team/$memberId': {
+      id: '/api/admin/team/$memberId'
+      path: '/$memberId'
+      fullPath: '/api/admin/team/$memberId'
+      preLoaderRoute: typeof ApiAdminTeamMemberIdRouteImport
+      parentRoute: typeof ApiAdminTeamRoute
+    }
     '/api/admin/services/bulk': {
       id: '/api/admin/services/bulk'
       path: '/bulk'
@@ -1304,6 +4678,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/admin/services/$serviceId'
       preLoaderRoute: typeof ApiAdminServicesServiceIdRouteImport
       parentRoute: typeof ApiAdminServicesRoute
+    }
+    '/api/admin/quote-requests/bulk': {
+      id: '/api/admin/quote-requests/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/quote-requests/bulk'
+      preLoaderRoute: typeof ApiAdminQuoteRequestsBulkRouteImport
+      parentRoute: typeof ApiAdminQuoteRequestsRoute
+    }
+    '/api/admin/quote-requests/$quoteId': {
+      id: '/api/admin/quote-requests/$quoteId'
+      path: '/$quoteId'
+      fullPath: '/api/admin/quote-requests/$quoteId'
+      preLoaderRoute: typeof ApiAdminQuoteRequestsQuoteIdRouteImport
+      parentRoute: typeof ApiAdminQuoteRequestsRoute
     }
     '/api/admin/projects/bulk': {
       id: '/api/admin/projects/bulk'
@@ -1319,12 +4707,180 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminProjectsProjectIdRouteImport
       parentRoute: typeof ApiAdminProjectsRoute
     }
+    '/api/admin/payments/$paymentId': {
+      id: '/api/admin/payments/$paymentId'
+      path: '/$paymentId'
+      fullPath: '/api/admin/payments/$paymentId'
+      preLoaderRoute: typeof ApiAdminPaymentsPaymentIdRouteImport
+      parentRoute: typeof ApiAdminPaymentsRoute
+    }
+    '/api/admin/notifications/mark-all': {
+      id: '/api/admin/notifications/mark-all'
+      path: '/mark-all'
+      fullPath: '/api/admin/notifications/mark-all'
+      preLoaderRoute: typeof ApiAdminNotificationsMarkAllRouteImport
+      parentRoute: typeof ApiAdminNotificationsRoute
+    }
+    '/api/admin/notifications/$notificationId': {
+      id: '/api/admin/notifications/$notificationId'
+      path: '/$notificationId'
+      fullPath: '/api/admin/notifications/$notificationId'
+      preLoaderRoute: typeof ApiAdminNotificationsNotificationIdRouteImport
+      parentRoute: typeof ApiAdminNotificationsRoute
+    }
+    '/api/admin/newsletter/subscribers': {
+      id: '/api/admin/newsletter/subscribers'
+      path: '/api/admin/newsletter/subscribers'
+      fullPath: '/api/admin/newsletter/subscribers'
+      preLoaderRoute: typeof ApiAdminNewsletterSubscribersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/newsletter/campaigns': {
+      id: '/api/admin/newsletter/campaigns'
+      path: '/api/admin/newsletter/campaigns'
+      fullPath: '/api/admin/newsletter/campaigns'
+      preLoaderRoute: typeof ApiAdminNewsletterCampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/media/storage-health': {
+      id: '/api/admin/media/storage-health'
+      path: '/storage-health'
+      fullPath: '/api/admin/media/storage-health'
+      preLoaderRoute: typeof ApiAdminMediaStorageHealthRouteImport
+      parentRoute: typeof ApiAdminMediaRoute
+    }
+    '/api/admin/media/bulk': {
+      id: '/api/admin/media/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/media/bulk'
+      preLoaderRoute: typeof ApiAdminMediaBulkRouteImport
+      parentRoute: typeof ApiAdminMediaRoute
+    }
+    '/api/admin/media/$assetId': {
+      id: '/api/admin/media/$assetId'
+      path: '/$assetId'
+      fullPath: '/api/admin/media/$assetId'
+      preLoaderRoute: typeof ApiAdminMediaAssetIdRouteImport
+      parentRoute: typeof ApiAdminMediaRoute
+    }
+    '/api/admin/maintenance-plans/$planId': {
+      id: '/api/admin/maintenance-plans/$planId'
+      path: '/$planId'
+      fullPath: '/api/admin/maintenance-plans/$planId'
+      preLoaderRoute: typeof ApiAdminMaintenancePlansPlanIdRouteImport
+      parentRoute: typeof ApiAdminMaintenancePlansRoute
+    }
+    '/api/admin/leads/bulk': {
+      id: '/api/admin/leads/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/leads/bulk'
+      preLoaderRoute: typeof ApiAdminLeadsBulkRouteImport
+      parentRoute: typeof ApiAdminLeadsRoute
+    }
+    '/api/admin/leads/$leadId': {
+      id: '/api/admin/leads/$leadId'
+      path: '/$leadId'
+      fullPath: '/api/admin/leads/$leadId'
+      preLoaderRoute: typeof ApiAdminLeadsLeadIdRouteImport
+      parentRoute: typeof ApiAdminLeadsRoute
+    }
+    '/api/admin/invoices/$invoiceId': {
+      id: '/api/admin/invoices/$invoiceId'
+      path: '/$invoiceId'
+      fullPath: '/api/admin/invoices/$invoiceId'
+      preLoaderRoute: typeof ApiAdminInvoicesInvoiceIdRouteImport
+      parentRoute: typeof ApiAdminInvoicesRoute
+    }
+    '/api/admin/employees/$employeeId': {
+      id: '/api/admin/employees/$employeeId'
+      path: '/$employeeId'
+      fullPath: '/api/admin/employees/$employeeId'
+      preLoaderRoute: typeof ApiAdminEmployeesEmployeeIdRouteImport
+      parentRoute: typeof ApiAdminEmployeesRoute
+    }
     '/api/admin/deliveries/$projectId': {
       id: '/api/admin/deliveries/$projectId'
       path: '/$projectId'
       fullPath: '/api/admin/deliveries/$projectId'
       preLoaderRoute: typeof ApiAdminDeliveriesProjectIdRouteImport
       parentRoute: typeof ApiAdminDeliveriesRoute
+    }
+    '/api/admin/contact-messages/bulk': {
+      id: '/api/admin/contact-messages/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/contact-messages/bulk'
+      preLoaderRoute: typeof ApiAdminContactMessagesBulkRouteImport
+      parentRoute: typeof ApiAdminContactMessagesRoute
+    }
+    '/api/admin/contact-messages/$messageId': {
+      id: '/api/admin/contact-messages/$messageId'
+      path: '/$messageId'
+      fullPath: '/api/admin/contact-messages/$messageId'
+      preLoaderRoute: typeof ApiAdminContactMessagesMessageIdRouteImport
+      parentRoute: typeof ApiAdminContactMessagesRoute
+    }
+    '/api/admin/clients/$clientId': {
+      id: '/api/admin/clients/$clientId'
+      path: '/$clientId'
+      fullPath: '/api/admin/clients/$clientId'
+      preLoaderRoute: typeof ApiAdminClientsClientIdRouteImport
+      parentRoute: typeof ApiAdminClientsRoute
+    }
+    '/api/admin/blog/tags': {
+      id: '/api/admin/blog/tags'
+      path: '/tags'
+      fullPath: '/api/admin/blog/tags'
+      preLoaderRoute: typeof ApiAdminBlogTagsRouteImport
+      parentRoute: typeof ApiAdminBlogRoute
+    }
+    '/api/admin/blog/categories': {
+      id: '/api/admin/blog/categories'
+      path: '/categories'
+      fullPath: '/api/admin/blog/categories'
+      preLoaderRoute: typeof ApiAdminBlogCategoriesRouteImport
+      parentRoute: typeof ApiAdminBlogRoute
+    }
+    '/api/admin/blog/bulk': {
+      id: '/api/admin/blog/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/blog/bulk'
+      preLoaderRoute: typeof ApiAdminBlogBulkRouteImport
+      parentRoute: typeof ApiAdminBlogRoute
+    }
+    '/api/admin/blog/authors': {
+      id: '/api/admin/blog/authors'
+      path: '/authors'
+      fullPath: '/api/admin/blog/authors'
+      preLoaderRoute: typeof ApiAdminBlogAuthorsRouteImport
+      parentRoute: typeof ApiAdminBlogRoute
+    }
+    '/api/admin/blog/$postId': {
+      id: '/api/admin/blog/$postId'
+      path: '/$postId'
+      fullPath: '/api/admin/blog/$postId'
+      preLoaderRoute: typeof ApiAdminBlogPostIdRouteImport
+      parentRoute: typeof ApiAdminBlogRoute
+    }
+    '/admin/trusted-brands/$brandId/edit': {
+      id: '/admin/trusted-brands/$brandId/edit'
+      path: '/$brandId/edit'
+      fullPath: '/admin/trusted-brands/$brandId/edit'
+      preLoaderRoute: typeof AdminTrustedBrandsBrandIdEditRouteImport
+      parentRoute: typeof AdminTrustedBrandsRoute
+    }
+    '/admin/testimonials/$testimonialId/edit': {
+      id: '/admin/testimonials/$testimonialId/edit'
+      path: '/edit'
+      fullPath: '/admin/testimonials/$testimonialId/edit'
+      preLoaderRoute: typeof AdminTestimonialsTestimonialIdEditRouteImport
+      parentRoute: typeof AdminTestimonialsTestimonialIdRoute
+    }
+    '/admin/team/$memberId/edit': {
+      id: '/admin/team/$memberId/edit'
+      path: '/edit'
+      fullPath: '/admin/team/$memberId/edit'
+      preLoaderRoute: typeof AdminTeamMemberIdEditRouteImport
+      parentRoute: typeof AdminTeamMemberIdRoute
     }
     '/admin/services/$serviceId/edit': {
       id: '/admin/services/$serviceId/edit'
@@ -1340,12 +4896,117 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProjectsProjectIdEditRouteImport
       parentRoute: typeof AdminProjectsProjectIdRoute
     }
+    '/admin/newsletter/subscribers/$subscriberId': {
+      id: '/admin/newsletter/subscribers/$subscriberId'
+      path: '/$subscriberId'
+      fullPath: '/admin/newsletter/subscribers/$subscriberId'
+      preLoaderRoute: typeof AdminNewsletterSubscribersSubscriberIdRouteImport
+      parentRoute: typeof AdminNewsletterSubscribersRoute
+    }
+    '/admin/newsletter/campaigns/new': {
+      id: '/admin/newsletter/campaigns/new'
+      path: '/new'
+      fullPath: '/admin/newsletter/campaigns/new'
+      preLoaderRoute: typeof AdminNewsletterCampaignsNewRouteImport
+      parentRoute: typeof AdminNewsletterCampaignsRoute
+    }
+    '/admin/newsletter/campaigns/$campaignId': {
+      id: '/admin/newsletter/campaigns/$campaignId'
+      path: '/$campaignId'
+      fullPath: '/admin/newsletter/campaigns/$campaignId'
+      preLoaderRoute: typeof AdminNewsletterCampaignsCampaignIdRouteImport
+      parentRoute: typeof AdminNewsletterCampaignsRoute
+    }
+    '/admin/maintenance-plans/$planId/edit': {
+      id: '/admin/maintenance-plans/$planId/edit'
+      path: '/edit'
+      fullPath: '/admin/maintenance-plans/$planId/edit'
+      preLoaderRoute: typeof AdminMaintenancePlansPlanIdEditRouteImport
+      parentRoute: typeof AdminMaintenancePlansPlanIdRoute
+    }
+    '/admin/invoices/$invoiceId/edit': {
+      id: '/admin/invoices/$invoiceId/edit'
+      path: '/edit'
+      fullPath: '/admin/invoices/$invoiceId/edit'
+      preLoaderRoute: typeof AdminInvoicesInvoiceIdEditRouteImport
+      parentRoute: typeof AdminInvoicesInvoiceIdRoute
+    }
+    '/admin/employees/$employeeId/edit': {
+      id: '/admin/employees/$employeeId/edit'
+      path: '/edit'
+      fullPath: '/admin/employees/$employeeId/edit'
+      preLoaderRoute: typeof AdminEmployeesEmployeeIdEditRouteImport
+      parentRoute: typeof AdminEmployeesEmployeeIdRoute
+    }
+    '/admin/blog/$postId/edit': {
+      id: '/admin/blog/$postId/edit'
+      path: '/edit'
+      fullPath: '/admin/blog/$postId/edit'
+      preLoaderRoute: typeof AdminBlogPostIdEditRouteImport
+      parentRoute: typeof AdminBlogPostIdRoute
+    }
+    '/api/client/maintenance/$planId/request': {
+      id: '/api/client/maintenance/$planId/request'
+      path: '/request'
+      fullPath: '/api/client/maintenance/$planId/request'
+      preLoaderRoute: typeof ApiClientMaintenancePlanIdRequestRouteImport
+      parentRoute: typeof ApiClientMaintenancePlanIdRoute
+    }
+    '/api/client/invoices/$invoiceId/print': {
+      id: '/api/client/invoices/$invoiceId/print'
+      path: '/print'
+      fullPath: '/api/client/invoices/$invoiceId/print'
+      preLoaderRoute: typeof ApiClientInvoicesInvoiceIdPrintRouteImport
+      parentRoute: typeof ApiClientInvoicesInvoiceIdRoute
+    }
+    '/api/client/deliveries/$deliveryId/revisions': {
+      id: '/api/client/deliveries/$deliveryId/revisions'
+      path: '/revisions'
+      fullPath: '/api/client/deliveries/$deliveryId/revisions'
+      preLoaderRoute: typeof ApiClientDeliveriesDeliveryIdRevisionsRouteImport
+      parentRoute: typeof ApiClientDeliveriesDeliveryIdRoute
+    }
+    '/api/client/deliveries/$deliveryId/approval': {
+      id: '/api/client/deliveries/$deliveryId/approval'
+      path: '/approval'
+      fullPath: '/api/client/deliveries/$deliveryId/approval'
+      preLoaderRoute: typeof ApiClientDeliveriesDeliveryIdApprovalRouteImport
+      parentRoute: typeof ApiClientDeliveriesDeliveryIdRoute
+    }
+    '/api/admin/users/$userId/sessions': {
+      id: '/api/admin/users/$userId/sessions'
+      path: '/sessions'
+      fullPath: '/api/admin/users/$userId/sessions'
+      preLoaderRoute: typeof ApiAdminUsersUserIdSessionsRouteImport
+      parentRoute: typeof ApiAdminUsersUserIdRoute
+    }
     '/api/admin/services/$serviceId/duplicate': {
       id: '/api/admin/services/$serviceId/duplicate'
       path: '/duplicate'
       fullPath: '/api/admin/services/$serviceId/duplicate'
       preLoaderRoute: typeof ApiAdminServicesServiceIdDuplicateRouteImport
       parentRoute: typeof ApiAdminServicesServiceIdRoute
+    }
+    '/api/admin/quote-requests/$quoteId/notes': {
+      id: '/api/admin/quote-requests/$quoteId/notes'
+      path: '/notes'
+      fullPath: '/api/admin/quote-requests/$quoteId/notes'
+      preLoaderRoute: typeof ApiAdminQuoteRequestsQuoteIdNotesRouteImport
+      parentRoute: typeof ApiAdminQuoteRequestsQuoteIdRoute
+    }
+    '/api/admin/quote-requests/$quoteId/convert-client': {
+      id: '/api/admin/quote-requests/$quoteId/convert-client'
+      path: '/convert-client'
+      fullPath: '/api/admin/quote-requests/$quoteId/convert-client'
+      preLoaderRoute: typeof ApiAdminQuoteRequestsQuoteIdConvertClientRouteImport
+      parentRoute: typeof ApiAdminQuoteRequestsQuoteIdRoute
+    }
+    '/api/admin/quote-requests/$quoteId/convert': {
+      id: '/api/admin/quote-requests/$quoteId/convert'
+      path: '/convert'
+      fullPath: '/api/admin/quote-requests/$quoteId/convert'
+      preLoaderRoute: typeof ApiAdminQuoteRequestsQuoteIdConvertRouteImport
+      parentRoute: typeof ApiAdminQuoteRequestsQuoteIdRoute
     }
     '/api/admin/projects/$projectId/duplicate': {
       id: '/api/admin/projects/$projectId/duplicate'
@@ -1354,8 +5015,181 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminProjectsProjectIdDuplicateRouteImport
       parentRoute: typeof ApiAdminProjectsProjectIdRoute
     }
+    '/api/admin/newsletter/subscribers/bulk': {
+      id: '/api/admin/newsletter/subscribers/bulk'
+      path: '/bulk'
+      fullPath: '/api/admin/newsletter/subscribers/bulk'
+      preLoaderRoute: typeof ApiAdminNewsletterSubscribersBulkRouteImport
+      parentRoute: typeof ApiAdminNewsletterSubscribersRoute
+    }
+    '/api/admin/newsletter/subscribers/$subscriberId': {
+      id: '/api/admin/newsletter/subscribers/$subscriberId'
+      path: '/$subscriberId'
+      fullPath: '/api/admin/newsletter/subscribers/$subscriberId'
+      preLoaderRoute: typeof ApiAdminNewsletterSubscribersSubscriberIdRouteImport
+      parentRoute: typeof ApiAdminNewsletterSubscribersRoute
+    }
+    '/api/admin/newsletter/campaigns/$campaignId': {
+      id: '/api/admin/newsletter/campaigns/$campaignId'
+      path: '/$campaignId'
+      fullPath: '/api/admin/newsletter/campaigns/$campaignId'
+      preLoaderRoute: typeof ApiAdminNewsletterCampaignsCampaignIdRouteImport
+      parentRoute: typeof ApiAdminNewsletterCampaignsRoute
+    }
+    '/api/admin/leads/$leadId/notes': {
+      id: '/api/admin/leads/$leadId/notes'
+      path: '/notes'
+      fullPath: '/api/admin/leads/$leadId/notes'
+      preLoaderRoute: typeof ApiAdminLeadsLeadIdNotesRouteImport
+      parentRoute: typeof ApiAdminLeadsLeadIdRoute
+    }
+    '/api/admin/leads/$leadId/convert': {
+      id: '/api/admin/leads/$leadId/convert'
+      path: '/convert'
+      fullPath: '/api/admin/leads/$leadId/convert'
+      preLoaderRoute: typeof ApiAdminLeadsLeadIdConvertRouteImport
+      parentRoute: typeof ApiAdminLeadsLeadIdRoute
+    }
+    '/api/admin/invoices/$invoiceId/print': {
+      id: '/api/admin/invoices/$invoiceId/print'
+      path: '/print'
+      fullPath: '/api/admin/invoices/$invoiceId/print'
+      preLoaderRoute: typeof ApiAdminInvoicesInvoiceIdPrintRouteImport
+      parentRoute: typeof ApiAdminInvoicesInvoiceIdRoute
+    }
+    '/api/admin/employees/presets/$preset': {
+      id: '/api/admin/employees/presets/$preset'
+      path: '/presets/$preset'
+      fullPath: '/api/admin/employees/presets/$preset'
+      preLoaderRoute: typeof ApiAdminEmployeesPresetsPresetRouteImport
+      parentRoute: typeof ApiAdminEmployeesRoute
+    }
+    '/api/admin/contact-messages/$messageId/notes': {
+      id: '/api/admin/contact-messages/$messageId/notes'
+      path: '/notes'
+      fullPath: '/api/admin/contact-messages/$messageId/notes'
+      preLoaderRoute: typeof ApiAdminContactMessagesMessageIdNotesRouteImport
+      parentRoute: typeof ApiAdminContactMessagesMessageIdRoute
+    }
+    '/api/admin/contact-messages/$messageId/convert': {
+      id: '/api/admin/contact-messages/$messageId/convert'
+      path: '/convert'
+      fullPath: '/api/admin/contact-messages/$messageId/convert'
+      preLoaderRoute: typeof ApiAdminContactMessagesMessageIdConvertRouteImport
+      parentRoute: typeof ApiAdminContactMessagesMessageIdRoute
+    }
+    '/api/admin/blog/tags/merge': {
+      id: '/api/admin/blog/tags/merge'
+      path: '/merge'
+      fullPath: '/api/admin/blog/tags/merge'
+      preLoaderRoute: typeof ApiAdminBlogTagsMergeRouteImport
+      parentRoute: typeof ApiAdminBlogTagsRoute
+    }
+    '/api/admin/blog/tags/$tagId': {
+      id: '/api/admin/blog/tags/$tagId'
+      path: '/$tagId'
+      fullPath: '/api/admin/blog/tags/$tagId'
+      preLoaderRoute: typeof ApiAdminBlogTagsTagIdRouteImport
+      parentRoute: typeof ApiAdminBlogTagsRoute
+    }
+    '/api/admin/blog/categories/$categoryId': {
+      id: '/api/admin/blog/categories/$categoryId'
+      path: '/$categoryId'
+      fullPath: '/api/admin/blog/categories/$categoryId'
+      preLoaderRoute: typeof ApiAdminBlogCategoriesCategoryIdRouteImport
+      parentRoute: typeof ApiAdminBlogCategoriesRoute
+    }
+    '/api/admin/blog/authors/$authorId': {
+      id: '/api/admin/blog/authors/$authorId'
+      path: '/$authorId'
+      fullPath: '/api/admin/blog/authors/$authorId'
+      preLoaderRoute: typeof ApiAdminBlogAuthorsAuthorIdRouteImport
+      parentRoute: typeof ApiAdminBlogAuthorsRoute
+    }
+    '/api/admin/blog/$postId/duplicate': {
+      id: '/api/admin/blog/$postId/duplicate'
+      path: '/duplicate'
+      fullPath: '/api/admin/blog/$postId/duplicate'
+      preLoaderRoute: typeof ApiAdminBlogPostIdDuplicateRouteImport
+      parentRoute: typeof ApiAdminBlogPostIdRoute
+    }
+    '/admin/newsletter/campaigns/$campaignId/edit': {
+      id: '/admin/newsletter/campaigns/$campaignId/edit'
+      path: '/edit'
+      fullPath: '/admin/newsletter/campaigns/$campaignId/edit'
+      preLoaderRoute: typeof AdminNewsletterCampaignsCampaignIdEditRouteImport
+      parentRoute: typeof AdminNewsletterCampaignsCampaignIdRoute
+    }
+    '/api/admin/newsletter/campaigns/$campaignId/action': {
+      id: '/api/admin/newsletter/campaigns/$campaignId/action'
+      path: '/action'
+      fullPath: '/api/admin/newsletter/campaigns/$campaignId/action'
+      preLoaderRoute: typeof ApiAdminNewsletterCampaignsCampaignIdActionRouteImport
+      parentRoute: typeof ApiAdminNewsletterCampaignsCampaignIdRoute
+    }
   }
 }
+
+interface AdminBlogPostIdRouteChildren {
+  AdminBlogPostIdEditRoute: typeof AdminBlogPostIdEditRoute
+}
+
+const AdminBlogPostIdRouteChildren: AdminBlogPostIdRouteChildren = {
+  AdminBlogPostIdEditRoute: AdminBlogPostIdEditRoute,
+}
+
+const AdminBlogPostIdRouteWithChildren = AdminBlogPostIdRoute._addFileChildren(
+  AdminBlogPostIdRouteChildren,
+)
+
+interface AdminBlogRouteChildren {
+  AdminBlogPostIdRoute: typeof AdminBlogPostIdRouteWithChildren
+  AdminBlogAuthorsRoute: typeof AdminBlogAuthorsRoute
+  AdminBlogCategoriesRoute: typeof AdminBlogCategoriesRoute
+  AdminBlogNewRoute: typeof AdminBlogNewRoute
+  AdminBlogTagsRoute: typeof AdminBlogTagsRoute
+  AdminBlogIndexRoute: typeof AdminBlogIndexRoute
+}
+
+const AdminBlogRouteChildren: AdminBlogRouteChildren = {
+  AdminBlogPostIdRoute: AdminBlogPostIdRouteWithChildren,
+  AdminBlogAuthorsRoute: AdminBlogAuthorsRoute,
+  AdminBlogCategoriesRoute: AdminBlogCategoriesRoute,
+  AdminBlogNewRoute: AdminBlogNewRoute,
+  AdminBlogTagsRoute: AdminBlogTagsRoute,
+  AdminBlogIndexRoute: AdminBlogIndexRoute,
+}
+
+const AdminBlogRouteWithChildren = AdminBlogRoute._addFileChildren(
+  AdminBlogRouteChildren,
+)
+
+interface AdminClientsRouteChildren {
+  AdminClientsClientIdRoute: typeof AdminClientsClientIdRoute
+  AdminClientsIndexRoute: typeof AdminClientsIndexRoute
+}
+
+const AdminClientsRouteChildren: AdminClientsRouteChildren = {
+  AdminClientsClientIdRoute: AdminClientsClientIdRoute,
+  AdminClientsIndexRoute: AdminClientsIndexRoute,
+}
+
+const AdminClientsRouteWithChildren = AdminClientsRoute._addFileChildren(
+  AdminClientsRouteChildren,
+)
+
+interface AdminContactMessagesRouteChildren {
+  AdminContactMessagesMessageIdRoute: typeof AdminContactMessagesMessageIdRoute
+  AdminContactMessagesIndexRoute: typeof AdminContactMessagesIndexRoute
+}
+
+const AdminContactMessagesRouteChildren: AdminContactMessagesRouteChildren = {
+  AdminContactMessagesMessageIdRoute: AdminContactMessagesMessageIdRoute,
+  AdminContactMessagesIndexRoute: AdminContactMessagesIndexRoute,
+}
+
+const AdminContactMessagesRouteWithChildren =
+  AdminContactMessagesRoute._addFileChildren(AdminContactMessagesRouteChildren)
 
 interface AdminDeliveriesRouteChildren {
   AdminDeliveriesProjectIdRoute: typeof AdminDeliveriesProjectIdRoute
@@ -1369,6 +5203,193 @@ const AdminDeliveriesRouteChildren: AdminDeliveriesRouteChildren = {
 
 const AdminDeliveriesRouteWithChildren = AdminDeliveriesRoute._addFileChildren(
   AdminDeliveriesRouteChildren,
+)
+
+interface AdminEmployeesEmployeeIdRouteChildren {
+  AdminEmployeesEmployeeIdEditRoute: typeof AdminEmployeesEmployeeIdEditRoute
+}
+
+const AdminEmployeesEmployeeIdRouteChildren: AdminEmployeesEmployeeIdRouteChildren =
+  {
+    AdminEmployeesEmployeeIdEditRoute: AdminEmployeesEmployeeIdEditRoute,
+  }
+
+const AdminEmployeesEmployeeIdRouteWithChildren =
+  AdminEmployeesEmployeeIdRoute._addFileChildren(
+    AdminEmployeesEmployeeIdRouteChildren,
+  )
+
+interface AdminEmployeesRouteChildren {
+  AdminEmployeesEmployeeIdRoute: typeof AdminEmployeesEmployeeIdRouteWithChildren
+  AdminEmployeesNewRoute: typeof AdminEmployeesNewRoute
+  AdminEmployeesIndexRoute: typeof AdminEmployeesIndexRoute
+}
+
+const AdminEmployeesRouteChildren: AdminEmployeesRouteChildren = {
+  AdminEmployeesEmployeeIdRoute: AdminEmployeesEmployeeIdRouteWithChildren,
+  AdminEmployeesNewRoute: AdminEmployeesNewRoute,
+  AdminEmployeesIndexRoute: AdminEmployeesIndexRoute,
+}
+
+const AdminEmployeesRouteWithChildren = AdminEmployeesRoute._addFileChildren(
+  AdminEmployeesRouteChildren,
+)
+
+interface AdminInvoicesInvoiceIdRouteChildren {
+  AdminInvoicesInvoiceIdEditRoute: typeof AdminInvoicesInvoiceIdEditRoute
+}
+
+const AdminInvoicesInvoiceIdRouteChildren: AdminInvoicesInvoiceIdRouteChildren =
+  {
+    AdminInvoicesInvoiceIdEditRoute: AdminInvoicesInvoiceIdEditRoute,
+  }
+
+const AdminInvoicesInvoiceIdRouteWithChildren =
+  AdminInvoicesInvoiceIdRoute._addFileChildren(
+    AdminInvoicesInvoiceIdRouteChildren,
+  )
+
+interface AdminInvoicesRouteChildren {
+  AdminInvoicesInvoiceIdRoute: typeof AdminInvoicesInvoiceIdRouteWithChildren
+  AdminInvoicesNewRoute: typeof AdminInvoicesNewRoute
+  AdminInvoicesIndexRoute: typeof AdminInvoicesIndexRoute
+}
+
+const AdminInvoicesRouteChildren: AdminInvoicesRouteChildren = {
+  AdminInvoicesInvoiceIdRoute: AdminInvoicesInvoiceIdRouteWithChildren,
+  AdminInvoicesNewRoute: AdminInvoicesNewRoute,
+  AdminInvoicesIndexRoute: AdminInvoicesIndexRoute,
+}
+
+const AdminInvoicesRouteWithChildren = AdminInvoicesRoute._addFileChildren(
+  AdminInvoicesRouteChildren,
+)
+
+interface AdminLeadsRouteChildren {
+  AdminLeadsLeadIdRoute: typeof AdminLeadsLeadIdRoute
+  AdminLeadsIndexRoute: typeof AdminLeadsIndexRoute
+}
+
+const AdminLeadsRouteChildren: AdminLeadsRouteChildren = {
+  AdminLeadsLeadIdRoute: AdminLeadsLeadIdRoute,
+  AdminLeadsIndexRoute: AdminLeadsIndexRoute,
+}
+
+const AdminLeadsRouteWithChildren = AdminLeadsRoute._addFileChildren(
+  AdminLeadsRouteChildren,
+)
+
+interface AdminMaintenancePlansPlanIdRouteChildren {
+  AdminMaintenancePlansPlanIdEditRoute: typeof AdminMaintenancePlansPlanIdEditRoute
+}
+
+const AdminMaintenancePlansPlanIdRouteChildren: AdminMaintenancePlansPlanIdRouteChildren =
+  {
+    AdminMaintenancePlansPlanIdEditRoute: AdminMaintenancePlansPlanIdEditRoute,
+  }
+
+const AdminMaintenancePlansPlanIdRouteWithChildren =
+  AdminMaintenancePlansPlanIdRoute._addFileChildren(
+    AdminMaintenancePlansPlanIdRouteChildren,
+  )
+
+interface AdminMaintenancePlansRouteChildren {
+  AdminMaintenancePlansPlanIdRoute: typeof AdminMaintenancePlansPlanIdRouteWithChildren
+  AdminMaintenancePlansNewRoute: typeof AdminMaintenancePlansNewRoute
+  AdminMaintenancePlansIndexRoute: typeof AdminMaintenancePlansIndexRoute
+}
+
+const AdminMaintenancePlansRouteChildren: AdminMaintenancePlansRouteChildren = {
+  AdminMaintenancePlansPlanIdRoute:
+    AdminMaintenancePlansPlanIdRouteWithChildren,
+  AdminMaintenancePlansNewRoute: AdminMaintenancePlansNewRoute,
+  AdminMaintenancePlansIndexRoute: AdminMaintenancePlansIndexRoute,
+}
+
+const AdminMaintenancePlansRouteWithChildren =
+  AdminMaintenancePlansRoute._addFileChildren(
+    AdminMaintenancePlansRouteChildren,
+  )
+
+interface AdminNewsletterCampaignsCampaignIdRouteChildren {
+  AdminNewsletterCampaignsCampaignIdEditRoute: typeof AdminNewsletterCampaignsCampaignIdEditRoute
+}
+
+const AdminNewsletterCampaignsCampaignIdRouteChildren: AdminNewsletterCampaignsCampaignIdRouteChildren =
+  {
+    AdminNewsletterCampaignsCampaignIdEditRoute:
+      AdminNewsletterCampaignsCampaignIdEditRoute,
+  }
+
+const AdminNewsletterCampaignsCampaignIdRouteWithChildren =
+  AdminNewsletterCampaignsCampaignIdRoute._addFileChildren(
+    AdminNewsletterCampaignsCampaignIdRouteChildren,
+  )
+
+interface AdminNewsletterCampaignsRouteChildren {
+  AdminNewsletterCampaignsCampaignIdRoute: typeof AdminNewsletterCampaignsCampaignIdRouteWithChildren
+  AdminNewsletterCampaignsNewRoute: typeof AdminNewsletterCampaignsNewRoute
+  AdminNewsletterCampaignsIndexRoute: typeof AdminNewsletterCampaignsIndexRoute
+}
+
+const AdminNewsletterCampaignsRouteChildren: AdminNewsletterCampaignsRouteChildren =
+  {
+    AdminNewsletterCampaignsCampaignIdRoute:
+      AdminNewsletterCampaignsCampaignIdRouteWithChildren,
+    AdminNewsletterCampaignsNewRoute: AdminNewsletterCampaignsNewRoute,
+    AdminNewsletterCampaignsIndexRoute: AdminNewsletterCampaignsIndexRoute,
+  }
+
+const AdminNewsletterCampaignsRouteWithChildren =
+  AdminNewsletterCampaignsRoute._addFileChildren(
+    AdminNewsletterCampaignsRouteChildren,
+  )
+
+interface AdminNewsletterSubscribersRouteChildren {
+  AdminNewsletterSubscribersSubscriberIdRoute: typeof AdminNewsletterSubscribersSubscriberIdRoute
+  AdminNewsletterSubscribersIndexRoute: typeof AdminNewsletterSubscribersIndexRoute
+}
+
+const AdminNewsletterSubscribersRouteChildren: AdminNewsletterSubscribersRouteChildren =
+  {
+    AdminNewsletterSubscribersSubscriberIdRoute:
+      AdminNewsletterSubscribersSubscriberIdRoute,
+    AdminNewsletterSubscribersIndexRoute: AdminNewsletterSubscribersIndexRoute,
+  }
+
+const AdminNewsletterSubscribersRouteWithChildren =
+  AdminNewsletterSubscribersRoute._addFileChildren(
+    AdminNewsletterSubscribersRouteChildren,
+  )
+
+interface AdminNewsletterRouteChildren {
+  AdminNewsletterCampaignsRoute: typeof AdminNewsletterCampaignsRouteWithChildren
+  AdminNewsletterSubscribersRoute: typeof AdminNewsletterSubscribersRouteWithChildren
+  AdminNewsletterIndexRoute: typeof AdminNewsletterIndexRoute
+}
+
+const AdminNewsletterRouteChildren: AdminNewsletterRouteChildren = {
+  AdminNewsletterCampaignsRoute: AdminNewsletterCampaignsRouteWithChildren,
+  AdminNewsletterSubscribersRoute: AdminNewsletterSubscribersRouteWithChildren,
+  AdminNewsletterIndexRoute: AdminNewsletterIndexRoute,
+}
+
+const AdminNewsletterRouteWithChildren = AdminNewsletterRoute._addFileChildren(
+  AdminNewsletterRouteChildren,
+)
+
+interface AdminPaymentsRouteChildren {
+  AdminPaymentsPaymentIdRoute: typeof AdminPaymentsPaymentIdRoute
+  AdminPaymentsIndexRoute: typeof AdminPaymentsIndexRoute
+}
+
+const AdminPaymentsRouteChildren: AdminPaymentsRouteChildren = {
+  AdminPaymentsPaymentIdRoute: AdminPaymentsPaymentIdRoute,
+  AdminPaymentsIndexRoute: AdminPaymentsIndexRoute,
+}
+
+const AdminPaymentsRouteWithChildren = AdminPaymentsRoute._addFileChildren(
+  AdminPaymentsRouteChildren,
 )
 
 interface AdminProjectsProjectIdRouteChildren {
@@ -1401,6 +5422,19 @@ const AdminProjectsRouteWithChildren = AdminProjectsRoute._addFileChildren(
   AdminProjectsRouteChildren,
 )
 
+interface AdminQuoteRequestsRouteChildren {
+  AdminQuoteRequestsQuoteIdRoute: typeof AdminQuoteRequestsQuoteIdRoute
+  AdminQuoteRequestsIndexRoute: typeof AdminQuoteRequestsIndexRoute
+}
+
+const AdminQuoteRequestsRouteChildren: AdminQuoteRequestsRouteChildren = {
+  AdminQuoteRequestsQuoteIdRoute: AdminQuoteRequestsQuoteIdRoute,
+  AdminQuoteRequestsIndexRoute: AdminQuoteRequestsIndexRoute,
+}
+
+const AdminQuoteRequestsRouteWithChildren =
+  AdminQuoteRequestsRoute._addFileChildren(AdminQuoteRequestsRouteChildren)
+
 interface AdminServicesServiceIdRouteChildren {
   AdminServicesServiceIdEditRoute: typeof AdminServicesServiceIdEditRoute
 }
@@ -1431,21 +5465,144 @@ const AdminServicesRouteWithChildren = AdminServicesRoute._addFileChildren(
   AdminServicesRouteChildren,
 )
 
+interface AdminTeamMemberIdRouteChildren {
+  AdminTeamMemberIdEditRoute: typeof AdminTeamMemberIdEditRoute
+}
+
+const AdminTeamMemberIdRouteChildren: AdminTeamMemberIdRouteChildren = {
+  AdminTeamMemberIdEditRoute: AdminTeamMemberIdEditRoute,
+}
+
+const AdminTeamMemberIdRouteWithChildren =
+  AdminTeamMemberIdRoute._addFileChildren(AdminTeamMemberIdRouteChildren)
+
+interface AdminTeamRouteChildren {
+  AdminTeamMemberIdRoute: typeof AdminTeamMemberIdRouteWithChildren
+  AdminTeamNewRoute: typeof AdminTeamNewRoute
+  AdminTeamIndexRoute: typeof AdminTeamIndexRoute
+}
+
+const AdminTeamRouteChildren: AdminTeamRouteChildren = {
+  AdminTeamMemberIdRoute: AdminTeamMemberIdRouteWithChildren,
+  AdminTeamNewRoute: AdminTeamNewRoute,
+  AdminTeamIndexRoute: AdminTeamIndexRoute,
+}
+
+const AdminTeamRouteWithChildren = AdminTeamRoute._addFileChildren(
+  AdminTeamRouteChildren,
+)
+
+interface AdminTestimonialsTestimonialIdRouteChildren {
+  AdminTestimonialsTestimonialIdEditRoute: typeof AdminTestimonialsTestimonialIdEditRoute
+}
+
+const AdminTestimonialsTestimonialIdRouteChildren: AdminTestimonialsTestimonialIdRouteChildren =
+  {
+    AdminTestimonialsTestimonialIdEditRoute:
+      AdminTestimonialsTestimonialIdEditRoute,
+  }
+
+const AdminTestimonialsTestimonialIdRouteWithChildren =
+  AdminTestimonialsTestimonialIdRoute._addFileChildren(
+    AdminTestimonialsTestimonialIdRouteChildren,
+  )
+
+interface AdminTestimonialsRouteChildren {
+  AdminTestimonialsTestimonialIdRoute: typeof AdminTestimonialsTestimonialIdRouteWithChildren
+  AdminTestimonialsNewRoute: typeof AdminTestimonialsNewRoute
+  AdminTestimonialsIndexRoute: typeof AdminTestimonialsIndexRoute
+}
+
+const AdminTestimonialsRouteChildren: AdminTestimonialsRouteChildren = {
+  AdminTestimonialsTestimonialIdRoute:
+    AdminTestimonialsTestimonialIdRouteWithChildren,
+  AdminTestimonialsNewRoute: AdminTestimonialsNewRoute,
+  AdminTestimonialsIndexRoute: AdminTestimonialsIndexRoute,
+}
+
+const AdminTestimonialsRouteWithChildren =
+  AdminTestimonialsRoute._addFileChildren(AdminTestimonialsRouteChildren)
+
+interface AdminTrustedBrandsRouteChildren {
+  AdminTrustedBrandsNewRoute: typeof AdminTrustedBrandsNewRoute
+  AdminTrustedBrandsIndexRoute: typeof AdminTrustedBrandsIndexRoute
+  AdminTrustedBrandsBrandIdEditRoute: typeof AdminTrustedBrandsBrandIdEditRoute
+}
+
+const AdminTrustedBrandsRouteChildren: AdminTrustedBrandsRouteChildren = {
+  AdminTrustedBrandsNewRoute: AdminTrustedBrandsNewRoute,
+  AdminTrustedBrandsIndexRoute: AdminTrustedBrandsIndexRoute,
+  AdminTrustedBrandsBrandIdEditRoute: AdminTrustedBrandsBrandIdEditRoute,
+}
+
+const AdminTrustedBrandsRouteWithChildren =
+  AdminTrustedBrandsRoute._addFileChildren(AdminTrustedBrandsRouteChildren)
+
+interface AdminUsersRouteChildren {
+  AdminUsersUserIdRoute: typeof AdminUsersUserIdRoute
+  AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+}
+
+const AdminUsersRouteChildren: AdminUsersRouteChildren = {
+  AdminUsersUserIdRoute: AdminUsersUserIdRoute,
+  AdminUsersIndexRoute: AdminUsersIndexRoute,
+}
+
+const AdminUsersRouteWithChildren = AdminUsersRoute._addFileChildren(
+  AdminUsersRouteChildren,
+)
+
 interface AdminRouteChildren {
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminBlogRoute: typeof AdminBlogRouteWithChildren
+  AdminClientsRoute: typeof AdminClientsRouteWithChildren
+  AdminContactMessagesRoute: typeof AdminContactMessagesRouteWithChildren
   AdminDeliveriesRoute: typeof AdminDeliveriesRouteWithChildren
+  AdminEmployeesRoute: typeof AdminEmployeesRouteWithChildren
+  AdminInvoicesRoute: typeof AdminInvoicesRouteWithChildren
+  AdminLeadsRoute: typeof AdminLeadsRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminMaintenancePlansRoute: typeof AdminMaintenancePlansRouteWithChildren
+  AdminMediaRoute: typeof AdminMediaRoute
+  AdminNewsletterRoute: typeof AdminNewsletterRouteWithChildren
+  AdminPaymentsRoute: typeof AdminPaymentsRouteWithChildren
   AdminProfileRoute: typeof AdminProfileRoute
   AdminProjectsRoute: typeof AdminProjectsRouteWithChildren
+  AdminQuoteRequestsRoute: typeof AdminQuoteRequestsRouteWithChildren
+  AdminSeoSettingsRoute: typeof AdminSeoSettingsRoute
   AdminServicesRoute: typeof AdminServicesRouteWithChildren
+  AdminTeamRoute: typeof AdminTeamRouteWithChildren
+  AdminTestimonialsRoute: typeof AdminTestimonialsRouteWithChildren
+  AdminTrustedBrandsRoute: typeof AdminTrustedBrandsRouteWithChildren
+  AdminUsersRoute: typeof AdminUsersRouteWithChildren
+  AdminWebsiteSettingsRoute: typeof AdminWebsiteSettingsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminBlogRoute: AdminBlogRouteWithChildren,
+  AdminClientsRoute: AdminClientsRouteWithChildren,
+  AdminContactMessagesRoute: AdminContactMessagesRouteWithChildren,
   AdminDeliveriesRoute: AdminDeliveriesRouteWithChildren,
+  AdminEmployeesRoute: AdminEmployeesRouteWithChildren,
+  AdminInvoicesRoute: AdminInvoicesRouteWithChildren,
+  AdminLeadsRoute: AdminLeadsRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
+  AdminMaintenancePlansRoute: AdminMaintenancePlansRouteWithChildren,
+  AdminMediaRoute: AdminMediaRoute,
+  AdminNewsletterRoute: AdminNewsletterRouteWithChildren,
+  AdminPaymentsRoute: AdminPaymentsRouteWithChildren,
   AdminProfileRoute: AdminProfileRoute,
   AdminProjectsRoute: AdminProjectsRouteWithChildren,
+  AdminQuoteRequestsRoute: AdminQuoteRequestsRouteWithChildren,
+  AdminSeoSettingsRoute: AdminSeoSettingsRoute,
   AdminServicesRoute: AdminServicesRouteWithChildren,
+  AdminTeamRoute: AdminTeamRouteWithChildren,
+  AdminTestimonialsRoute: AdminTestimonialsRouteWithChildren,
+  AdminTrustedBrandsRoute: AdminTrustedBrandsRouteWithChildren,
+  AdminUsersRoute: AdminUsersRouteWithChildren,
+  AdminWebsiteSettingsRoute: AdminWebsiteSettingsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -1463,12 +5620,102 @@ const BlogRouteChildren: BlogRouteChildren = {
 
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
+interface ClientDeliveriesRouteChildren {
+  ClientDeliveriesDeliveryIdRoute: typeof ClientDeliveriesDeliveryIdRoute
+  ClientDeliveriesIndexRoute: typeof ClientDeliveriesIndexRoute
+}
+
+const ClientDeliveriesRouteChildren: ClientDeliveriesRouteChildren = {
+  ClientDeliveriesDeliveryIdRoute: ClientDeliveriesDeliveryIdRoute,
+  ClientDeliveriesIndexRoute: ClientDeliveriesIndexRoute,
+}
+
+const ClientDeliveriesRouteWithChildren =
+  ClientDeliveriesRoute._addFileChildren(ClientDeliveriesRouteChildren)
+
+interface ClientInvoicesRouteChildren {
+  ClientInvoicesInvoiceIdRoute: typeof ClientInvoicesInvoiceIdRoute
+  ClientInvoicesIndexRoute: typeof ClientInvoicesIndexRoute
+}
+
+const ClientInvoicesRouteChildren: ClientInvoicesRouteChildren = {
+  ClientInvoicesInvoiceIdRoute: ClientInvoicesInvoiceIdRoute,
+  ClientInvoicesIndexRoute: ClientInvoicesIndexRoute,
+}
+
+const ClientInvoicesRouteWithChildren = ClientInvoicesRoute._addFileChildren(
+  ClientInvoicesRouteChildren,
+)
+
+interface ClientMaintenanceRouteChildren {
+  ClientMaintenancePlanIdRoute: typeof ClientMaintenancePlanIdRoute
+  ClientMaintenanceIndexRoute: typeof ClientMaintenanceIndexRoute
+}
+
+const ClientMaintenanceRouteChildren: ClientMaintenanceRouteChildren = {
+  ClientMaintenancePlanIdRoute: ClientMaintenancePlanIdRoute,
+  ClientMaintenanceIndexRoute: ClientMaintenanceIndexRoute,
+}
+
+const ClientMaintenanceRouteWithChildren =
+  ClientMaintenanceRoute._addFileChildren(ClientMaintenanceRouteChildren)
+
+interface ClientProjectsRouteChildren {
+  ClientProjectsProjectIdRoute: typeof ClientProjectsProjectIdRoute
+  ClientProjectsIndexRoute: typeof ClientProjectsIndexRoute
+}
+
+const ClientProjectsRouteChildren: ClientProjectsRouteChildren = {
+  ClientProjectsProjectIdRoute: ClientProjectsProjectIdRoute,
+  ClientProjectsIndexRoute: ClientProjectsIndexRoute,
+}
+
+const ClientProjectsRouteWithChildren = ClientProjectsRoute._addFileChildren(
+  ClientProjectsRouteChildren,
+)
+
+interface ClientSupportRouteChildren {
+  ClientSupportTicketIdRoute: typeof ClientSupportTicketIdRoute
+  ClientSupportNewRoute: typeof ClientSupportNewRoute
+  ClientSupportIndexRoute: typeof ClientSupportIndexRoute
+}
+
+const ClientSupportRouteChildren: ClientSupportRouteChildren = {
+  ClientSupportTicketIdRoute: ClientSupportTicketIdRoute,
+  ClientSupportNewRoute: ClientSupportNewRoute,
+  ClientSupportIndexRoute: ClientSupportIndexRoute,
+}
+
+const ClientSupportRouteWithChildren = ClientSupportRoute._addFileChildren(
+  ClientSupportRouteChildren,
+)
+
 interface ClientRouteChildren {
+  ClientDeliveriesRoute: typeof ClientDeliveriesRouteWithChildren
+  ClientInvoicesRoute: typeof ClientInvoicesRouteWithChildren
   ClientLoginRoute: typeof ClientLoginRoute
+  ClientMaintenanceRoute: typeof ClientMaintenanceRouteWithChildren
+  ClientNotificationsRoute: typeof ClientNotificationsRoute
+  ClientPaymentsRoute: typeof ClientPaymentsRoute
+  ClientProfileRoute: typeof ClientProfileRoute
+  ClientProjectsRoute: typeof ClientProjectsRouteWithChildren
+  ClientSecurityRoute: typeof ClientSecurityRoute
+  ClientSupportRoute: typeof ClientSupportRouteWithChildren
+  ClientIndexRoute: typeof ClientIndexRoute
 }
 
 const ClientRouteChildren: ClientRouteChildren = {
+  ClientDeliveriesRoute: ClientDeliveriesRouteWithChildren,
+  ClientInvoicesRoute: ClientInvoicesRouteWithChildren,
   ClientLoginRoute: ClientLoginRoute,
+  ClientMaintenanceRoute: ClientMaintenanceRouteWithChildren,
+  ClientNotificationsRoute: ClientNotificationsRoute,
+  ClientPaymentsRoute: ClientPaymentsRoute,
+  ClientProfileRoute: ClientProfileRoute,
+  ClientProjectsRoute: ClientProjectsRouteWithChildren,
+  ClientSecurityRoute: ClientSecurityRoute,
+  ClientSupportRoute: ClientSupportRouteWithChildren,
+  ClientIndexRoute: ClientIndexRoute,
 }
 
 const ClientRouteWithChildren =
@@ -1502,6 +5749,141 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
   ServicesRouteChildren,
 )
 
+interface ApiHealthRouteChildren {
+  ApiHealthDatabaseRoute: typeof ApiHealthDatabaseRoute
+  ApiHealthEmailRoute: typeof ApiHealthEmailRoute
+  ApiHealthMediaRoute: typeof ApiHealthMediaRoute
+  ApiHealthPaymentRoute: typeof ApiHealthPaymentRoute
+}
+
+const ApiHealthRouteChildren: ApiHealthRouteChildren = {
+  ApiHealthDatabaseRoute: ApiHealthDatabaseRoute,
+  ApiHealthEmailRoute: ApiHealthEmailRoute,
+  ApiHealthMediaRoute: ApiHealthMediaRoute,
+  ApiHealthPaymentRoute: ApiHealthPaymentRoute,
+}
+
+const ApiHealthRouteWithChildren = ApiHealthRoute._addFileChildren(
+  ApiHealthRouteChildren,
+)
+
+interface ApiAdminBlogPostIdRouteChildren {
+  ApiAdminBlogPostIdDuplicateRoute: typeof ApiAdminBlogPostIdDuplicateRoute
+}
+
+const ApiAdminBlogPostIdRouteChildren: ApiAdminBlogPostIdRouteChildren = {
+  ApiAdminBlogPostIdDuplicateRoute: ApiAdminBlogPostIdDuplicateRoute,
+}
+
+const ApiAdminBlogPostIdRouteWithChildren =
+  ApiAdminBlogPostIdRoute._addFileChildren(ApiAdminBlogPostIdRouteChildren)
+
+interface ApiAdminBlogAuthorsRouteChildren {
+  ApiAdminBlogAuthorsAuthorIdRoute: typeof ApiAdminBlogAuthorsAuthorIdRoute
+}
+
+const ApiAdminBlogAuthorsRouteChildren: ApiAdminBlogAuthorsRouteChildren = {
+  ApiAdminBlogAuthorsAuthorIdRoute: ApiAdminBlogAuthorsAuthorIdRoute,
+}
+
+const ApiAdminBlogAuthorsRouteWithChildren =
+  ApiAdminBlogAuthorsRoute._addFileChildren(ApiAdminBlogAuthorsRouteChildren)
+
+interface ApiAdminBlogCategoriesRouteChildren {
+  ApiAdminBlogCategoriesCategoryIdRoute: typeof ApiAdminBlogCategoriesCategoryIdRoute
+}
+
+const ApiAdminBlogCategoriesRouteChildren: ApiAdminBlogCategoriesRouteChildren =
+  {
+    ApiAdminBlogCategoriesCategoryIdRoute:
+      ApiAdminBlogCategoriesCategoryIdRoute,
+  }
+
+const ApiAdminBlogCategoriesRouteWithChildren =
+  ApiAdminBlogCategoriesRoute._addFileChildren(
+    ApiAdminBlogCategoriesRouteChildren,
+  )
+
+interface ApiAdminBlogTagsRouteChildren {
+  ApiAdminBlogTagsTagIdRoute: typeof ApiAdminBlogTagsTagIdRoute
+  ApiAdminBlogTagsMergeRoute: typeof ApiAdminBlogTagsMergeRoute
+}
+
+const ApiAdminBlogTagsRouteChildren: ApiAdminBlogTagsRouteChildren = {
+  ApiAdminBlogTagsTagIdRoute: ApiAdminBlogTagsTagIdRoute,
+  ApiAdminBlogTagsMergeRoute: ApiAdminBlogTagsMergeRoute,
+}
+
+const ApiAdminBlogTagsRouteWithChildren =
+  ApiAdminBlogTagsRoute._addFileChildren(ApiAdminBlogTagsRouteChildren)
+
+interface ApiAdminBlogRouteChildren {
+  ApiAdminBlogPostIdRoute: typeof ApiAdminBlogPostIdRouteWithChildren
+  ApiAdminBlogAuthorsRoute: typeof ApiAdminBlogAuthorsRouteWithChildren
+  ApiAdminBlogBulkRoute: typeof ApiAdminBlogBulkRoute
+  ApiAdminBlogCategoriesRoute: typeof ApiAdminBlogCategoriesRouteWithChildren
+  ApiAdminBlogTagsRoute: typeof ApiAdminBlogTagsRouteWithChildren
+}
+
+const ApiAdminBlogRouteChildren: ApiAdminBlogRouteChildren = {
+  ApiAdminBlogPostIdRoute: ApiAdminBlogPostIdRouteWithChildren,
+  ApiAdminBlogAuthorsRoute: ApiAdminBlogAuthorsRouteWithChildren,
+  ApiAdminBlogBulkRoute: ApiAdminBlogBulkRoute,
+  ApiAdminBlogCategoriesRoute: ApiAdminBlogCategoriesRouteWithChildren,
+  ApiAdminBlogTagsRoute: ApiAdminBlogTagsRouteWithChildren,
+}
+
+const ApiAdminBlogRouteWithChildren = ApiAdminBlogRoute._addFileChildren(
+  ApiAdminBlogRouteChildren,
+)
+
+interface ApiAdminClientsRouteChildren {
+  ApiAdminClientsClientIdRoute: typeof ApiAdminClientsClientIdRoute
+}
+
+const ApiAdminClientsRouteChildren: ApiAdminClientsRouteChildren = {
+  ApiAdminClientsClientIdRoute: ApiAdminClientsClientIdRoute,
+}
+
+const ApiAdminClientsRouteWithChildren = ApiAdminClientsRoute._addFileChildren(
+  ApiAdminClientsRouteChildren,
+)
+
+interface ApiAdminContactMessagesMessageIdRouteChildren {
+  ApiAdminContactMessagesMessageIdConvertRoute: typeof ApiAdminContactMessagesMessageIdConvertRoute
+  ApiAdminContactMessagesMessageIdNotesRoute: typeof ApiAdminContactMessagesMessageIdNotesRoute
+}
+
+const ApiAdminContactMessagesMessageIdRouteChildren: ApiAdminContactMessagesMessageIdRouteChildren =
+  {
+    ApiAdminContactMessagesMessageIdConvertRoute:
+      ApiAdminContactMessagesMessageIdConvertRoute,
+    ApiAdminContactMessagesMessageIdNotesRoute:
+      ApiAdminContactMessagesMessageIdNotesRoute,
+  }
+
+const ApiAdminContactMessagesMessageIdRouteWithChildren =
+  ApiAdminContactMessagesMessageIdRoute._addFileChildren(
+    ApiAdminContactMessagesMessageIdRouteChildren,
+  )
+
+interface ApiAdminContactMessagesRouteChildren {
+  ApiAdminContactMessagesMessageIdRoute: typeof ApiAdminContactMessagesMessageIdRouteWithChildren
+  ApiAdminContactMessagesBulkRoute: typeof ApiAdminContactMessagesBulkRoute
+}
+
+const ApiAdminContactMessagesRouteChildren: ApiAdminContactMessagesRouteChildren =
+  {
+    ApiAdminContactMessagesMessageIdRoute:
+      ApiAdminContactMessagesMessageIdRouteWithChildren,
+    ApiAdminContactMessagesBulkRoute: ApiAdminContactMessagesBulkRoute,
+  }
+
+const ApiAdminContactMessagesRouteWithChildren =
+  ApiAdminContactMessagesRoute._addFileChildren(
+    ApiAdminContactMessagesRouteChildren,
+  )
+
 interface ApiAdminDeliveriesRouteChildren {
   ApiAdminDeliveriesProjectIdRoute: typeof ApiAdminDeliveriesProjectIdRoute
 }
@@ -1512,6 +5894,128 @@ const ApiAdminDeliveriesRouteChildren: ApiAdminDeliveriesRouteChildren = {
 
 const ApiAdminDeliveriesRouteWithChildren =
   ApiAdminDeliveriesRoute._addFileChildren(ApiAdminDeliveriesRouteChildren)
+
+interface ApiAdminEmployeesRouteChildren {
+  ApiAdminEmployeesEmployeeIdRoute: typeof ApiAdminEmployeesEmployeeIdRoute
+  ApiAdminEmployeesPresetsPresetRoute: typeof ApiAdminEmployeesPresetsPresetRoute
+}
+
+const ApiAdminEmployeesRouteChildren: ApiAdminEmployeesRouteChildren = {
+  ApiAdminEmployeesEmployeeIdRoute: ApiAdminEmployeesEmployeeIdRoute,
+  ApiAdminEmployeesPresetsPresetRoute: ApiAdminEmployeesPresetsPresetRoute,
+}
+
+const ApiAdminEmployeesRouteWithChildren =
+  ApiAdminEmployeesRoute._addFileChildren(ApiAdminEmployeesRouteChildren)
+
+interface ApiAdminInvoicesInvoiceIdRouteChildren {
+  ApiAdminInvoicesInvoiceIdPrintRoute: typeof ApiAdminInvoicesInvoiceIdPrintRoute
+}
+
+const ApiAdminInvoicesInvoiceIdRouteChildren: ApiAdminInvoicesInvoiceIdRouteChildren =
+  {
+    ApiAdminInvoicesInvoiceIdPrintRoute: ApiAdminInvoicesInvoiceIdPrintRoute,
+  }
+
+const ApiAdminInvoicesInvoiceIdRouteWithChildren =
+  ApiAdminInvoicesInvoiceIdRoute._addFileChildren(
+    ApiAdminInvoicesInvoiceIdRouteChildren,
+  )
+
+interface ApiAdminInvoicesRouteChildren {
+  ApiAdminInvoicesInvoiceIdRoute: typeof ApiAdminInvoicesInvoiceIdRouteWithChildren
+}
+
+const ApiAdminInvoicesRouteChildren: ApiAdminInvoicesRouteChildren = {
+  ApiAdminInvoicesInvoiceIdRoute: ApiAdminInvoicesInvoiceIdRouteWithChildren,
+}
+
+const ApiAdminInvoicesRouteWithChildren =
+  ApiAdminInvoicesRoute._addFileChildren(ApiAdminInvoicesRouteChildren)
+
+interface ApiAdminLeadsLeadIdRouteChildren {
+  ApiAdminLeadsLeadIdConvertRoute: typeof ApiAdminLeadsLeadIdConvertRoute
+  ApiAdminLeadsLeadIdNotesRoute: typeof ApiAdminLeadsLeadIdNotesRoute
+}
+
+const ApiAdminLeadsLeadIdRouteChildren: ApiAdminLeadsLeadIdRouteChildren = {
+  ApiAdminLeadsLeadIdConvertRoute: ApiAdminLeadsLeadIdConvertRoute,
+  ApiAdminLeadsLeadIdNotesRoute: ApiAdminLeadsLeadIdNotesRoute,
+}
+
+const ApiAdminLeadsLeadIdRouteWithChildren =
+  ApiAdminLeadsLeadIdRoute._addFileChildren(ApiAdminLeadsLeadIdRouteChildren)
+
+interface ApiAdminLeadsRouteChildren {
+  ApiAdminLeadsLeadIdRoute: typeof ApiAdminLeadsLeadIdRouteWithChildren
+  ApiAdminLeadsBulkRoute: typeof ApiAdminLeadsBulkRoute
+}
+
+const ApiAdminLeadsRouteChildren: ApiAdminLeadsRouteChildren = {
+  ApiAdminLeadsLeadIdRoute: ApiAdminLeadsLeadIdRouteWithChildren,
+  ApiAdminLeadsBulkRoute: ApiAdminLeadsBulkRoute,
+}
+
+const ApiAdminLeadsRouteWithChildren = ApiAdminLeadsRoute._addFileChildren(
+  ApiAdminLeadsRouteChildren,
+)
+
+interface ApiAdminMaintenancePlansRouteChildren {
+  ApiAdminMaintenancePlansPlanIdRoute: typeof ApiAdminMaintenancePlansPlanIdRoute
+}
+
+const ApiAdminMaintenancePlansRouteChildren: ApiAdminMaintenancePlansRouteChildren =
+  {
+    ApiAdminMaintenancePlansPlanIdRoute: ApiAdminMaintenancePlansPlanIdRoute,
+  }
+
+const ApiAdminMaintenancePlansRouteWithChildren =
+  ApiAdminMaintenancePlansRoute._addFileChildren(
+    ApiAdminMaintenancePlansRouteChildren,
+  )
+
+interface ApiAdminMediaRouteChildren {
+  ApiAdminMediaAssetIdRoute: typeof ApiAdminMediaAssetIdRoute
+  ApiAdminMediaBulkRoute: typeof ApiAdminMediaBulkRoute
+  ApiAdminMediaStorageHealthRoute: typeof ApiAdminMediaStorageHealthRoute
+}
+
+const ApiAdminMediaRouteChildren: ApiAdminMediaRouteChildren = {
+  ApiAdminMediaAssetIdRoute: ApiAdminMediaAssetIdRoute,
+  ApiAdminMediaBulkRoute: ApiAdminMediaBulkRoute,
+  ApiAdminMediaStorageHealthRoute: ApiAdminMediaStorageHealthRoute,
+}
+
+const ApiAdminMediaRouteWithChildren = ApiAdminMediaRoute._addFileChildren(
+  ApiAdminMediaRouteChildren,
+)
+
+interface ApiAdminNotificationsRouteChildren {
+  ApiAdminNotificationsNotificationIdRoute: typeof ApiAdminNotificationsNotificationIdRoute
+  ApiAdminNotificationsMarkAllRoute: typeof ApiAdminNotificationsMarkAllRoute
+}
+
+const ApiAdminNotificationsRouteChildren: ApiAdminNotificationsRouteChildren = {
+  ApiAdminNotificationsNotificationIdRoute:
+    ApiAdminNotificationsNotificationIdRoute,
+  ApiAdminNotificationsMarkAllRoute: ApiAdminNotificationsMarkAllRoute,
+}
+
+const ApiAdminNotificationsRouteWithChildren =
+  ApiAdminNotificationsRoute._addFileChildren(
+    ApiAdminNotificationsRouteChildren,
+  )
+
+interface ApiAdminPaymentsRouteChildren {
+  ApiAdminPaymentsPaymentIdRoute: typeof ApiAdminPaymentsPaymentIdRoute
+}
+
+const ApiAdminPaymentsRouteChildren: ApiAdminPaymentsRouteChildren = {
+  ApiAdminPaymentsPaymentIdRoute: ApiAdminPaymentsPaymentIdRoute,
+}
+
+const ApiAdminPaymentsRouteWithChildren =
+  ApiAdminPaymentsRoute._addFileChildren(ApiAdminPaymentsRouteChildren)
 
 interface ApiAdminProjectsProjectIdRouteChildren {
   ApiAdminProjectsProjectIdDuplicateRoute: typeof ApiAdminProjectsProjectIdDuplicateRoute
@@ -1541,6 +6045,43 @@ const ApiAdminProjectsRouteChildren: ApiAdminProjectsRouteChildren = {
 const ApiAdminProjectsRouteWithChildren =
   ApiAdminProjectsRoute._addFileChildren(ApiAdminProjectsRouteChildren)
 
+interface ApiAdminQuoteRequestsQuoteIdRouteChildren {
+  ApiAdminQuoteRequestsQuoteIdConvertRoute: typeof ApiAdminQuoteRequestsQuoteIdConvertRoute
+  ApiAdminQuoteRequestsQuoteIdConvertClientRoute: typeof ApiAdminQuoteRequestsQuoteIdConvertClientRoute
+  ApiAdminQuoteRequestsQuoteIdNotesRoute: typeof ApiAdminQuoteRequestsQuoteIdNotesRoute
+}
+
+const ApiAdminQuoteRequestsQuoteIdRouteChildren: ApiAdminQuoteRequestsQuoteIdRouteChildren =
+  {
+    ApiAdminQuoteRequestsQuoteIdConvertRoute:
+      ApiAdminQuoteRequestsQuoteIdConvertRoute,
+    ApiAdminQuoteRequestsQuoteIdConvertClientRoute:
+      ApiAdminQuoteRequestsQuoteIdConvertClientRoute,
+    ApiAdminQuoteRequestsQuoteIdNotesRoute:
+      ApiAdminQuoteRequestsQuoteIdNotesRoute,
+  }
+
+const ApiAdminQuoteRequestsQuoteIdRouteWithChildren =
+  ApiAdminQuoteRequestsQuoteIdRoute._addFileChildren(
+    ApiAdminQuoteRequestsQuoteIdRouteChildren,
+  )
+
+interface ApiAdminQuoteRequestsRouteChildren {
+  ApiAdminQuoteRequestsQuoteIdRoute: typeof ApiAdminQuoteRequestsQuoteIdRouteWithChildren
+  ApiAdminQuoteRequestsBulkRoute: typeof ApiAdminQuoteRequestsBulkRoute
+}
+
+const ApiAdminQuoteRequestsRouteChildren: ApiAdminQuoteRequestsRouteChildren = {
+  ApiAdminQuoteRequestsQuoteIdRoute:
+    ApiAdminQuoteRequestsQuoteIdRouteWithChildren,
+  ApiAdminQuoteRequestsBulkRoute: ApiAdminQuoteRequestsBulkRoute,
+}
+
+const ApiAdminQuoteRequestsRouteWithChildren =
+  ApiAdminQuoteRequestsRoute._addFileChildren(
+    ApiAdminQuoteRequestsRouteChildren,
+  )
+
 interface ApiAdminServicesServiceIdRouteChildren {
   ApiAdminServicesServiceIdDuplicateRoute: typeof ApiAdminServicesServiceIdDuplicateRoute
 }
@@ -1569,6 +6110,72 @@ const ApiAdminServicesRouteChildren: ApiAdminServicesRouteChildren = {
 const ApiAdminServicesRouteWithChildren =
   ApiAdminServicesRoute._addFileChildren(ApiAdminServicesRouteChildren)
 
+interface ApiAdminTeamRouteChildren {
+  ApiAdminTeamMemberIdRoute: typeof ApiAdminTeamMemberIdRoute
+  ApiAdminTeamBulkRoute: typeof ApiAdminTeamBulkRoute
+}
+
+const ApiAdminTeamRouteChildren: ApiAdminTeamRouteChildren = {
+  ApiAdminTeamMemberIdRoute: ApiAdminTeamMemberIdRoute,
+  ApiAdminTeamBulkRoute: ApiAdminTeamBulkRoute,
+}
+
+const ApiAdminTeamRouteWithChildren = ApiAdminTeamRoute._addFileChildren(
+  ApiAdminTeamRouteChildren,
+)
+
+interface ApiAdminTestimonialsRouteChildren {
+  ApiAdminTestimonialsTestimonialIdRoute: typeof ApiAdminTestimonialsTestimonialIdRoute
+  ApiAdminTestimonialsBulkRoute: typeof ApiAdminTestimonialsBulkRoute
+}
+
+const ApiAdminTestimonialsRouteChildren: ApiAdminTestimonialsRouteChildren = {
+  ApiAdminTestimonialsTestimonialIdRoute:
+    ApiAdminTestimonialsTestimonialIdRoute,
+  ApiAdminTestimonialsBulkRoute: ApiAdminTestimonialsBulkRoute,
+}
+
+const ApiAdminTestimonialsRouteWithChildren =
+  ApiAdminTestimonialsRoute._addFileChildren(ApiAdminTestimonialsRouteChildren)
+
+interface ApiAdminTrustedBrandsRouteChildren {
+  ApiAdminTrustedBrandsBrandIdRoute: typeof ApiAdminTrustedBrandsBrandIdRoute
+  ApiAdminTrustedBrandsBulkRoute: typeof ApiAdminTrustedBrandsBulkRoute
+}
+
+const ApiAdminTrustedBrandsRouteChildren: ApiAdminTrustedBrandsRouteChildren = {
+  ApiAdminTrustedBrandsBrandIdRoute: ApiAdminTrustedBrandsBrandIdRoute,
+  ApiAdminTrustedBrandsBulkRoute: ApiAdminTrustedBrandsBulkRoute,
+}
+
+const ApiAdminTrustedBrandsRouteWithChildren =
+  ApiAdminTrustedBrandsRoute._addFileChildren(
+    ApiAdminTrustedBrandsRouteChildren,
+  )
+
+interface ApiAdminUsersUserIdRouteChildren {
+  ApiAdminUsersUserIdSessionsRoute: typeof ApiAdminUsersUserIdSessionsRoute
+}
+
+const ApiAdminUsersUserIdRouteChildren: ApiAdminUsersUserIdRouteChildren = {
+  ApiAdminUsersUserIdSessionsRoute: ApiAdminUsersUserIdSessionsRoute,
+}
+
+const ApiAdminUsersUserIdRouteWithChildren =
+  ApiAdminUsersUserIdRoute._addFileChildren(ApiAdminUsersUserIdRouteChildren)
+
+interface ApiAdminUsersRouteChildren {
+  ApiAdminUsersUserIdRoute: typeof ApiAdminUsersUserIdRouteWithChildren
+}
+
+const ApiAdminUsersRouteChildren: ApiAdminUsersRouteChildren = {
+  ApiAdminUsersUserIdRoute: ApiAdminUsersUserIdRouteWithChildren,
+}
+
+const ApiAdminUsersRouteWithChildren = ApiAdminUsersRoute._addFileChildren(
+  ApiAdminUsersRouteChildren,
+)
+
 interface ApiAuthGoogleRouteChildren {
   ApiAuthGoogleCallbackRoute: typeof ApiAuthGoogleCallbackRoute
 }
@@ -1593,6 +6200,202 @@ const ApiAuthLinkedinRouteWithChildren = ApiAuthLinkedinRoute._addFileChildren(
   ApiAuthLinkedinRouteChildren,
 )
 
+interface ApiClientDeliveriesDeliveryIdRouteChildren {
+  ApiClientDeliveriesDeliveryIdApprovalRoute: typeof ApiClientDeliveriesDeliveryIdApprovalRoute
+  ApiClientDeliveriesDeliveryIdRevisionsRoute: typeof ApiClientDeliveriesDeliveryIdRevisionsRoute
+}
+
+const ApiClientDeliveriesDeliveryIdRouteChildren: ApiClientDeliveriesDeliveryIdRouteChildren =
+  {
+    ApiClientDeliveriesDeliveryIdApprovalRoute:
+      ApiClientDeliveriesDeliveryIdApprovalRoute,
+    ApiClientDeliveriesDeliveryIdRevisionsRoute:
+      ApiClientDeliveriesDeliveryIdRevisionsRoute,
+  }
+
+const ApiClientDeliveriesDeliveryIdRouteWithChildren =
+  ApiClientDeliveriesDeliveryIdRoute._addFileChildren(
+    ApiClientDeliveriesDeliveryIdRouteChildren,
+  )
+
+interface ApiClientDeliveriesRouteChildren {
+  ApiClientDeliveriesDeliveryIdRoute: typeof ApiClientDeliveriesDeliveryIdRouteWithChildren
+}
+
+const ApiClientDeliveriesRouteChildren: ApiClientDeliveriesRouteChildren = {
+  ApiClientDeliveriesDeliveryIdRoute:
+    ApiClientDeliveriesDeliveryIdRouteWithChildren,
+}
+
+const ApiClientDeliveriesRouteWithChildren =
+  ApiClientDeliveriesRoute._addFileChildren(ApiClientDeliveriesRouteChildren)
+
+interface ApiClientInvoicesInvoiceIdRouteChildren {
+  ApiClientInvoicesInvoiceIdPrintRoute: typeof ApiClientInvoicesInvoiceIdPrintRoute
+}
+
+const ApiClientInvoicesInvoiceIdRouteChildren: ApiClientInvoicesInvoiceIdRouteChildren =
+  {
+    ApiClientInvoicesInvoiceIdPrintRoute: ApiClientInvoicesInvoiceIdPrintRoute,
+  }
+
+const ApiClientInvoicesInvoiceIdRouteWithChildren =
+  ApiClientInvoicesInvoiceIdRoute._addFileChildren(
+    ApiClientInvoicesInvoiceIdRouteChildren,
+  )
+
+interface ApiClientInvoicesRouteChildren {
+  ApiClientInvoicesInvoiceIdRoute: typeof ApiClientInvoicesInvoiceIdRouteWithChildren
+}
+
+const ApiClientInvoicesRouteChildren: ApiClientInvoicesRouteChildren = {
+  ApiClientInvoicesInvoiceIdRoute: ApiClientInvoicesInvoiceIdRouteWithChildren,
+}
+
+const ApiClientInvoicesRouteWithChildren =
+  ApiClientInvoicesRoute._addFileChildren(ApiClientInvoicesRouteChildren)
+
+interface ApiClientMaintenancePlanIdRouteChildren {
+  ApiClientMaintenancePlanIdRequestRoute: typeof ApiClientMaintenancePlanIdRequestRoute
+}
+
+const ApiClientMaintenancePlanIdRouteChildren: ApiClientMaintenancePlanIdRouteChildren =
+  {
+    ApiClientMaintenancePlanIdRequestRoute:
+      ApiClientMaintenancePlanIdRequestRoute,
+  }
+
+const ApiClientMaintenancePlanIdRouteWithChildren =
+  ApiClientMaintenancePlanIdRoute._addFileChildren(
+    ApiClientMaintenancePlanIdRouteChildren,
+  )
+
+interface ApiClientMaintenanceRouteChildren {
+  ApiClientMaintenancePlanIdRoute: typeof ApiClientMaintenancePlanIdRouteWithChildren
+}
+
+const ApiClientMaintenanceRouteChildren: ApiClientMaintenanceRouteChildren = {
+  ApiClientMaintenancePlanIdRoute: ApiClientMaintenancePlanIdRouteWithChildren,
+}
+
+const ApiClientMaintenanceRouteWithChildren =
+  ApiClientMaintenanceRoute._addFileChildren(ApiClientMaintenanceRouteChildren)
+
+interface ApiClientNotificationsRouteChildren {
+  ApiClientNotificationsNotificationIdRoute: typeof ApiClientNotificationsNotificationIdRoute
+  ApiClientNotificationsMarkAllRoute: typeof ApiClientNotificationsMarkAllRoute
+}
+
+const ApiClientNotificationsRouteChildren: ApiClientNotificationsRouteChildren =
+  {
+    ApiClientNotificationsNotificationIdRoute:
+      ApiClientNotificationsNotificationIdRoute,
+    ApiClientNotificationsMarkAllRoute: ApiClientNotificationsMarkAllRoute,
+  }
+
+const ApiClientNotificationsRouteWithChildren =
+  ApiClientNotificationsRoute._addFileChildren(
+    ApiClientNotificationsRouteChildren,
+  )
+
+interface ApiClientPaymentsRouteChildren {
+  ApiClientPaymentsOrdersRoute: typeof ApiClientPaymentsOrdersRoute
+  ApiClientPaymentsVerifyRoute: typeof ApiClientPaymentsVerifyRoute
+}
+
+const ApiClientPaymentsRouteChildren: ApiClientPaymentsRouteChildren = {
+  ApiClientPaymentsOrdersRoute: ApiClientPaymentsOrdersRoute,
+  ApiClientPaymentsVerifyRoute: ApiClientPaymentsVerifyRoute,
+}
+
+const ApiClientPaymentsRouteWithChildren =
+  ApiClientPaymentsRoute._addFileChildren(ApiClientPaymentsRouteChildren)
+
+interface ApiClientProjectsRouteChildren {
+  ApiClientProjectsProjectIdRoute: typeof ApiClientProjectsProjectIdRoute
+}
+
+const ApiClientProjectsRouteChildren: ApiClientProjectsRouteChildren = {
+  ApiClientProjectsProjectIdRoute: ApiClientProjectsProjectIdRoute,
+}
+
+const ApiClientProjectsRouteWithChildren =
+  ApiClientProjectsRoute._addFileChildren(ApiClientProjectsRouteChildren)
+
+interface ApiClientSecurityRouteChildren {
+  ApiClientSecurityAccountDeletionRoute: typeof ApiClientSecurityAccountDeletionRoute
+  ApiClientSecurityPasswordRoute: typeof ApiClientSecurityPasswordRoute
+  ApiClientSecuritySessionsRoute: typeof ApiClientSecuritySessionsRoute
+}
+
+const ApiClientSecurityRouteChildren: ApiClientSecurityRouteChildren = {
+  ApiClientSecurityAccountDeletionRoute: ApiClientSecurityAccountDeletionRoute,
+  ApiClientSecurityPasswordRoute: ApiClientSecurityPasswordRoute,
+  ApiClientSecuritySessionsRoute: ApiClientSecuritySessionsRoute,
+}
+
+const ApiClientSecurityRouteWithChildren =
+  ApiClientSecurityRoute._addFileChildren(ApiClientSecurityRouteChildren)
+
+interface ApiClientSupportRouteChildren {
+  ApiClientSupportTicketIdRoute: typeof ApiClientSupportTicketIdRoute
+}
+
+const ApiClientSupportRouteChildren: ApiClientSupportRouteChildren = {
+  ApiClientSupportTicketIdRoute: ApiClientSupportTicketIdRoute,
+}
+
+const ApiClientSupportRouteWithChildren =
+  ApiClientSupportRoute._addFileChildren(ApiClientSupportRouteChildren)
+
+interface ApiAdminNewsletterCampaignsCampaignIdRouteChildren {
+  ApiAdminNewsletterCampaignsCampaignIdActionRoute: typeof ApiAdminNewsletterCampaignsCampaignIdActionRoute
+}
+
+const ApiAdminNewsletterCampaignsCampaignIdRouteChildren: ApiAdminNewsletterCampaignsCampaignIdRouteChildren =
+  {
+    ApiAdminNewsletterCampaignsCampaignIdActionRoute:
+      ApiAdminNewsletterCampaignsCampaignIdActionRoute,
+  }
+
+const ApiAdminNewsletterCampaignsCampaignIdRouteWithChildren =
+  ApiAdminNewsletterCampaignsCampaignIdRoute._addFileChildren(
+    ApiAdminNewsletterCampaignsCampaignIdRouteChildren,
+  )
+
+interface ApiAdminNewsletterCampaignsRouteChildren {
+  ApiAdminNewsletterCampaignsCampaignIdRoute: typeof ApiAdminNewsletterCampaignsCampaignIdRouteWithChildren
+}
+
+const ApiAdminNewsletterCampaignsRouteChildren: ApiAdminNewsletterCampaignsRouteChildren =
+  {
+    ApiAdminNewsletterCampaignsCampaignIdRoute:
+      ApiAdminNewsletterCampaignsCampaignIdRouteWithChildren,
+  }
+
+const ApiAdminNewsletterCampaignsRouteWithChildren =
+  ApiAdminNewsletterCampaignsRoute._addFileChildren(
+    ApiAdminNewsletterCampaignsRouteChildren,
+  )
+
+interface ApiAdminNewsletterSubscribersRouteChildren {
+  ApiAdminNewsletterSubscribersSubscriberIdRoute: typeof ApiAdminNewsletterSubscribersSubscriberIdRoute
+  ApiAdminNewsletterSubscribersBulkRoute: typeof ApiAdminNewsletterSubscribersBulkRoute
+}
+
+const ApiAdminNewsletterSubscribersRouteChildren: ApiAdminNewsletterSubscribersRouteChildren =
+  {
+    ApiAdminNewsletterSubscribersSubscriberIdRoute:
+      ApiAdminNewsletterSubscribersSubscriberIdRoute,
+    ApiAdminNewsletterSubscribersBulkRoute:
+      ApiAdminNewsletterSubscribersBulkRoute,
+  }
+
+const ApiAdminNewsletterSubscribersRouteWithChildren =
+  ApiAdminNewsletterSubscribersRoute._addFileChildren(
+    ApiAdminNewsletterSubscribersRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -1615,11 +6418,33 @@ const rootRouteChildren: RootRouteChildren = {
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   UnauthorizedRoute: UnauthorizedRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ApiCapabilitiesRoute: ApiCapabilitiesRoute,
   ApiContactRoute: ApiContactRoute,
+  ApiHealthRoute: ApiHealthRouteWithChildren,
   ApiQuoteRoute: ApiQuoteRoute,
+  ApiTrustedBrandsRoute: ApiTrustedBrandsRoute,
+  ApiAdminAnalyticsRoute: ApiAdminAnalyticsRoute,
+  ApiAdminBlogRoute: ApiAdminBlogRouteWithChildren,
+  ApiAdminClientsRoute: ApiAdminClientsRouteWithChildren,
+  ApiAdminContactMessagesRoute: ApiAdminContactMessagesRouteWithChildren,
+  ApiAdminContentDashboardRoute: ApiAdminContentDashboardRoute,
   ApiAdminDeliveriesRoute: ApiAdminDeliveriesRouteWithChildren,
+  ApiAdminEmployeesRoute: ApiAdminEmployeesRouteWithChildren,
+  ApiAdminInvoicesRoute: ApiAdminInvoicesRouteWithChildren,
+  ApiAdminLeadsRoute: ApiAdminLeadsRouteWithChildren,
+  ApiAdminMaintenancePlansRoute: ApiAdminMaintenancePlansRouteWithChildren,
+  ApiAdminMediaRoute: ApiAdminMediaRouteWithChildren,
+  ApiAdminNotificationsRoute: ApiAdminNotificationsRouteWithChildren,
+  ApiAdminPaymentsRoute: ApiAdminPaymentsRouteWithChildren,
   ApiAdminProjectsRoute: ApiAdminProjectsRouteWithChildren,
+  ApiAdminQuoteRequestsRoute: ApiAdminQuoteRequestsRouteWithChildren,
+  ApiAdminSeoSettingsRoute: ApiAdminSeoSettingsRoute,
   ApiAdminServicesRoute: ApiAdminServicesRouteWithChildren,
+  ApiAdminTeamRoute: ApiAdminTeamRouteWithChildren,
+  ApiAdminTestimonialsRoute: ApiAdminTestimonialsRouteWithChildren,
+  ApiAdminTrustedBrandsRoute: ApiAdminTrustedBrandsRouteWithChildren,
+  ApiAdminUsersRoute: ApiAdminUsersRouteWithChildren,
+  ApiAdminWebsiteSettingsRoute: ApiAdminWebsiteSettingsRoute,
   ApiAuthCsrfRoute: ApiAuthCsrfRoute,
   ApiAuthForgotPasswordRoute: ApiAuthForgotPasswordRoute,
   ApiAuthGoogleRoute: ApiAuthGoogleRouteWithChildren,
@@ -1630,6 +6455,24 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthResetPasswordRoute: ApiAuthResetPasswordRoute,
   ApiAuthSignupRoute: ApiAuthSignupRoute,
   ApiAuthVerifyEmailRoute: ApiAuthVerifyEmailRoute,
+  ApiClientDashboardRoute: ApiClientDashboardRoute,
+  ApiClientDeliveriesRoute: ApiClientDeliveriesRouteWithChildren,
+  ApiClientInvoicesRoute: ApiClientInvoicesRouteWithChildren,
+  ApiClientMaintenanceRoute: ApiClientMaintenanceRouteWithChildren,
+  ApiClientNotificationsRoute: ApiClientNotificationsRouteWithChildren,
+  ApiClientPaymentsRoute: ApiClientPaymentsRouteWithChildren,
+  ApiClientProfileRoute: ApiClientProfileRoute,
+  ApiClientProjectsRoute: ApiClientProjectsRouteWithChildren,
+  ApiClientSecurityRoute: ApiClientSecurityRouteWithChildren,
+  ApiClientSupportRoute: ApiClientSupportRouteWithChildren,
+  ApiJobsRunRoute: ApiJobsRunRoute,
+  ApiNewsletterSubscribeRoute: ApiNewsletterSubscribeRoute,
+  ApiNewsletterUnsubscribeRoute: ApiNewsletterUnsubscribeRoute,
+  ApiAdminNewsletterCampaignsRoute:
+    ApiAdminNewsletterCampaignsRouteWithChildren,
+  ApiAdminNewsletterSubscribersRoute:
+    ApiAdminNewsletterSubscribersRouteWithChildren,
+  ApiPaymentsRazorpayWebhookRoute: ApiPaymentsRazorpayWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

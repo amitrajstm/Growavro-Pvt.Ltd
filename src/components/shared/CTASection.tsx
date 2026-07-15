@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { publicSiteConfig } from "@/config/public-site";
 
 export function CTASection() {
   return (
@@ -39,7 +40,7 @@ export function CTASection() {
               variant="outline"
               className="border-white/20 bg-white/5 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground"
             >
-              <a href="https://wa.me/910000000000" target="_blank" rel="noreferrer">
+              <a href={publicSiteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer">
                 <MessageCircle className="mr-1 h-4 w-4" />
                 Chat on WhatsApp
               </a>

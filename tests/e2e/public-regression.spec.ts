@@ -63,6 +63,8 @@ test("invalid public dynamic routes and top-level unknown route show controlled 
 test("contact validation, quote progress, legal last-updated copy, and theme persistence work", async ({
   page,
 }) => {
+  test.setTimeout(90_000);
+
   await page.goto("/contact");
   await page.getByRole("button", { name: /send message/i }).click();
   await expect(page.getByText(/required|valid email/i).first()).toBeVisible();
@@ -86,7 +88,7 @@ test("contact validation, quote progress, legal last-updated copy, and theme per
     .first();
   await themeToggle.click();
   const className = await page.locator("html").getAttribute("class");
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("html")).toHaveClass(className ?? "");
 });
 

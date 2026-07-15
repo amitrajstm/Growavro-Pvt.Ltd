@@ -20,8 +20,7 @@ import { ProjectCard } from "@/components/shared/ProjectCard";
 import { CTASection } from "@/components/shared/CTASection";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
-import { testimonials } from "@/data/testimonials";
-import { industries, stats, trustLogos, homepageFaqs } from "@/data/misc";
+import { industries, stats, homepageFaqs } from "@/data/misc";
 import {
   Accordion,
   AccordionContent,
@@ -32,8 +31,14 @@ import { Badge } from "@/components/ui/badge";
 import { useEffect, useState } from "react";
 
 import { buildSeo, jsonLd, professionalServiceSchema, faqSchema } from "@/lib/seo";
+import {
+  getHomepageData,
+  type HomepageTestimonial,
+  type PublicTrustedBrand,
+} from "@/features/public/public-content";
 
 export const Route = createFileRoute("/")({
+  loader: () => getHomepageData(),
   head: () => ({
     ...buildSeo({
       path: "/",
@@ -125,10 +130,11 @@ const PRICING = [
 ];
 
 function Home() {
+  const { testimonials, trustedBrands } = Route.useLoaderData();
   return (
     <SiteLayout>
       <Hero />
-      <TrustedBy />
+      <TrustedBy brands={trustedBrands} />
       <Stats />
       <Services />
       <AiSearchSection />
@@ -137,7 +143,7 @@ function Home() {
       <FeaturedProjects />
       <WhyGrowavro />
       <TechStack />
-      <TestimonialCarousel />
+      <TestimonialCarousel testimonials={testimonials} />
       <Pricing />
       <FAQ />
       <CTASection />
@@ -339,22 +345,52 @@ function MetricCard({
   );
 }
 
-function TrustedBy() {
+function TrustedBy({ brands }: { brands: PublicTrustedBrand[] }) {
+  const visible = brands.filter((brand) => brand.active && brand.logoUrl);
+  if (!visible.length) return null;
+  const track = [...visible, ...visible];
   return (
     <section className="border-y bg-surface py-10">
       <div className="container-page">
         <p className="text-center text-sm text-muted-foreground">
           Trusted by startups, local businesses and growing brands.
         </p>
-        <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-4 opacity-70 sm:grid-cols-4 lg:grid-cols-8">
-          {trustLogos.map((name) => (
-            <div
-              key={name}
-              className="text-center font-display text-sm font-bold tracking-tight text-muted-foreground"
-            >
-              {name}
-            </div>
-          ))}
+        <div className="trusted-logo-marquee mt-6" tabIndex={0} aria-label="Trusted companies">
+          <div className="trusted-logo-track">
+            {track.map((brand, index) => {
+              const isDuplicate = index >= visible.length;
+              const image = (
+                <img
+                  src={brand.logoUrl}
+                  alt={brand.altText}
+                  loading="lazy"
+                  className="h-10 max-w-36 shrink-0 object-contain grayscale transition hover:grayscale-0"
+                />
+              );
+              return brand.websiteUrl ? (
+                <a
+                  key={`${brand.id}-${index}`}
+                  href={brand.websiteUrl}
+                  target={brand.openInNewTab ? "_blank" : undefined}
+                  rel={brand.openInNewTab ? "noreferrer noopener" : undefined}
+                  className="trusted-logo-item"
+                  aria-hidden={isDuplicate || undefined}
+                  tabIndex={isDuplicate ? -1 : undefined}
+                  aria-label={`${brand.name}${brand.openInNewTab ? " (opens in a new tab)" : ""}`}
+                >
+                  {image}
+                </a>
+              ) : (
+                <span
+                  key={`${brand.id}-${index}`}
+                  className="trusted-logo-item"
+                  aria-hidden={isDuplicate || undefined}
+                >
+                  {image}
+                </span>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -638,16 +674,18 @@ function TechStack() {
   );
 }
 
-function TestimonialCarousel() {
+function TestimonialCarousel({ testimonials }: { testimonials: HomepageTestimonial[] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (!testimonials.length) return;
     if (paused) return;
     const id = setInterval(() => setI((v) => (v + 1) % testimonials.length), 5000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, testimonials.length]);
 
+  if (!testimonials.length) return null;
   const t = testimonials[i];
   return (
     <section className="bg-surface py-20 sm:py-28">

@@ -5,6 +5,7 @@ import { ApiError } from "@/server/http/errors";
 import { handleApi, jsonSuccess, readJson } from "@/server/http/response";
 import { QuoteRequestModel } from "@/server/models/QuoteRequest";
 import { assertRateLimit, getClientIp } from "@/server/security/rate-limit";
+import { createLeadFromQuoteRequest } from "@/server/services/phase-2b.service";
 import { getAuthSession } from "@/server/services/session.service";
 import { hmac, normalizeEmail } from "@/server/utils/crypto";
 import { quoteRequestSchema } from "@/server/validation/submissions";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/api/quote")({
           if (input.website) throw new ApiError(400, "BAD_REQUEST", "Invalid submission.");
           await connectMongo();
           const session = await getAuthSession(request);
-          await QuoteRequestModel.create({
+          const quote = await QuoteRequestModel.create({
             userId: session?.user._id,
             name: input.name,
             email: normalizeEmail(input.email),
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/api/quote")({
             ipHash: hmac(ip, "submission-ip"),
             userAgent: request.headers.get("user-agent") ?? undefined,
           });
+          await createLeadFromQuoteRequest(quote);
           return jsonSuccess({ ok: true }, { status: 201 });
         }),
     },

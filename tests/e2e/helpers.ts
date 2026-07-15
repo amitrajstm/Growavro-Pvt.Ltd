@@ -1,11 +1,24 @@
 import { expect, type Page } from "@playwright/test";
 
-export const ADMIN_EMAIL = "admin@growavro.com";
-export const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD ?? "";
-export const CLIENT_EMAIL = "client@growavro.com";
-export const CLIENT_PASSWORD = process.env.E2E_CLIENT_PASSWORD ?? "";
+export const ADMIN_EMAIL =
+  readEnv("E2E_ADMIN_EMAIL") ?? readEnv("ADMIN_SEED_EMAIL") ?? "admin@growavro.com";
+export const ADMIN_PASSWORD = readEnv("E2E_ADMIN_PASSWORD") ?? "";
+export const CLIENT_EMAIL = readEnv("E2E_CLIENT_EMAIL") ?? "client@growavro.com";
+export const CLIENT_PASSWORD = readEnv("E2E_CLIENT_PASSWORD") ?? "";
+export const BACKEND_E2E_SKIP_MESSAGE =
+  "Backend E2E auth requires a seeded admin and explicit E2E_ADMIN_PASSWORD.";
 
 type Role = "admin" | "client";
+
+function readEnv(name: string): string | undefined {
+  const value = process.env[name];
+  return value?.trim() || undefined;
+}
+
+export function hasAdminE2EConfig() {
+  if (process.env.REQUIRE_BACKEND_E2E === "true") return true;
+  return Boolean(ADMIN_EMAIL && ADMIN_PASSWORD);
+}
 
 export async function installCleanStorage(page: Page) {
   await page.addInitScript(() => {
@@ -28,12 +41,7 @@ export async function clearDemoStorage(page: Page) {
   });
 }
 
-export async function restoreSeedData(page: Page) {
-  await clearDemoStorage(page);
-  await page.goto("/admin", { waitUntil: "domcontentloaded" });
-}
-
-export async function setAuthSession(
+export async function installLegacyAuthSession(
   page: Page,
   role: Role = "admin",
   expiresOffsetMs = 60 * 60 * 1000,
@@ -56,7 +64,7 @@ export async function setAuthSession(
   );
 }
 
-export async function setMalformedSession(page: Page) {
+export async function installMalformedLegacyAuthSession(page: Page) {
   await page.addInitScript(() => {
     window.localStorage.setItem("growavro:auth-session:v1", "{broken-json");
   });
@@ -78,7 +86,13 @@ export async function adminLogin(
   }
   await page.getByRole("button", { name: /sign in/i }).click();
   const expectedPath = normalizePath(options.redirect ?? "/admin");
-  await page.waitForURL((url) => normalizePath(url.pathname) === expectedPath);
+  await page.waitForURL((url) => normalizePath(url.pathname) === expectedPath, {
+    timeout: 60_000,
+    waitUntil: "domcontentloaded",
+  });
+  if (expectedPath.startsWith("/admin") && expectedPath !== "/admin/login") {
+    await waitForAdminRouteReady(page);
+  }
 }
 
 export async function clientLogin(page: Page) {
@@ -90,11 +104,13 @@ export async function clientLogin(page: Page) {
 }
 
 export async function createService(page: Page, suffix = Date.now().toString(36)) {
-  const title = `Runtime Service ${suffix}`;
-  const slug = `runtime-service-${suffix}`.toLowerCase();
+  const safeSuffix = uniqueRuntimeSuffix(suffix);
+  const title = `Runtime Service ${safeSuffix}`;
+  const slug = `runtime-service-${safeSuffix}`.toLowerCase();
   await page.goto("/admin/services/new", { waitUntil: "domcontentloaded" });
-  await page.getByLabel(/Title/).fill(title);
-  await page.getByLabel(/Slug/).fill(slug);
+  await waitForAdminRouteReady(page);
+  await page.getByLabel(/^Title\b/).fill(title);
+  await page.getByLabel(/^Slug\b/).fill(slug);
   await page.getByLabel(/Category/).fill("Runtime QA");
   await page
     .getByLabel(/Short description/)
@@ -110,11 +126,13 @@ export async function createService(page: Page, suffix = Date.now().toString(36)
 }
 
 export async function createProject(page: Page, suffix = Date.now().toString(36)) {
-  const title = `Runtime Project ${suffix}`;
-  const slug = `runtime-project-${suffix}`.toLowerCase();
+  const safeSuffix = uniqueRuntimeSuffix(suffix);
+  const title = `Runtime Project ${safeSuffix}`;
+  const slug = `runtime-project-${safeSuffix}`.toLowerCase();
   await page.goto("/admin/projects/new", { waitUntil: "domcontentloaded" });
-  await page.getByLabel(/Title/).fill(title);
-  await page.getByLabel(/Slug/).fill(slug);
+  await waitForAdminRouteReady(page);
+  await page.getByLabel(/^Title\b/).fill(title);
+  await page.getByLabel(/^Slug\b/).fill(slug);
   await page.getByLabel(/Client name/).fill("Runtime Client");
   await page.getByLabel(/Client company/).fill("Runtime Co");
   await page.getByLabel(/Client country/).fill("India");
@@ -124,7 +142,7 @@ export async function createProject(page: Page, suffix = Date.now().toString(36)
   await page.getByLabel(/Short summary/).fill("Runtime-created project.");
   await page.getByLabel(/Business challenge/).fill("Need deterministic browser coverage.");
   await page.getByLabel(/Growavro solution/).fill("Build repeatable Playwright flows.");
-  await page.getByLabel(/Features/).fill("Runtime tests\nLocal storage persistence");
+  await page.getByLabel(/Features/).fill("Runtime tests\nMongoDB persistence");
   await page.getByLabel(/Full description/).fill("A deterministic backend project record.");
   await page.getByLabel(/Start date/).fill("2026-07-01");
   await page.getByLabel(/Expected delivery/).fill("2026-08-01");
@@ -180,6 +198,13 @@ export async function waitForHydration(page: Page) {
   );
 }
 
+export async function waitForAdminRouteReady(page: Page) {
+  await waitForHydration(page);
+  await expect(page.getByRole("status", { name: /loading/i })).toHaveCount(0, {
+    timeout: 60_000,
+  });
+}
+
 export async function expectNoHorizontalOverflow(page: Page) {
   const { overflow, offenders } = await page.evaluate(() => {
     const root = document.documentElement;
@@ -221,4 +246,13 @@ export async function expectNoConsoleErrors(page: Page, action: () => Promise<vo
 
 function normalizePath(pathname: string) {
   return pathname !== "/" ? pathname.replace(/\/$/, "") : pathname;
+}
+
+function uniqueRuntimeSuffix(label: string): string {
+  const safeLabel = label
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const random = Math.random().toString(36).slice(2, 8);
+  return `${safeLabel || "record"}-${Date.now().toString(36)}-${random}`;
 }

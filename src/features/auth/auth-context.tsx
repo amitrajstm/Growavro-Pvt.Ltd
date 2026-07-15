@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -15,14 +16,16 @@ interface AuthContextValue {
   user: AuthUser | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  isEmployee: boolean;
   initializing: boolean;
+  status: "loading" | "authenticated" | "unauthenticated";
   login: (
     email: string,
     password: string,
     opts?: { role?: UserRole; remember?: boolean },
   ) => Promise<{ ok: true; user: AuthUser } | { ok: false; error: string }>;
   logout: () => Promise<void>;
-  refreshSession: () => Promise<void>;
+  refreshSession: () => Promise<AuthUser | null>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -30,47 +33,67 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [initializing, setInitializing] = useState(true);
+  const authRequestId = useRef(0);
 
   const refreshSession = useCallback(async () => {
+    const requestId = ++authRequestId.current;
     const { user } = await authApi.me();
-    setSession(user ? { user } : null);
+    if (requestId === authRequestId.current) {
+      setSession(user ? { user } : null);
+      setInitializing(false);
+    }
+    return user;
   }, []);
 
   useEffect(() => {
     let alive = true;
+    const requestId = ++authRequestId.current;
     authApi
       .me()
       .then(({ user }) => {
-        if (alive) setSession(user ? { user } : null);
+        if (alive && requestId === authRequestId.current) {
+          setSession(user ? { user } : null);
+        }
       })
       .catch(() => {
-        if (alive) setSession(null);
+        if (alive && requestId === authRequestId.current) setSession(null);
       })
       .finally(() => {
-        if (alive) setInitializing(false);
+        if (alive && requestId === authRequestId.current) setInitializing(false);
       });
     return () => {
       alive = false;
     };
   }, []);
 
-  const login = useCallback<AuthContextValue["login"]>(async (email, password, opts) => {
-    try {
-      const { user } = await authApi.login({
-        email,
-        password,
-        remember: opts?.remember,
-        expectedRole: opts?.role,
-      });
-      setSession({ user });
-      return { ok: true, user };
-    } catch (error) {
-      return {
-        ok: false,
-        error: error instanceof ApiClientError ? error.message : "Unable to sign in.",
-      };
-    }
-  }, []);
+  const login = useCallback<AuthContextValue["login"]>(
+    async (email, password, opts) => {
+      try {
+        const { user } = await authApi.login({
+          email,
+          password,
+          remember: opts?.remember,
+          expectedRole: opts?.role,
+        });
+        authRequestId.current += 1;
+        setSession({ user });
+        setInitializing(false);
+        try {
+          const refreshedUser = await refreshSession();
+          return { ok: true, user: refreshedUser ?? user };
+        } catch {
+          setSession({ user });
+        }
+        return { ok: true, user };
+      } catch (error) {
+        return {
+          ok: false,
+          error: error instanceof ApiClientError ? error.message : "Unable to sign in.",
+        };
+      }
+    },
+    [refreshSession],
+  );
 
   const logout = useCallback(async () => {
     try {
@@ -78,8 +101,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       /* session may already be expired */
     }
+    authRequestId.current += 1;
     setSession(null);
+    setInitializing(false);
   }, []);
+
+  const status = initializing ? "loading" : session ? "authenticated" : "unauthenticated";
 
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -87,12 +114,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user: session?.user ?? null,
       isAuthenticated: !!session,
       isAdmin: session?.user.role === "admin",
+      isEmployee: session?.user.role === "employee",
       initializing,
+      status,
       login,
       logout,
       refreshSession,
     }),
-    [session, initializing, login, logout, refreshSession],
+    [session, initializing, status, login, logout, refreshSession],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -15,7 +15,7 @@ const otpVerificationSchema = new Schema(
     emailNormalized: { type: String, required: true, trim: true, lowercase: true, index: true },
     purpose: { type: String, enum: OTP_PURPOSES, required: true, index: true },
     otpHash: { type: String, required: true },
-    expiresAt: { type: Date, required: true, index: true },
+    expiresAt: { type: Date, required: true },
     attemptCount: { type: Number, default: 0, min: 0 },
     resendCount: { type: Number, default: 0, min: 0 },
     consumed: { type: Boolean, default: false, index: true },

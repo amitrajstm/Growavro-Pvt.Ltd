@@ -49,7 +49,7 @@ export async function updateService(id: string, input: Record<string, unknown>, 
   const doc = await ServiceModel.findByIdAndUpdate(
     id,
     { ...input, updatedBy: userId },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!doc) throw new ApiError(404, "NOT_FOUND", "Service not found.");
   return serviceRecord(doc);
@@ -132,7 +132,7 @@ export async function updateProject(id: string, input: Record<string, unknown>, 
   const doc = await ProjectModel.findByIdAndUpdate(
     id,
     { ...input, updatedBy: userId },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
   if (!doc) throw new ApiError(404, "NOT_FOUND", "Project not found.");
   return projectRecord(doc);
@@ -198,7 +198,7 @@ export async function updateDelivery(
   const doc = await DeliveryModel.findOneAndUpdate(
     { projectId },
     { ...input, projectId, updatedBy: userId },
-    { new: true, upsert: true, runValidators: true },
+    { returnDocument: "after", upsert: true, runValidators: true },
   );
   return deliveryRecord(doc);
 }

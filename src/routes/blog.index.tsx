@@ -1,21 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CTASection } from "@/components/shared/CTASection";
-import { BlogCard } from "@/components/shared/BlogCard";
+import { BlogCard, type BlogCardPost } from "@/components/shared/BlogCard";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { posts, blogCategories } from "@/data/blog";
-import { Search } from "lucide-react";
 import { buildSeo, jsonLd, breadcrumbSchema } from "@/lib/seo";
+import { getBlogIndexData } from "@/features/public/public-content";
 
 export const Route = createFileRoute("/blog/")({
+  loader: () => getBlogIndexData(),
   head: () => ({
     ...buildSeo({
       path: "/blog",
-      title: "Growavro Blog — Web, SEO, AI Search & Automation Insights",
+      title: "Growavro Blog - Web, SEO, AI Search & Automation Insights",
       description:
         "Practical insights on website development, SEO, Local SEO, AEO, GEO, LLMO, AI search and business automation from the Growavro team.",
     }),
@@ -32,10 +32,11 @@ export const Route = createFileRoute("/blog/")({
 });
 
 function BlogPage() {
+  const { posts, categories } = Route.useLoaderData();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("All");
 
-  const featured = posts.find((p) => p.featured);
+  const featured = posts.find((p) => p.slug && posts.indexOf(p) === 0);
   const rest = posts.filter((p) => p !== featured);
 
   const filtered = useMemo(() => {
@@ -72,14 +73,14 @@ function BlogPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search articles…"
+                placeholder="Search articles..."
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 className="pl-9"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {["All", ...blogCategories].map((c) => (
+              {["All", ...categories].map((c) => (
                 <Button
                   key={c}
                   size="sm"
@@ -100,7 +101,7 @@ function BlogPage() {
 
           {filtered.length === 0 && (
             <div className="mt-16 rounded-2xl border border-dashed border-border bg-card p-10 text-center">
-              <p className="font-semibold">No articles match your filters.</p>
+              <p className="font-semibold">No published articles match your filters.</p>
               <Button
                 variant="outline"
                 className="mt-4"
@@ -116,33 +117,7 @@ function BlogPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
-        <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight">Get the Growavro newsletter</h2>
-            <p className="mt-2 text-muted-foreground">
-              One email a month with practical growth playbooks. No spam, ever.
-            </p>
-          </div>
-          <form
-            className="flex flex-col gap-2 sm:flex-row"
-            onSubmit={(e) => {
-              e.preventDefault();
-              (e.currentTarget.querySelector("input") as HTMLInputElement).value = "";
-            }}
-          >
-            <Input type="email" required placeholder="you@company.com" />
-            <Button variant="brand" type="submit">
-              Subscribe
-            </Button>
-          </form>
-        </div>
-      </section>
-
       <CTASection />
     </SiteLayout>
   );
 }
-
-// Prevent unused import warning
-export const _tags = Badge;

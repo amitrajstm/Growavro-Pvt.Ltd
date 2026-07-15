@@ -26,6 +26,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { publicSiteConfig, serviceRegionsLabel } from "@/config/public-site";
 import { buildSeo, jsonLd, contactPageSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
@@ -56,7 +57,7 @@ export const Route = createFileRoute("/contact")({
           },
           {
             q: "Which regions do you work with?",
-            a: "We deliver globally with active clients in India, the US, UK, Canada and Australia.",
+            a: `We deliver globally, including ${serviceRegionsLabel(", ")}.`,
           },
         ]),
       ),
@@ -135,25 +136,31 @@ function ContactPage() {
             <ContactCard
               icon={<Mail className="h-4 w-4" />}
               title="Email"
-              body="hello@growavro.com"
+              body={publicSiteConfig.contact.email}
+              href={`mailto:${publicSiteConfig.contact.email}`}
             />
-            <ContactCard icon={<Phone className="h-4 w-4" />} title="Call" body="+91 00000 00000" />
+            <ContactCard
+              icon={<Phone className="h-4 w-4" />}
+              title="Call"
+              body={publicSiteConfig.contact.phoneDisplay}
+              href={`tel:${publicSiteConfig.contact.phoneE164}`}
+            />
             <ContactCard
               icon={<MessageCircle className="h-4 w-4" />}
               title="WhatsApp"
               body="Chat with our team"
-              href="https://wa.me/910000000000"
+              href={publicSiteConfig.contact.whatsappUrl}
             />
             <ContactCard
               icon={<MapPin className="h-4 w-4" />}
               title="Serving"
-              body="India · US · Canada · UK · Australia · Nepal · Global"
+              body={serviceRegionsLabel(" / ")}
             />
             <div className="rounded-2xl border border-border bg-card p-5 text-sm">
               <p className="font-semibold">Business hours</p>
-              <p className="mt-1 text-muted-foreground">Mon–Fri · 10am–7pm IST</p>
+              <p className="mt-1 text-muted-foreground">{publicSiteConfig.contact.businessHours}</p>
               <p className="mt-4 font-semibold">Response time</p>
-              <p className="mt-1 text-muted-foreground">Within 1 business day</p>
+              <p className="mt-1 text-muted-foreground">{publicSiteConfig.contact.responseTime}</p>
             </div>
           </aside>
 
@@ -387,7 +394,7 @@ function ContactCard({
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {title}
         </p>
-        <p className="mt-0.5 break-words font-semibold">{body}</p>
+        <p className="mt-0.5 wrap-break-word font-semibold">{body}</p>
       </div>
     </div>
   );

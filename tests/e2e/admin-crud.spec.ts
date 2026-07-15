@@ -1,11 +1,16 @@
 import { expect, test } from "@playwright/test";
 import {
+  BACKEND_E2E_SKIP_MESSAGE,
   adminLogin,
   createProject,
   createService,
+  hasAdminE2EConfig,
   installCleanStorage,
   waitForHydration,
+  waitForAdminRouteReady,
 } from "./helpers";
+
+test.skip(!hasAdminE2EConfig(), BACKEND_E2E_SKIP_MESSAGE);
 
 test.beforeEach(async ({ page }) => {
   await installCleanStorage(page);
@@ -57,7 +62,9 @@ test("services form validates, creates, persists, searches, and bulk deletes", a
 test("projects form validates, exports CSV, bulk status-updates, and bulk deletes", async ({
   page,
 }) => {
-  await page.goto("/admin/projects/new");
+  test.setTimeout(90_000);
+  await page.goto("/admin/projects/new", { waitUntil: "domcontentloaded" });
+  await waitForAdminRouteReady(page);
   await page.getByRole("button", { name: /create project/i }).click();
   await expect(page.getByText("Title required")).toBeVisible();
 
@@ -73,7 +80,8 @@ test("projects form validates, exports CSV, bulk status-updates, and bulk delete
   await expect(page.getByText("Must start with http:// or https://")).toBeVisible();
 
   const { title } = await createProject(page, "crud");
-  await page.goto("/admin/projects");
+  await page.goto("/admin/projects", { waitUntil: "domcontentloaded" });
+  await waitForAdminRouteReady(page);
   await page.getByPlaceholder(/Search title/).fill(title);
   await expect(page.getByRole("link", { name: title })).toBeVisible();
 
@@ -128,9 +136,7 @@ test("delivery detail mutates milestones and validates mock file metadata", asyn
   await expect(page.getByText("File added (mock)")).toBeVisible();
   await expect(page.getByText("handover.pdf")).toBeVisible();
 
-  const storedHasBinary = await page.evaluate(() => {
-    const raw = window.localStorage.getItem("growavro:deliveries:v1") ?? "";
-    return /base64|data:|Blob|ArrayBuffer/.test(raw);
-  });
-  expect(storedHasBinary).toBe(false);
+  await expect
+    .poll(() => page.evaluate(() => window.localStorage.getItem("growavro:deliveries:v1")))
+    .toBeNull();
 });

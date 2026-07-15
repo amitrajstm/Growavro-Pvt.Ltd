@@ -18,7 +18,10 @@ export function AdminLayout() {
 
       {/* Mobile drawer */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-72 p-0">
+        <SheetContent
+          side="left"
+          className="w-72 p-0 transition-none data-[state=closed]:animate-none data-[state=open]:animate-none"
+        >
           <SheetTitle className="sr-only">Admin navigation</SheetTitle>
           <SheetDescription className="sr-only">
             Mobile navigation for Growavro admin sections.

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { getServerEnv } from "@/server/config/env";
+import { getServerEnv } from "../config/env.ts";
 
 export function randomToken(bytes = 32): string {
   return crypto.randomBytes(bytes).toString("base64url");

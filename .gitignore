@@ -14,7 +14,16 @@ dist-ssr
 .vinxi
 .tanstack/**
 .nitro
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 .env
+.env.local
+.env.production
+.env.production.local
+.env.staging
+.env.staging.local
 *.local
 
 # Wrangler / Cloudflare

@@ -1,9 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/data/projects";
 import { Badge } from "@/components/ui/badge";
 
-export function ProjectCard({ project }: { project: Project }) {
+export interface PublicProjectCard {
+  slug: string;
+  title: string;
+  client: string;
+  country: string;
+  industry: string;
+  services: string[];
+  technologies: string[];
+  result: string;
+  cover: string;
+}
+
+export function ProjectCard({ project }: { project: PublicProjectCard }) {
   return (
     <Link
       to="/projects/$slug"

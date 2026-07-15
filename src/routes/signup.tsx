@@ -11,7 +11,7 @@ export const Route = createFileRoute("/signup")({
 
 function SignupPage() {
   const location = useLocation();
-  const redirect = new URLSearchParams(location.searchStr).get("redirect") ?? "/";
+  const redirect = safeRedirectPath(new URLSearchParams(location.searchStr).get("redirect"), "/");
   return (
     <SiteLayout>
       <section className="py-16 sm:py-24">
@@ -23,4 +23,16 @@ function SignupPage() {
       </section>
     </SiteLayout>
   );
+}
+
+function safeRedirectPath(input: string | null, fallback: string): string {
+  if (!input) return fallback;
+  try {
+    const decoded = decodeURIComponent(input);
+    if (!decoded.startsWith("/") || decoded.startsWith("//")) return fallback;
+    const parsed = new URL(decoded, "http://growavro.local");
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return fallback;
+  }
 }

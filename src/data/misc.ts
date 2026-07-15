@@ -122,7 +122,7 @@ export const homepageFaqs = [
 ];
 
 export const team = [
-  { name: "Aarav Shah", role: "Founder & Head of Search", initials: "AS", country: "India" },
+  { name: "Amit Kumar Raj", role: "Founder & Head of Search", initials: "AS", country: "India" },
   { name: "Priya Iyer", role: "Performance & Frontend Lead", initials: "PI", country: "India" },
   { name: "Daniel Foster", role: "Product Design Director", initials: "DF", country: "Australia" },
   { name: "Neha Rao", role: "Automation Lead", initials: "NR", country: "India" },

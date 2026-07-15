@@ -10,12 +10,13 @@
  *  - JSON-LD is emitted via the head().scripts array
  */
 
-const RAW_SITE_URL = (import.meta.env.VITE_SITE_URL ?? "").trim();
-const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
-const DEFAULT_OG_IMAGE = (import.meta.env.VITE_SITE_OG_IMAGE ?? "").trim();
+import { publicSiteConfig } from "@/config/public-site";
 
-export const SITE_NAME = "Growavro";
-export const TWITTER_HANDLE = "@growavro";
+const SITE_URL = publicSiteConfig.siteUrl;
+const DEFAULT_OG_IMAGE = publicSiteConfig.ogImage;
+
+export const SITE_NAME = publicSiteConfig.siteName;
+export const TWITTER_HANDLE = publicSiteConfig.twitterHandle;
 
 /** Return an absolute URL when VITE_SITE_URL is configured, otherwise the
  *  relative path — both are valid canonical/og:url values. */
@@ -118,7 +119,7 @@ export function organizationSchema(): Record<string, unknown> {
     name: SITE_NAME,
     url: SITE_URL || undefined,
     logo: resolveImage("/favicon.ico"),
-    sameAs: ["https://twitter.com/growavro", "https://www.linkedin.com/company/growavro"],
+    sameAs: publicSiteConfig.socialLinks.map((link) => link.href).filter(Boolean),
   };
 }
 
@@ -139,7 +140,7 @@ export function professionalServiceSchema(): Record<string, unknown> {
     url: SITE_URL || "/",
     description:
       "Growavro creates high-performance websites, mobile apps, SEO strategies, AI search optimization and business automation systems for ambitious brands worldwide.",
-    areaServed: ["India", "United States", "United Kingdom", "Canada", "Australia", "Global"],
+    areaServed: publicSiteConfig.serviceRegions,
     serviceType: [
       "Website Development",
       "App Development",

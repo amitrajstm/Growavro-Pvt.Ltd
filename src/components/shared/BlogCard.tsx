@@ -1,9 +1,20 @@
 import { Link } from "@tanstack/react-router";
 import { Clock } from "lucide-react";
-import type { BlogPost } from "@/data/blog";
 import { Badge } from "@/components/ui/badge";
 
-export function BlogCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
+export interface BlogCardPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  author: { name: string; role?: string; initials: string };
+  publishedAt: string;
+  readingTime: string;
+  cover?: string;
+  coverImage?: string;
+}
+
+export function BlogCard({ post, featured = false }: { post: BlogCardPost; featured?: boolean }) {
   return (
     <Link
       to="/blog/$slug"
@@ -13,8 +24,15 @@ export function BlogCard({ post, featured = false }: { post: BlogPost; featured?
       }`}
     >
       <div
-        className={`relative w-full overflow-hidden bg-gradient-to-br ${post.cover} ${featured ? "aspect-video md:aspect-auto" : "aspect-[16/9]"}`}
+        className={`relative w-full overflow-hidden bg-gradient-to-br ${post.cover ?? "from-emerald-500/30 to-teal-500/20"} ${featured ? "aspect-video md:aspect-auto" : "aspect-[16/9]"}`}
       >
+        {post.coverImage && (
+          <img
+            src={post.coverImage}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
         <div className="absolute inset-0 grid-dots opacity-30" />
         <Badge className="absolute left-4 top-4 bg-background text-foreground shadow-sm">
           {post.category}

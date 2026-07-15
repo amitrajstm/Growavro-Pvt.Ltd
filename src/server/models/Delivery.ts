@@ -41,11 +41,52 @@ const deliveryFileSchema = new Schema(
   { _id: true },
 );
 
+const mediaReferenceSchema = new Schema(
+  {
+    mediaId: { type: Schema.Types.ObjectId, ref: "MediaAsset" },
+    name: { type: String, trim: true, maxlength: 180 },
+    url: { type: String, trim: true, maxlength: 500 },
+    mimeType: { type: String, trim: true, maxlength: 120 },
+    sizeBytes: { type: Number, min: 0 },
+  },
+  { _id: true },
+);
+
 const revisionRequestSchema = new Schema(
   {
     note: { type: String, required: true, trim: true },
+    category: { type: String, trim: true, maxlength: 120, default: "general" },
+    description: { type: String, trim: true, maxlength: 4000 },
+    priority: {
+      type: String,
+      enum: ["low", "normal", "high", "urgent"],
+      default: "normal",
+    },
+    status: {
+      type: String,
+      enum: ["submitted", "under-review", "accepted", "in-progress", "resolved", "rejected"],
+      default: "submitted",
+    },
+    attachments: { type: [mediaReferenceSchema], default: [] },
+    createdBy: { type: Schema.Types.ObjectId, ref: "User" },
     createdAt: { type: Date, default: Date.now },
     resolved: { type: Boolean, default: false },
+    resolvedAt: { type: Date },
+  },
+  { _id: true },
+);
+
+const approvalActionSchema = new Schema(
+  {
+    type: {
+      type: String,
+      enum: ["milestone-approved", "final-approved", "completion-confirmed"],
+      required: true,
+    },
+    milestoneId: { type: Schema.Types.ObjectId },
+    comment: { type: String, trim: true, maxlength: 2000 },
+    createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
+    createdAt: { type: Date, default: Date.now },
   },
   { _id: true },
 );
@@ -65,6 +106,9 @@ const deliverySchema = new Schema(
     clientInstructions: { type: String, trim: true },
     internalNotes: { type: String, trim: true },
     revisionRequests: { type: [revisionRequestSchema], default: [] },
+    approvalActions: { type: [approvalActionSchema], default: [] },
+    finalApprovedAt: { type: Date },
+    completionConfirmedAt: { type: Date },
     milestones: { type: [milestoneSchema], default: [] },
     readyForReview: { type: Boolean, default: false },
     deliveredAt: { type: Date },
@@ -75,8 +119,8 @@ const deliverySchema = new Schema(
   { timestamps: true },
 );
 
-deliverySchema.index({ projectId: 1 }, { unique: true });
 deliverySchema.index({ clientId: 1, readyForReview: 1 });
+deliverySchema.index({ projectId: 1, finalApprovedAt: 1 });
 
 export type DeliveryDocument = InferSchemaType<typeof deliverySchema> & { _id: Types.ObjectId };
 

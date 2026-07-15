@@ -15,7 +15,11 @@ export function AuthDialog({ open, onOpenChange, defaultMode = "login" }: AuthDi
         <DialogDescription className="sr-only">
           Sign in or create a Growavro account without leaving the current page.
         </DialogDescription>
-        <AuthForm initialMode={defaultMode} onSuccess={() => onOpenChange(false)} />
+        <AuthForm
+          key={defaultMode}
+          initialMode={defaultMode}
+          onSuccess={() => onOpenChange(false)}
+        />
       </DialogContent>
     </Dialog>
   );

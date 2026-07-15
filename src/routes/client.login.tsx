@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { toast } from "sonner";
 import { useAuth } from "@/features/auth/auth-context";
 import { SiteLayout } from "@/components/layout/SiteLayout";
@@ -38,13 +39,21 @@ function ClientLoginPage() {
     const r = await login(d.email, d.password, { role: "client" });
     if (!r.ok) return toast.error(r.error);
     toast.success("Signed in");
-    // Client portal doesn't exist yet — send them to home.
-    navigate({ to: "/", replace: true });
+    const redirect = new URLSearchParams(window.location.search).get("redirect");
+    const to = redirect?.startsWith("%2F")
+      ? decodeURIComponent(redirect)
+      : redirect?.startsWith("/")
+        ? redirect
+        : "/client";
+    navigate({ to, replace: true });
   };
 
   return (
     <SiteLayout>
       <div className="mx-auto max-w-md px-4 py-16">
+        <div className="mb-6">
+          <BrandLogo size="auth" priority />
+        </div>
         <h1 className="text-2xl font-semibold tracking-tight">Client sign in</h1>
         <p className="mt-2 text-sm text-muted-foreground">Access your project delivery portal.</p>
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>

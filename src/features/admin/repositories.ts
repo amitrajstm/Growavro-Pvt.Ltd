@@ -1,5 +1,14 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import type { DeliveryRecord, Milestone, ProjectRecord, ServiceRecord } from "./types";
+import type {
+  ClientRecord,
+  ContactMessageRecord,
+  DeliveryRecord,
+  LeadRecord,
+  Milestone,
+  ProjectRecord,
+  QuoteRequestRecord,
+  ServiceRecord,
+} from "./types";
 
 interface ApiSuccess<T> {
   success: true;
@@ -24,20 +33,44 @@ interface ListResult<T> {
 }
 
 type Listener = () => void;
-type Topic = "services" | "projects" | "deliveries";
+type Topic =
+  | "services"
+  | "projects"
+  | "deliveries"
+  | "leads"
+  | "contactMessages"
+  | "quoteRequests"
+  | "clients";
 
 const listeners = new Map<Topic, Set<Listener>>();
 const cache = {
   services: [] as ServiceRecord[],
   projects: [] as ProjectRecord[],
   deliveries: [] as DeliveryRecord[],
+  leads: [] as LeadRecord[],
+  contactMessages: [] as ContactMessageRecord[],
+  quoteRequests: [] as QuoteRequestRecord[],
+  clients: [] as ClientRecord[],
 };
 const loaded: Record<Topic, boolean> = {
   services: false,
   projects: false,
   deliveries: false,
+  leads: false,
+  contactMessages: false,
+  quoteRequests: false,
+  clients: false,
 };
 const inflight: Partial<Record<Topic, Promise<unknown>>> = {};
+const topicVersion: Record<Topic, number> = {
+  services: 0,
+  projects: 0,
+  deliveries: 0,
+  leads: 0,
+  contactMessages: 0,
+  quoteRequests: 0,
+  clients: 0,
+};
 
 let csrfToken: string | null = null;
 
@@ -119,11 +152,14 @@ function formatQuery(params: Record<string, string | number | boolean | undefine
 
 async function loadTopic<T>(topic: Topic, path: string, assign: (rows: T[]) => void): Promise<T[]> {
   if (!inflight[topic]) {
+    const version = topicVersion[topic];
     inflight[topic] = requestJson<ListResult<T>>(path)
       .then((result) => {
-        assign(result.rows);
-        loaded[topic] = true;
-        emit(topic);
+        if (version === topicVersion[topic]) {
+          assign(result.rows);
+          loaded[topic] = true;
+          emit(topic);
+        }
         return result.rows;
       })
       .finally(() => {
@@ -133,12 +169,26 @@ async function loadTopic<T>(topic: Topic, path: string, assign: (rows: T[]) => v
   return inflight[topic] as Promise<T[]>;
 }
 
+function markMutated(topic: Topic) {
+  topicVersion[topic] += 1;
+  delete inflight[topic];
+}
+
 function computeOverallProgress(milestones: Milestone[]): number {
   if (!milestones.length) return 0;
   return Math.round(
     milestones.reduce((sum, milestone) => sum + (milestone.progress || 0), 0) / milestones.length,
   );
 }
+
+type AdminListParams = {
+  search?: string;
+  status?: string;
+  source?: string;
+  service?: string;
+  sort?: string;
+  pageSize?: number;
+};
 
 function useRepo<T>(topic: Topic, read: () => T, hydrate: () => Promise<unknown>): T {
   const subscribeToTopic = useCallback((listener: Listener) => subscribe(topic, listener), [topic]);
@@ -204,6 +254,7 @@ export const servicesRepo = {
     const record = await requestJson<ServiceRecord>(
       `/api/admin/services/${encodeURIComponent(id)}`,
     );
+    markMutated("services");
     cache.services = upsert(cache.services, record, "id");
     loaded.services = true;
     emit("services");
@@ -223,6 +274,7 @@ export const servicesRepo = {
       method: "POST",
       body: JSON.stringify(input),
     });
+    markMutated("services");
     cache.services = upsert(cache.services, record, "id");
     loaded.services = true;
     emit("services");
@@ -236,6 +288,7 @@ export const servicesRepo = {
         body: JSON.stringify(patch),
       },
     );
+    markMutated("services");
     cache.services = upsert(cache.services, record, "id");
     emit("services");
     return record;
@@ -245,6 +298,7 @@ export const servicesRepo = {
       method: "DELETE",
       body: JSON.stringify({}),
     });
+    markMutated("services");
     cache.services = cache.services.filter((service) => service.id !== id);
     emit("services");
   },
@@ -256,6 +310,7 @@ export const servicesRepo = {
         body: JSON.stringify({}),
       },
     );
+    markMutated("services");
     cache.services = upsert(cache.services, record, "id");
     emit("services");
     return record;
@@ -265,6 +320,7 @@ export const servicesRepo = {
       method: "POST",
       body: JSON.stringify({ ids, patch }),
     });
+    markMutated("services");
     const now = new Date().toISOString();
     cache.services = cache.services.map((service) =>
       ids.includes(service.id) ? { ...service, ...patch, updatedAt: now } : service,
@@ -276,6 +332,7 @@ export const servicesRepo = {
       method: "POST",
       body: JSON.stringify({ ids, delete: true }),
     });
+    markMutated("services");
     const idSet = new Set(ids);
     cache.services = cache.services.filter((service) => !idSet.has(service.id));
     emit("services");
@@ -307,6 +364,7 @@ export const projectsRepo = {
     const record = await requestJson<ProjectRecord>(
       `/api/admin/projects/${encodeURIComponent(id)}`,
     );
+    markMutated("projects");
     cache.projects = upsert(cache.projects, record, "id");
     loaded.projects = true;
     emit("projects");
@@ -325,6 +383,7 @@ export const projectsRepo = {
       method: "POST",
       body: JSON.stringify(input),
     });
+    markMutated("projects");
     cache.projects = upsert(cache.projects, record, "id");
     loaded.projects = true;
     emit("projects");
@@ -339,6 +398,7 @@ export const projectsRepo = {
         body: JSON.stringify(patch),
       },
     );
+    markMutated("projects");
     cache.projects = upsert(cache.projects, record, "id");
     emit("projects");
     return record;
@@ -348,6 +408,8 @@ export const projectsRepo = {
       method: "DELETE",
       body: JSON.stringify({}),
     });
+    markMutated("projects");
+    markMutated("deliveries");
     cache.projects = cache.projects.filter((project) => project.id !== id);
     cache.deliveries = cache.deliveries.filter((delivery) => delivery.projectId !== id);
     emit("projects");
@@ -361,6 +423,7 @@ export const projectsRepo = {
         body: JSON.stringify({}),
       },
     );
+    markMutated("projects");
     cache.projects = upsert(cache.projects, record, "id");
     emit("projects");
     void deliveriesRepo.fetchAll().catch((error) => console.error(error));
@@ -371,6 +434,7 @@ export const projectsRepo = {
       method: "POST",
       body: JSON.stringify({ ids, patch }),
     });
+    markMutated("projects");
     const now = new Date().toISOString();
     cache.projects = cache.projects.map((project) =>
       ids.includes(project.id) ? { ...project, ...patch, updatedAt: now } : project,
@@ -382,6 +446,8 @@ export const projectsRepo = {
       method: "POST",
       body: JSON.stringify({ ids, delete: true }),
     });
+    markMutated("projects");
+    markMutated("deliveries");
     const idSet = new Set(ids);
     cache.projects = cache.projects.filter((project) => !idSet.has(project.id));
     cache.deliveries = cache.deliveries.filter((delivery) => !idSet.has(delivery.projectId));
@@ -409,6 +475,7 @@ export const deliveriesRepo = {
     const record = await requestJson<DeliveryRecord>(
       `/api/admin/deliveries/${encodeURIComponent(projectId)}`,
     );
+    markMutated("deliveries");
     cache.deliveries = upsert(cache.deliveries, record, "projectId");
     loaded.deliveries = true;
     emit("deliveries");
@@ -428,6 +495,7 @@ export const deliveriesRepo = {
         body: JSON.stringify(patch),
       },
     );
+    markMutated("deliveries");
     cache.deliveries = upsert(cache.deliveries, record, "projectId");
     emit("deliveries");
     return record;
@@ -459,10 +527,421 @@ export const deliveriesRepo = {
   },
 };
 
+// --- phase 2B: leads -------------------------------------------------------
+
+export const leadsRepo = {
+  async fetchAll(params: AdminListParams = {}) {
+    return loadTopic<LeadRecord>(
+      "leads",
+      `/api/admin/leads${formatQuery({ pageSize: params.pageSize ?? 100, ...params })}`,
+      (rows) => {
+        cache.leads = rows;
+      },
+    );
+  },
+  async fetchById(id: string) {
+    const record = await requestJson<LeadRecord>(`/api/admin/leads/${encodeURIComponent(id)}`);
+    markMutated("leads");
+    cache.leads = upsert(cache.leads, record, "id");
+    loaded.leads = true;
+    emit("leads");
+    return record;
+  },
+  getAll(): LeadRecord[] {
+    return cache.leads;
+  },
+  getById(id: string): LeadRecord | null {
+    return cache.leads.find((lead) => lead.id === id) ?? null;
+  },
+  async create(input: Partial<LeadRecord> & { name: string; email: string }): Promise<LeadRecord> {
+    const record = await requestJson<LeadRecord>("/api/admin/leads", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+    markMutated("leads");
+    cache.leads = upsert(cache.leads, record, "id");
+    loaded.leads = true;
+    emit("leads");
+    return record;
+  },
+  async update(id: string, patch: Partial<LeadRecord>): Promise<LeadRecord> {
+    const record = await requestJson<LeadRecord>(`/api/admin/leads/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    });
+    markMutated("leads");
+    cache.leads = upsert(cache.leads, record, "id");
+    emit("leads");
+    return record;
+  },
+  async addNote(id: string, body: string): Promise<LeadRecord> {
+    const record = await requestJson<LeadRecord>(
+      `/api/admin/leads/${encodeURIComponent(id)}/notes`,
+      {
+        method: "POST",
+        body: JSON.stringify({ body }),
+      },
+    );
+    markMutated("leads");
+    cache.leads = upsert(cache.leads, record, "id");
+    emit("leads");
+    return record;
+  },
+  async convertToClient(id: string) {
+    const result = await requestJson<{ lead: LeadRecord; client: ClientRecord }>(
+      `/api/admin/leads/${encodeURIComponent(id)}/convert`,
+      {
+        method: "POST",
+        body: JSON.stringify({}),
+      },
+    );
+    markMutated("leads");
+    markMutated("clients");
+    cache.leads = upsert(cache.leads, result.lead, "id");
+    cache.clients = upsert(cache.clients, result.client, "id");
+    loaded.clients = true;
+    emit("leads");
+    emit("clients");
+    return result;
+  },
+  async delete(id: string): Promise<void> {
+    await requestJson<{ ok: true }>(`/api/admin/leads/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      body: JSON.stringify({}),
+    });
+    markMutated("leads");
+    cache.leads = cache.leads.filter((lead) => lead.id !== id);
+    emit("leads");
+  },
+  async bulkUpdate(ids: string[], patch: Partial<LeadRecord>): Promise<void> {
+    await requestJson<{ ok: true }>("/api/admin/leads/bulk", {
+      method: "POST",
+      body: JSON.stringify({ ids, patch }),
+    });
+    markMutated("leads");
+    const now = new Date().toISOString();
+    cache.leads = cache.leads.map((lead) =>
+      ids.includes(lead.id) ? { ...lead, ...patch, updatedAt: now } : lead,
+    );
+    emit("leads");
+  },
+  async bulkDelete(ids: string[]): Promise<void> {
+    await requestJson<{ ok: true }>("/api/admin/leads/bulk", {
+      method: "POST",
+      body: JSON.stringify({ ids, delete: true }),
+    });
+    markMutated("leads");
+    const idSet = new Set(ids);
+    cache.leads = cache.leads.filter((lead) => !idSet.has(lead.id));
+    emit("leads");
+  },
+  subscribe(listener: Listener) {
+    return subscribe("leads", listener);
+  },
+};
+
+// --- phase 2B: contact messages ------------------------------------------
+
+export const contactMessagesRepo = {
+  async fetchAll(params: AdminListParams = {}) {
+    return loadTopic<ContactMessageRecord>(
+      "contactMessages",
+      `/api/admin/contact-messages${formatQuery({ pageSize: params.pageSize ?? 100, ...params })}`,
+      (rows) => {
+        cache.contactMessages = rows;
+      },
+    );
+  },
+  async fetchById(id: string) {
+    const record = await requestJson<ContactMessageRecord>(
+      `/api/admin/contact-messages/${encodeURIComponent(id)}`,
+    );
+    markMutated("contactMessages");
+    cache.contactMessages = upsert(cache.contactMessages, record, "id");
+    loaded.contactMessages = true;
+    emit("contactMessages");
+    return record;
+  },
+  getAll(): ContactMessageRecord[] {
+    return cache.contactMessages;
+  },
+  getById(id: string): ContactMessageRecord | null {
+    return cache.contactMessages.find((message) => message.id === id) ?? null;
+  },
+  async update(id: string, patch: Partial<ContactMessageRecord>): Promise<ContactMessageRecord> {
+    const record = await requestJson<ContactMessageRecord>(
+      `/api/admin/contact-messages/${encodeURIComponent(id)}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(patch),
+      },
+    );
+    markMutated("contactMessages");
+    cache.contactMessages = upsert(cache.contactMessages, record, "id");
+    emit("contactMessages");
+    return record;
+  },
+  async addNote(id: string, body: string): Promise<ContactMessageRecord> {
+    const record = await requestJson<ContactMessageRecord>(
+      `/api/admin/contact-messages/${encodeURIComponent(id)}/notes`,
+      {
+        method: "POST",
+        body: JSON.stringify({ body }),
+      },
+    );
+    markMutated("contactMessages");
+    cache.contactMessages = upsert(cache.contactMessages, record, "id");
+    emit("contactMessages");
+    return record;
+  },
+  async convertToLead(id: string) {
+    const result = await requestJson<{ message: ContactMessageRecord; lead: LeadRecord }>(
+      `/api/admin/contact-messages/${encodeURIComponent(id)}/convert`,
+      {
+        method: "POST",
+        body: JSON.stringify({}),
+      },
+    );
+    markMutated("contactMessages");
+    markMutated("leads");
+    cache.contactMessages = upsert(cache.contactMessages, result.message, "id");
+    cache.leads = upsert(cache.leads, result.lead, "id");
+    loaded.leads = true;
+    emit("contactMessages");
+    emit("leads");
+    return result;
+  },
+  async delete(id: string): Promise<void> {
+    await requestJson<{ ok: true }>(`/api/admin/contact-messages/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      body: JSON.stringify({}),
+    });
+    markMutated("contactMessages");
+    cache.contactMessages = cache.contactMessages.filter((message) => message.id !== id);
+    emit("contactMessages");
+  },
+  async bulkUpdate(ids: string[], patch: Partial<ContactMessageRecord>): Promise<void> {
+    await requestJson<{ ok: true }>("/api/admin/contact-messages/bulk", {
+      method: "POST",
+      body: JSON.stringify({ ids, patch }),
+    });
+    markMutated("contactMessages");
+    const now = new Date().toISOString();
+    cache.contactMessages = cache.contactMessages.map((message) =>
+      ids.includes(message.id) ? { ...message, ...patch, updatedAt: now } : message,
+    );
+    emit("contactMessages");
+  },
+  async bulkDelete(ids: string[]): Promise<void> {
+    await requestJson<{ ok: true }>("/api/admin/contact-messages/bulk", {
+      method: "POST",
+      body: JSON.stringify({ ids, delete: true }),
+    });
+    markMutated("contactMessages");
+    const idSet = new Set(ids);
+    cache.contactMessages = cache.contactMessages.filter((message) => !idSet.has(message.id));
+    emit("contactMessages");
+  },
+  subscribe(listener: Listener) {
+    return subscribe("contactMessages", listener);
+  },
+};
+
+// --- phase 2B: quote requests --------------------------------------------
+
+export const quoteRequestsRepo = {
+  async fetchAll(params: AdminListParams = {}) {
+    return loadTopic<QuoteRequestRecord>(
+      "quoteRequests",
+      `/api/admin/quote-requests${formatQuery({ pageSize: params.pageSize ?? 100, ...params })}`,
+      (rows) => {
+        cache.quoteRequests = rows;
+      },
+    );
+  },
+  async fetchById(id: string) {
+    const record = await requestJson<QuoteRequestRecord>(
+      `/api/admin/quote-requests/${encodeURIComponent(id)}`,
+    );
+    markMutated("quoteRequests");
+    cache.quoteRequests = upsert(cache.quoteRequests, record, "id");
+    loaded.quoteRequests = true;
+    emit("quoteRequests");
+    return record;
+  },
+  getAll(): QuoteRequestRecord[] {
+    return cache.quoteRequests;
+  },
+  getById(id: string): QuoteRequestRecord | null {
+    return cache.quoteRequests.find((quote) => quote.id === id) ?? null;
+  },
+  async update(id: string, patch: Partial<QuoteRequestRecord>): Promise<QuoteRequestRecord> {
+    const record = await requestJson<QuoteRequestRecord>(
+      `/api/admin/quote-requests/${encodeURIComponent(id)}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(patch),
+      },
+    );
+    markMutated("quoteRequests");
+    cache.quoteRequests = upsert(cache.quoteRequests, record, "id");
+    emit("quoteRequests");
+    return record;
+  },
+  async addNote(id: string, body: string): Promise<QuoteRequestRecord> {
+    const record = await requestJson<QuoteRequestRecord>(
+      `/api/admin/quote-requests/${encodeURIComponent(id)}/notes`,
+      {
+        method: "POST",
+        body: JSON.stringify({ body }),
+      },
+    );
+    markMutated("quoteRequests");
+    cache.quoteRequests = upsert(cache.quoteRequests, record, "id");
+    emit("quoteRequests");
+    return record;
+  },
+  async convertToLead(id: string) {
+    const result = await requestJson<{ quote: QuoteRequestRecord; lead: LeadRecord }>(
+      `/api/admin/quote-requests/${encodeURIComponent(id)}/convert`,
+      {
+        method: "POST",
+        body: JSON.stringify({}),
+      },
+    );
+    markMutated("quoteRequests");
+    markMutated("leads");
+    cache.quoteRequests = upsert(cache.quoteRequests, result.quote, "id");
+    cache.leads = upsert(cache.leads, result.lead, "id");
+    loaded.leads = true;
+    emit("quoteRequests");
+    emit("leads");
+    return result;
+  },
+  async convertToClient(id: string) {
+    const result = await requestJson<{
+      quote: QuoteRequestRecord;
+      lead: LeadRecord;
+      client: ClientRecord;
+    }>(`/api/admin/quote-requests/${encodeURIComponent(id)}/convert-client`, {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    markMutated("quoteRequests");
+    markMutated("leads");
+    markMutated("clients");
+    cache.quoteRequests = upsert(cache.quoteRequests, result.quote, "id");
+    cache.leads = upsert(cache.leads, result.lead, "id");
+    cache.clients = upsert(cache.clients, result.client, "id");
+    loaded.leads = true;
+    loaded.clients = true;
+    emit("quoteRequests");
+    emit("leads");
+    emit("clients");
+    return result;
+  },
+  async delete(id: string): Promise<void> {
+    await requestJson<{ ok: true }>(`/api/admin/quote-requests/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      body: JSON.stringify({}),
+    });
+    markMutated("quoteRequests");
+    cache.quoteRequests = cache.quoteRequests.filter((quote) => quote.id !== id);
+    emit("quoteRequests");
+  },
+  async bulkUpdate(ids: string[], patch: Partial<QuoteRequestRecord>): Promise<void> {
+    await requestJson<{ ok: true }>("/api/admin/quote-requests/bulk", {
+      method: "POST",
+      body: JSON.stringify({ ids, patch }),
+    });
+    markMutated("quoteRequests");
+    const now = new Date().toISOString();
+    cache.quoteRequests = cache.quoteRequests.map((quote) =>
+      ids.includes(quote.id) ? { ...quote, ...patch, updatedAt: now } : quote,
+    );
+    emit("quoteRequests");
+  },
+  async bulkDelete(ids: string[]): Promise<void> {
+    await requestJson<{ ok: true }>("/api/admin/quote-requests/bulk", {
+      method: "POST",
+      body: JSON.stringify({ ids, delete: true }),
+    });
+    markMutated("quoteRequests");
+    const idSet = new Set(ids);
+    cache.quoteRequests = cache.quoteRequests.filter((quote) => !idSet.has(quote.id));
+    emit("quoteRequests");
+  },
+  subscribe(listener: Listener) {
+    return subscribe("quoteRequests", listener);
+  },
+};
+
+// --- phase 2B: clients -----------------------------------------------------
+
+export const clientsRepo = {
+  async fetchAll(params: AdminListParams = {}) {
+    return loadTopic<ClientRecord>(
+      "clients",
+      `/api/admin/clients${formatQuery({ pageSize: params.pageSize ?? 100, ...params })}`,
+      (rows) => {
+        cache.clients = rows;
+      },
+    );
+  },
+  async fetchById(id: string) {
+    const record = await requestJson<ClientRecord>(`/api/admin/clients/${encodeURIComponent(id)}`);
+    markMutated("clients");
+    cache.clients = upsert(cache.clients, record, "id");
+    loaded.clients = true;
+    emit("clients");
+    return record;
+  },
+  getAll(): ClientRecord[] {
+    return cache.clients;
+  },
+  getById(id: string): ClientRecord | null {
+    return cache.clients.find((client) => client.id === id) ?? null;
+  },
+  async create(
+    input: Partial<ClientRecord> & { name: string; email: string },
+  ): Promise<ClientRecord> {
+    const record = await requestJson<ClientRecord>("/api/admin/clients", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+    markMutated("clients");
+    cache.clients = upsert(cache.clients, record, "id");
+    loaded.clients = true;
+    emit("clients");
+    return record;
+  },
+  async update(id: string, patch: Partial<ClientRecord>): Promise<ClientRecord> {
+    const record = await requestJson<ClientRecord>(`/api/admin/clients/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    });
+    markMutated("clients");
+    cache.clients = upsert(cache.clients, record, "id");
+    emit("clients");
+    return record;
+  },
+  subscribe(listener: Listener) {
+    return subscribe("clients", listener);
+  },
+};
+
 // --- cache refresh ---------------------------------------------------------
 
 export async function refreshAdminData(): Promise<void> {
-  await Promise.all([servicesRepo.fetchAll(), projectsRepo.fetchAll(), deliveriesRepo.fetchAll()]);
+  await Promise.all([
+    servicesRepo.fetchAll(),
+    projectsRepo.fetchAll(),
+    deliveriesRepo.fetchAll(),
+    leadsRepo.fetchAll(),
+    contactMessagesRepo.fetchAll(),
+    quoteRequestsRepo.fetchAll(),
+    clientsRepo.fetchAll(),
+  ]);
 }
 
 // --- hooks -----------------------------------------------------------------
@@ -510,6 +989,66 @@ export function useDeliveryRecord(projectId: string) {
   const hydrateList = useCallback(() => deliveriesRepo.fetchAll(), []);
   const hydrateRecord = useCallback(() => deliveriesRepo.fetchByProjectId(projectId), [projectId]);
   return useRecord("deliveries", getCached, hydrateList, hydrateRecord);
+}
+
+export function useLeads() {
+  return useRepo(
+    "leads",
+    () => leadsRepo.getAll(),
+    () => leadsRepo.fetchAll(),
+  );
+}
+
+export function useLeadRecord(leadId: string) {
+  const getCached = useCallback(() => leadsRepo.getById(leadId), [leadId]);
+  const hydrateList = useCallback(() => leadsRepo.fetchAll(), []);
+  const hydrateRecord = useCallback(() => leadsRepo.fetchById(leadId), [leadId]);
+  return useRecord("leads", getCached, hydrateList, hydrateRecord);
+}
+
+export function useContactMessages() {
+  return useRepo(
+    "contactMessages",
+    () => contactMessagesRepo.getAll(),
+    () => contactMessagesRepo.fetchAll(),
+  );
+}
+
+export function useContactMessageRecord(messageId: string) {
+  const getCached = useCallback(() => contactMessagesRepo.getById(messageId), [messageId]);
+  const hydrateList = useCallback(() => contactMessagesRepo.fetchAll(), []);
+  const hydrateRecord = useCallback(() => contactMessagesRepo.fetchById(messageId), [messageId]);
+  return useRecord("contactMessages", getCached, hydrateList, hydrateRecord);
+}
+
+export function useQuoteRequests() {
+  return useRepo(
+    "quoteRequests",
+    () => quoteRequestsRepo.getAll(),
+    () => quoteRequestsRepo.fetchAll(),
+  );
+}
+
+export function useQuoteRequestRecord(quoteId: string) {
+  const getCached = useCallback(() => quoteRequestsRepo.getById(quoteId), [quoteId]);
+  const hydrateList = useCallback(() => quoteRequestsRepo.fetchAll(), []);
+  const hydrateRecord = useCallback(() => quoteRequestsRepo.fetchById(quoteId), [quoteId]);
+  return useRecord("quoteRequests", getCached, hydrateList, hydrateRecord);
+}
+
+export function useClients() {
+  return useRepo(
+    "clients",
+    () => clientsRepo.getAll(),
+    () => clientsRepo.fetchAll(),
+  );
+}
+
+export function useClientRecord(clientId: string) {
+  const getCached = useCallback(() => clientsRepo.getById(clientId), [clientId]);
+  const hydrateList = useCallback(() => clientsRepo.fetchAll(), []);
+  const hydrateRecord = useCallback(() => clientsRepo.fetchById(clientId), [clientId]);
+  return useRecord("clients", getCached, hydrateList, hydrateRecord);
 }
 
 // SSR-safe hydration guard retained for components that need client-only APIs.

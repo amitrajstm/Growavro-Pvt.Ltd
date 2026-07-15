@@ -12,6 +12,7 @@ export const Route = createFileRoute("/verify-email")({
 function VerifyEmailPage() {
   const location = useLocation();
   const search = new URLSearchParams(location.searchStr);
+  const redirect = safeRedirectPath(search.get("redirect"), "/");
   return (
     <SiteLayout>
       <section className="py-16 sm:py-24">
@@ -20,11 +21,23 @@ function VerifyEmailPage() {
             <AuthForm
               initialMode="verify"
               initialEmail={search.get("email") ?? ""}
-              redirectTo={search.get("redirect") ?? "/"}
+              redirectTo={redirect}
             />
           </div>
         </div>
       </section>
     </SiteLayout>
   );
+}
+
+function safeRedirectPath(input: string | null, fallback: string): string {
+  if (!input) return fallback;
+  try {
+    const decoded = decodeURIComponent(input);
+    if (!decoded.startsWith("/") || decoded.startsWith("//")) return fallback;
+    const parsed = new URL(decoded, "http://growavro.local");
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return fallback;
+  }
 }

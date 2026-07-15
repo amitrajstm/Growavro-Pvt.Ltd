@@ -1,4 +1,4 @@
-import { EnvError } from "@/server/config/env";
+import { EnvError } from "../config/env.ts";
 
 export type ApiErrorCode =
   | "BAD_REQUEST"

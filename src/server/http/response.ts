@@ -1,5 +1,5 @@
 import { ZodError } from "zod";
-import { ApiError, normalizeError } from "./errors";
+import { ApiError, normalizeError } from "./errors.ts";
 
 export interface ApiSuccess<T> {
   success: true;

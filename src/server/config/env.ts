@@ -20,6 +20,10 @@ export interface ServerEnv {
   linkedinClientId?: string;
   linkedinClientSecret?: string;
   linkedinCallbackUrl?: string;
+  razorpayKeyId?: string;
+  razorpayKeySecret?: string;
+  razorpayWebhookSecret?: string;
+  cronSecret?: string;
   smtpHost?: string;
   smtpPort: number;
   smtpSecure: boolean;
@@ -27,6 +31,10 @@ export interface ServerEnv {
   smtpPassword?: string;
   emailFromName: string;
   emailFromAddress: string;
+  mediaStorageProvider: string;
+  cloudinaryCloudName?: string;
+  cloudinaryApiKey?: string;
+  cloudinaryApiSecret?: string;
   otpExpiryMinutes: number;
   otpResendCooldownSeconds: number;
   otpMaxAttempts: number;
@@ -40,6 +48,8 @@ export class EnvError extends Error {
     this.name = "EnvError";
   }
 }
+
+let productionEnvValidated = false;
 
 function getProcessEnv(name: string): string | undefined {
   if (typeof process === "undefined") return undefined;
@@ -65,6 +75,14 @@ function requireValue(name: string, value: string | undefined): string {
   return value;
 }
 
+function requireHttpsUrl(name: string, value: string | undefined): string {
+  const url = requireValue(name, value);
+  if (!url.startsWith("https://")) {
+    throw new EnvError(`${name} must use HTTPS in production.`);
+  }
+  return url;
+}
+
 export function getServerEnv(options: ServerEnvOptions = {}): ServerEnv {
   const nodeEnv = getProcessEnv("NODE_ENV") ?? "development";
   const env: ServerEnv = {
@@ -83,6 +101,10 @@ export function getServerEnv(options: ServerEnvOptions = {}): ServerEnv {
     linkedinClientId: getProcessEnv("LINKEDIN_CLIENT_ID"),
     linkedinClientSecret: getProcessEnv("LINKEDIN_CLIENT_SECRET"),
     linkedinCallbackUrl: getProcessEnv("LINKEDIN_CALLBACK_URL"),
+    razorpayKeyId: getProcessEnv("RAZORPAY_KEY_ID"),
+    razorpayKeySecret: getProcessEnv("RAZORPAY_KEY_SECRET"),
+    razorpayWebhookSecret: getProcessEnv("RAZORPAY_WEBHOOK_SECRET"),
+    cronSecret: getProcessEnv("CRON_SECRET"),
     smtpHost: getProcessEnv("SMTP_HOST"),
     smtpPort: numberEnv("SMTP_PORT", 587),
     smtpSecure: booleanEnv("SMTP_SECURE", false),
@@ -90,6 +112,10 @@ export function getServerEnv(options: ServerEnvOptions = {}): ServerEnv {
     smtpPassword: getProcessEnv("SMTP_PASSWORD"),
     emailFromName: getProcessEnv("EMAIL_FROM_NAME") ?? "Growavro",
     emailFromAddress: getProcessEnv("EMAIL_FROM_ADDRESS") ?? "no-reply@growavro.com",
+    mediaStorageProvider: getProcessEnv("MEDIA_STORAGE_PROVIDER") ?? "local",
+    cloudinaryCloudName: getProcessEnv("CLOUDINARY_CLOUD_NAME"),
+    cloudinaryApiKey: getProcessEnv("CLOUDINARY_API_KEY"),
+    cloudinaryApiSecret: getProcessEnv("CLOUDINARY_API_SECRET"),
     otpExpiryMinutes: numberEnv("OTP_EXPIRY_MINUTES", 10),
     otpResendCooldownSeconds: numberEnv("OTP_RESEND_COOLDOWN_SECONDS", 60),
     otpMaxAttempts: numberEnv("OTP_MAX_ATTEMPTS", 5),
@@ -110,6 +136,46 @@ export function getServerEnv(options: ServerEnvOptions = {}): ServerEnv {
   }
 
   return env;
+}
+
+export function assertProductionServerEnv(): void {
+  if (productionEnvValidated) return;
+
+  const env = getServerEnv();
+  if (!env.isProduction) {
+    productionEnvValidated = true;
+    return;
+  }
+
+  requireHttpsUrl("APP_URL", getProcessEnv("APP_URL"));
+  requireValue("MONGODB_URI", env.mongodbUri);
+  requireValue("MONGODB_DB_NAME", getProcessEnv("MONGODB_DB_NAME"));
+  requireValue("SESSION_SECRET", env.sessionSecret);
+  requireValue("COOKIE_SECRET", env.cookieSecret);
+  requireValue("CSRF_SECRET", env.csrfSecret);
+  requireValue("TOKEN_ENCRYPTION_KEY", env.tokenEncryptionKey);
+  requireValue("SMTP_HOST", env.smtpHost);
+  requireValue("SMTP_USER", env.smtpUser);
+  requireValue("SMTP_PASSWORD", env.smtpPassword);
+  requireValue("EMAIL_FROM_ADDRESS", getProcessEnv("EMAIL_FROM_ADDRESS"));
+  requireValue("GOOGLE_CLIENT_ID", env.googleClientId);
+  requireValue("GOOGLE_CLIENT_SECRET", env.googleClientSecret);
+  requireHttpsUrl("GOOGLE_CALLBACK_URL", env.googleCallbackUrl);
+  requireValue("LINKEDIN_CLIENT_ID", env.linkedinClientId);
+  requireValue("LINKEDIN_CLIENT_SECRET", env.linkedinClientSecret);
+  requireHttpsUrl("LINKEDIN_CALLBACK_URL", env.linkedinCallbackUrl);
+  requireValue("RAZORPAY_KEY_ID", env.razorpayKeyId);
+  requireValue("RAZORPAY_KEY_SECRET", env.razorpayKeySecret);
+  requireValue("RAZORPAY_WEBHOOK_SECRET", env.razorpayWebhookSecret);
+  requireValue("CRON_SECRET", env.cronSecret);
+
+  if (env.mediaStorageProvider.toLowerCase() !== "cloudinary") {
+    throw new EnvError("MEDIA_STORAGE_PROVIDER must be cloudinary in production.");
+  }
+  requireValue("CLOUDINARY_CLOUD_NAME", env.cloudinaryCloudName);
+  requireValue("CLOUDINARY_API_KEY", env.cloudinaryApiKey);
+  requireValue("CLOUDINARY_API_SECRET", env.cloudinaryApiSecret);
+  productionEnvValidated = true;
 }
 
 export function redactMongoUri(uri: string | undefined): string {

@@ -7,15 +7,21 @@ import {
   UserCircle,
   ExternalLink,
   LogOut,
-  Sparkles,
   Users,
   FileText,
   Star,
   CreditCard,
   BarChart3,
   Settings,
+  MessageSquare,
+  FileQuestion,
+  Newspaper,
+  Images,
+  Mail,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useAuth } from "@/features/auth/auth-context";
+import { permissionAllows, type PermissionModule } from "@/lib/employee-permissions";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -26,29 +32,99 @@ interface NavItem {
   disabled?: boolean;
   badge?: string;
   external?: boolean;
+  module?: PermissionModule;
+  adminOnly?: boolean;
 }
 
-const PRIMARY: NavItem[] = [
-  { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/admin/services", label: "Services", icon: Briefcase },
-  { to: "/admin/projects", label: "Projects", icon: FolderKanban },
-  { to: "/admin/deliveries", label: "Project Deliveries", icon: PackageCheck },
-  { to: "/admin/profile", label: "Profile", icon: UserCircle },
-];
-
-const PHASE_2B: NavItem[] = [
-  { label: "Leads", icon: Users, disabled: true, badge: "Soon" },
-  { label: "Blog CMS", icon: FileText, disabled: true, badge: "Soon" },
-  { label: "Testimonials", icon: Star, disabled: true, badge: "Soon" },
-  { label: "Users", icon: Users, disabled: true, badge: "Soon" },
-  { label: "Payments", icon: CreditCard, disabled: true, badge: "Soon" },
-  { label: "Analytics", icon: BarChart3, disabled: true, badge: "Soon" },
-  { label: "Settings", icon: Settings, disabled: true, badge: "Soon" },
+const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
+  {
+    label: "Overview",
+    items: [{ to: "/admin", label: "Dashboard", icon: LayoutDashboard, module: "dashboard" }],
+  },
+  {
+    label: "Sales",
+    items: [
+      { to: "/admin/leads", label: "Leads", icon: Users, module: "leads" },
+      {
+        to: "/admin/contact-messages",
+        label: "Contact Messages",
+        icon: MessageSquare,
+        module: "contact-messages",
+      },
+      {
+        to: "/admin/quote-requests",
+        label: "Quote Requests",
+        icon: FileQuestion,
+        module: "quote-requests",
+      },
+    ],
+  },
+  {
+    label: "Content",
+    items: [
+      { to: "/admin/blog", label: "Blog CMS", icon: FileText, module: "blog" },
+      { to: "/admin/testimonials", label: "Testimonials", icon: Star, module: "testimonials" },
+      { to: "/admin/team", label: "Team", icon: Users, module: "team" },
+      { to: "/admin/media", label: "Media Library", icon: Images, module: "media" },
+      { to: "/admin/trusted-brands", label: "Trusted Brands", icon: Star, module: "content" },
+    ],
+  },
+  {
+    label: "Projects",
+    items: [
+      { to: "/admin/services", label: "Services", icon: Briefcase, module: "content" },
+      { to: "/admin/projects", label: "Projects", icon: FolderKanban, module: "projects" },
+      {
+        to: "/admin/deliveries",
+        label: "Project Deliveries",
+        icon: PackageCheck,
+        module: "deliveries",
+      },
+    ],
+  },
+  {
+    label: "Customers/Users",
+    items: [
+      { to: "/admin/clients", label: "Clients", icon: Users, module: "clients" },
+      { to: "/admin/users", label: "Users", icon: Users, adminOnly: true },
+      { to: "/admin/employees", label: "Employees", icon: UserCircle, adminOnly: true },
+    ],
+  },
+  {
+    label: "Finance",
+    items: [
+      { to: "/admin/payments", label: "Payments", icon: CreditCard, module: "payments" },
+      { to: "/admin/invoices", label: "Invoices", icon: FileText, module: "invoices" },
+      {
+        to: "/admin/maintenance-plans",
+        label: "Maintenance Plans",
+        icon: PackageCheck,
+        module: "maintenance",
+      },
+    ],
+  },
+  {
+    label: "Growth",
+    items: [
+      { to: "/admin/newsletter", label: "Newsletter", icon: Mail, module: "newsletter" },
+      { to: "/admin/analytics", label: "Analytics", icon: BarChart3, module: "analytics" },
+    ],
+  },
+  {
+    label: "Settings",
+    items: [
+      { to: "/admin/seo-settings", label: "SEO Settings", icon: Settings, adminOnly: true },
+      { to: "/admin/website-settings", label: "Website Settings", icon: Settings, adminOnly: true },
+      { to: "/admin/profile", label: "Profile", icon: UserCircle },
+    ],
+  },
 ];
 
 export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
+  const permissions = user?.employeeAccess?.permissions ?? [];
+  const isAdmin = user?.role === "admin";
 
   const isActive = (to: string) => {
     if (to === "/admin") return pathname === "/admin";
@@ -58,60 +134,67 @@ export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex h-full flex-col gap-1 overflow-y-auto p-3" aria-label="Admin navigation">
       <div className="mb-2 flex items-center gap-2 px-2 py-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500 text-white">
-          <Sparkles className="h-4 w-4" />
-        </div>
+        <BrandLogo size="sidebar" />
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-foreground">Growavro</p>
           <p className="truncate text-[10px] uppercase tracking-wider text-muted-foreground">
             Admin panel
           </p>
         </div>
       </div>
 
-      <div className="mt-2 px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-        Manage
-      </div>
-      {PRIMARY.map((item) => {
-        const Icon = item.icon;
-        const active = item.to ? isActive(item.to) : false;
+      {NAV_GROUPS.map((group) => {
+        const items = group.items.filter((item) => {
+          if (isAdmin) return true;
+          if (item.adminOnly) return false;
+          if (!item.module) return true;
+          return permissionAllows(permissions, item.module, "view");
+        });
+        if (!items.length) return null;
         return (
-          <Link
-            key={item.label}
-            to={item.to}
-            onClick={onNavigate}
-            className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              active
-                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            <span className="truncate">{item.label}</span>
-          </Link>
-        );
-      })}
-
-      <div className="mt-6 px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-        Phase 2B
-      </div>
-      {PHASE_2B.map((item) => {
-        const Icon = item.icon;
-        return (
-          <div
-            key={item.label}
-            className="flex cursor-not-allowed items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground/50"
-            aria-disabled="true"
-            title="Coming in Phase 2B"
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            <span className="flex-1 truncate">{item.label}</span>
-            {item.badge && (
-              <span className="rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider">
-                {item.badge}
-              </span>
-            )}
+          <div key={group.label} className="mt-4">
+            <div className="px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              {group.label}
+            </div>
+            <div className="mt-1 space-y-1">
+              {items.map((item) => {
+                const Icon = item.icon;
+                const active = item.to ? isActive(item.to) : false;
+                if (item.disabled || !item.to) {
+                  return (
+                    <div
+                      key={item.label}
+                      className="flex cursor-not-allowed items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground/50"
+                      aria-disabled="true"
+                      title="Coming soon"
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span className="flex-1 truncate">{item.label}</span>
+                      {item.badge && (
+                        <span className="rounded-full bg-muted px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    onClick={onNavigate}
+                    className={cn(
+                      "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                      active
+                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    )}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         );
       })}
