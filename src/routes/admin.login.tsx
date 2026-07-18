@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { toast } from "sonner";
 import { useAuth } from "@/features/auth/auth-context";
+import { normalizeInternalRedirect } from "@/lib/redirects";
 
 const schema = z.object({
   email: z.string().trim().min(1, "Email is required").email("Enter a valid email").max(255),
@@ -184,16 +185,8 @@ function AdminLoginPage() {
 }
 
 function getRedirectDestination(redirect?: string): string {
-  if (!redirect) return "/admin";
-  try {
-    const decoded = decodeURIComponent(redirect);
-    if (!decoded.startsWith("/") || decoded.startsWith("//")) return "/admin";
-    const parsed = new URL(decoded, "http://growavro.local");
-    const path = `${parsed.pathname}${parsed.search}${parsed.hash}`;
-    return path.startsWith("/admin") && path !== "/admin/login" ? path : "/admin";
-  } catch {
-    return "/admin";
-  }
+  const path = normalizeInternalRedirect(redirect);
+  return path?.startsWith("/admin") && path !== "/admin/login" ? path : "/admin";
 }
 
 function normalizePath(path: string): string {

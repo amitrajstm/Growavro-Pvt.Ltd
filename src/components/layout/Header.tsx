@@ -51,7 +51,7 @@ export function Header() {
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { user, isAuthenticated, isAdmin, initializing, logout } = useAuth();
-  const showGetQuote = !initializing && (!user );
+  const showGetQuote = !initializing && !user;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -85,7 +85,7 @@ export function Header() {
       >
         {/* <Logo size="header" /> */}
         <Logo size="header" className="w-36 h-auto" />
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {NAV.map((item) => {
             const active =
               item.to === "/"
@@ -119,7 +119,7 @@ export function Header() {
             onLogout={() => void signOut()}
           />
           {showGetQuote && (
-            <Button asChild variant="brand" className="hidden md:inline-flex">
+            <Button asChild variant="brand" className="hidden xl:inline-flex">
               <Link to="/get-quote">
                 Get a Quote
                 <ArrowRight className="ml-1 h-4 w-4" />
@@ -128,7 +128,7 @@ export function Header() {
           )}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu">
+              <Button variant="outline" size="icon" className="xl:hidden" aria-label="Open menu">
                 <Menu className="h-4 w-4" />
               </Button>
             </SheetTrigger>
@@ -207,7 +207,7 @@ function AuthActions({
     return (
       <div
         aria-hidden
-        className="hidden h-9 w-24 animate-pulse rounded-md border border-border bg-muted md:block"
+        className="hidden h-9 w-24 animate-pulse rounded-md border border-border bg-muted xl:block"
       />
     );
   }
@@ -215,10 +215,10 @@ function AuthActions({
   if (!isAuthenticated || !user) {
     return (
       <>
-        <Button variant="outline" className="hidden md:inline-flex" onClick={onLogin}>
+        <Button variant="outline" className="hidden xl:inline-flex" onClick={onLogin}>
           Login
         </Button>
-        <Button variant="ghost" className="hidden md:inline-flex" onClick={onSignup}>
+        <Button variant="ghost" className="hidden xl:inline-flex" onClick={onSignup}>
           Signup
         </Button>
       </>
@@ -228,7 +228,7 @@ function AuthActions({
   return (
     <>
       {isAdmin && (
-        <Button asChild variant="outline" className="hidden md:inline-flex">
+        <Button asChild variant="outline" className="hidden xl:inline-flex">
           <Link to="/admin">
             <LayoutDashboard className="mr-1 h-4 w-4" />
             Admin Dashboard
@@ -236,7 +236,7 @@ function AuthActions({
         </Button>
       )}
       {user.role === "employee" && (
-        <Button asChild variant="outline" className="hidden md:inline-flex">
+        <Button asChild variant="outline" className="hidden xl:inline-flex">
           <Link to="/admin">
             <LayoutDashboard className="mr-1 h-4 w-4" />
             Employee Workspace
@@ -244,7 +244,7 @@ function AuthActions({
         </Button>
       )}
       {user.role === "client" && (
-        <Button asChild variant="outline" className="hidden md:inline-flex">
+        <Button asChild variant="outline" className="hidden xl:inline-flex">
           <Link to="/client">
             <LayoutDashboard className="mr-1 h-4 w-4" />
             Client Dashboard
@@ -270,7 +270,7 @@ function AccountMenu({
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className="hidden h-9 gap-2 px-2 md:inline-flex"
+          className="hidden h-9 gap-2 px-2 xl:inline-flex"
           aria-label="Account"
         >
           <Avatar className="h-7 w-7">

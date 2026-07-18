@@ -20,11 +20,17 @@ export function MediaPicker({
   onChange,
   category = "other",
   label = "Media",
+  selectLabel = "Select",
+  uploadLabel = "Upload",
+  allowUpload = true,
 }: {
   value?: MediaReferenceRecord;
   onChange: (value?: MediaReferenceRecord) => void;
   category?: MediaAssetRecord["category"];
   label?: string;
+  selectLabel?: string;
+  uploadLabel?: string;
+  allowUpload?: boolean;
 }) {
   const assets = useMediaAssets();
   const [open, setOpen] = useState(false);
@@ -50,7 +56,17 @@ export function MediaPicker({
         category,
         altText: value?.altText ?? "",
       });
-      onChange({ mediaId: record.id, url: record.publicUrl, altText: record.altText });
+      onChange({
+        mediaId: record.id,
+        url: record.publicUrl,
+        altText: record.altText,
+        fileName: record.fileName,
+        originalName: record.originalName,
+        mimeType: record.mimeType,
+        sizeBytes: record.sizeBytes,
+        width: record.width,
+        height: record.height,
+      });
       toast.success("Media uploaded");
       setOpen(false);
     } catch (error) {
@@ -66,8 +82,23 @@ export function MediaPicker({
       <div className="flex flex-wrap items-center gap-2">
         {selectedUrl ? (
           <div className="flex min-w-0 items-center gap-2 rounded-md border border-border px-2 py-1">
-            <img src={selectedUrl} alt="" className="h-9 w-9 rounded object-cover" />
-            <span className="max-w-52 truncate text-xs text-muted-foreground">{selectedUrl}</span>
+            <img
+              src={selectedUrl}
+              alt={value?.altText || ""}
+              className="h-9 w-9 rounded object-cover"
+            />
+            <span className="grid min-w-0 gap-0.5 text-xs text-muted-foreground">
+              <span className="max-w-52 truncate font-medium text-foreground">
+                {value?.originalName ?? value?.fileName ?? selectedUrl}
+              </span>
+              {value?.width && value.height ? (
+                <span>
+                  {value.width} x {value.height}
+                </span>
+              ) : (
+                <span className="max-w-52 truncate">{selectedUrl}</span>
+              )}
+            </span>
           </div>
         ) : (
           <span className="rounded-md border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
@@ -78,7 +109,7 @@ export function MediaPicker({
           <DialogTrigger asChild>
             <Button type="button" size="sm" variant="outline">
               <ImagePlus className="mr-1.5 h-4 w-4" />
-              Select
+              {selectedUrl ? "Replace" : selectLabel}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-3xl">
@@ -93,16 +124,22 @@ export function MediaPicker({
                   onChange={(event) => setQ(event.target.value)}
                   placeholder="Search media..."
                 />
-                <label className="inline-flex cursor-pointer items-center justify-center rounded-md border border-input bg-background px-3 py-2 text-sm font-medium hover:bg-accent">
-                  <Upload className="mr-1.5 h-4 w-4" />
-                  {uploading ? "Uploading..." : "Upload"}
-                  <input
-                    type="file"
-                    className="sr-only"
-                    disabled={uploading}
-                    onChange={(event) => void upload(event.target.files?.[0])}
-                  />
-                </label>
+                {allowUpload ? (
+                  <label className="inline-flex cursor-pointer items-center justify-center rounded-md border border-input bg-background px-3 py-2 text-sm font-medium hover:bg-accent">
+                    <Upload className="mr-1.5 h-4 w-4" />
+                    {uploading ? "Uploading..." : uploadLabel}
+                    <input
+                      type="file"
+                      className="sr-only"
+                      disabled={uploading}
+                      onChange={(event) => void upload(event.target.files?.[0])}
+                    />
+                  </label>
+                ) : (
+                  <div className="rounded-md border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
+                    Upload permission is required to add new media.
+                  </div>
+                )}
               </div>
               <div className="grid max-h-[420px] gap-3 overflow-auto sm:grid-cols-2 lg:grid-cols-3">
                 {filtered.map((asset) => (
@@ -115,6 +152,12 @@ export function MediaPicker({
                         url: asset.publicUrl,
                         altText: asset.altText,
                         caption: asset.caption,
+                        fileName: asset.fileName,
+                        originalName: asset.originalName,
+                        mimeType: asset.mimeType,
+                        sizeBytes: asset.sizeBytes,
+                        width: asset.width,
+                        height: asset.height,
                       });
                       setOpen(false);
                     }}
@@ -139,7 +182,13 @@ export function MediaPicker({
           </DialogContent>
         </Dialog>
         {selectedUrl && (
-          <Button type="button" size="icon" variant="ghost" onClick={() => onChange(undefined)}>
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            onClick={() => onChange(undefined)}
+            aria-label="Remove selected media"
+          >
             <Trash2 className="h-4 w-4" />
           </Button>
         )}

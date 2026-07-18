@@ -363,8 +363,13 @@ function TrustedBy({ brands }: { brands: PublicTrustedBrand[] }) {
                 <img
                   src={brand.logoUrl}
                   alt={brand.altText}
+                  width={brand.logoWidth}
+                  height={brand.logoHeight}
                   loading="lazy"
                   className="h-10 max-w-36 shrink-0 object-contain grayscale transition hover:grayscale-0"
+                  onError={(event) => {
+                    event.currentTarget.style.visibility = "hidden";
+                  }}
                 />
               );
               return brand.websiteUrl ? (

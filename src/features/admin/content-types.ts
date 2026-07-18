@@ -3,6 +3,12 @@ export interface MediaReferenceRecord {
   url?: string;
   altText?: string;
   caption?: string;
+  fileName?: string;
+  originalName?: string;
+  mimeType?: string;
+  sizeBytes?: number;
+  width?: number;
+  height?: number;
 }
 
 export interface RichContentBlockRecord {

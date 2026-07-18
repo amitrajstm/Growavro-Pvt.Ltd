@@ -258,6 +258,15 @@ export interface WebsiteSettingsRecord {
   forms: Record<string, unknown>;
   footer: Record<string, unknown>;
   featureFlags: Record<string, unknown>;
+  authentication: {
+    localLoginEnabled: boolean;
+    googleOAuthEnabled: boolean;
+    linkedinOAuthEnabled: boolean;
+    googleOAuthConfigured: boolean;
+    linkedinOAuthConfigured: boolean;
+    googleOAuthAvailable: boolean;
+    linkedinOAuthAvailable: boolean;
+  };
   maintenanceMode: Record<string, unknown>;
   updatedAt?: string;
 }
@@ -266,7 +275,19 @@ export interface TrustedBrandRecord {
   id: string;
   name: string;
   logoMediaId?: string;
+  logoMedia?: {
+    mediaId: string;
+    url: string;
+    altText: string;
+    fileName: string;
+    originalName: string;
+    mimeType: string;
+    sizeBytes: number;
+    width?: number;
+    height?: number;
+  };
   logoUrl?: string;
+  legacyLogoUrl?: string;
   websiteUrl?: string;
   altText: string;
   active: boolean;

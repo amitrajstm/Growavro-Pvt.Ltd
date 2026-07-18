@@ -31,6 +31,10 @@ export function Footer() {
   const [status, setStatus] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const visibleSocialLinks = publicSiteConfig.socialLinks.filter((link) => link.href);
+  const contactRows = [
+    { icon: Mail, text: publicSiteConfig.contact.email },
+    { icon: Phone, text: publicSiteConfig.contact.phoneDisplay },
+  ].filter((row) => row.text);
 
   async function submitNewsletter(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,12 +73,11 @@ export function Footer() {
               optimization and business automation systems for ambitious brands worldwide.
             </p>
             <div className="mt-6 space-y-2 text-sm text-primary-foreground/80">
-              <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-brand" /> {publicSiteConfig.contact.email}
-              </p>
-              <p className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-brand" /> {publicSiteConfig.contact.phoneDisplay}
-              </p>
+              {contactRows.map(({ icon: Icon, text }) => (
+                <p key={text} className="flex items-center gap-2">
+                  <Icon className="h-4 w-4 text-brand" /> {text}
+                </p>
+              ))}
               <p className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-brand" /> Serving {serviceRegionsLabel()}
               </p>

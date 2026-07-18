@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { ClientLayout } from "@/components/client/ClientLayout";
 import { ClientModuleError } from "@/components/errors/ClientModuleError";
 import { useAuth } from "@/features/auth/auth-context";
+import { normalizeInternalRedirect } from "@/lib/redirects";
 
 export const Route = createFileRoute("/client")({
   head: () => ({
@@ -13,14 +14,14 @@ export const Route = createFileRoute("/client")({
 });
 
 function ClientGuard() {
-  const { isAuthenticated, user, initializing } = useAuth();
+  const { isAuthenticated, user, initializing, isLoggingOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (initializing || location.pathname === "/client/login") return;
+    if (initializing || isLoggingOut || location.pathname === "/client/login") return;
     if (!isAuthenticated) {
-      const redirect = encodeURIComponent(location.href);
+      const redirect = normalizeInternalRedirect(location.href) ?? "/client";
       navigate({
         to: "/client/login",
         search: { redirect },
@@ -36,10 +37,19 @@ function ClientGuard() {
     if (user?.role !== "client") {
       navigate({ to: "/unauthorized", replace: true, ignoreBlocker: true });
     }
-  }, [initializing, isAuthenticated, location.href, location.pathname, navigate, user?.role]);
+  }, [
+    initializing,
+    isLoggingOut,
+    isAuthenticated,
+    location.href,
+    location.pathname,
+    navigate,
+    user?.role,
+  ]);
 
   if (location.pathname === "/client/login") return <Outlet />;
-  if (initializing || !isAuthenticated || user?.role !== "client") return <ClientLoadingState />;
+  if (initializing || isLoggingOut || !isAuthenticated || user?.role !== "client")
+    return <ClientLoadingState />;
   return <ClientLayout />;
 }
 

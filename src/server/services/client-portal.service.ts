@@ -7,7 +7,7 @@ import type {
   ClientPortalSummary,
   ClientSecurityRecord,
 } from "@/features/client/types";
-import { getServerEnv } from "@/server/config/env";
+import { getServerEnv, isRazorpayEnvAvailable } from "@/server/config/env";
 import { ApiError } from "@/server/http/errors";
 import { AccountModel } from "@/server/models/Account";
 import { AdminNotificationModel } from "@/server/models/AdminNotification";
@@ -670,7 +670,7 @@ export async function listClientPayments(ctx: ClientContext, options: PageOption
 export async function createRazorpayOrder(ctx: ClientContext, invoiceId: string) {
   requireLinkedClient(ctx);
   const env = getServerEnv();
-  if (!env.razorpayKeyId || !env.razorpayKeySecret) {
+  if (!isRazorpayEnvAvailable(env)) {
     throw new ApiError(503, "SERVICE_UNAVAILABLE", "Online payment is not configured yet.");
   }
   const invoice = await requireInvoiceClientAccess(ctx, invoiceId);
@@ -743,7 +743,7 @@ export async function verifyRazorpayPayment(
 ) {
   requireLinkedClient(ctx);
   const env = getServerEnv();
-  if (!env.razorpayKeySecret) {
+  if (!isRazorpayEnvAvailable(env)) {
     throw new ApiError(503, "SERVICE_UNAVAILABLE", "Online payment is not configured yet.");
   }
   await requireInvoiceClientAccess(ctx, input.invoiceId);
@@ -781,7 +781,7 @@ export async function verifyRazorpayPayment(
 
 export async function handleRazorpayWebhook(request: Request) {
   const env = getServerEnv();
-  if (!env.razorpayWebhookSecret) {
+  if (!isRazorpayEnvAvailable(env)) {
     throw new ApiError(503, "SERVICE_UNAVAILABLE", "Razorpay webhook is not configured.");
   }
   const rawBody = await request.text();
@@ -1322,18 +1322,20 @@ export async function detailedHealth(kind?: "database" | "media" | "email" | "pa
   }
   if (!kind || kind === "payment") {
     const env = getServerEnv();
-    const mode = env.razorpayKeyId?.startsWith("rzp_test_")
-      ? "test"
-      : env.razorpayKeyId?.startsWith("rzp_live_")
-        ? "live"
-        : env.razorpayKeyId
-          ? "unknown"
-          : "none";
+    const razorpayConfigured = isRazorpayEnvAvailable(env);
+    const mode =
+      razorpayConfigured && env.razorpayKeyId?.startsWith("rzp_test_")
+        ? "test"
+        : razorpayConfigured && env.razorpayKeyId?.startsWith("rzp_live_")
+          ? "live"
+          : razorpayConfigured && env.razorpayKeyId
+            ? "unknown"
+            : "none";
     checks.payment = {
-      configured: Boolean(env.razorpayKeyId && env.razorpayKeySecret && env.razorpayWebhookSecret),
-      provider: env.razorpayKeyId ? "razorpay" : "none",
+      configured: razorpayConfigured,
+      provider: razorpayConfigured ? "razorpay" : "none",
       mode,
-      webhookConfigured: Boolean(env.razorpayWebhookSecret),
+      webhookConfigured: razorpayConfigured,
     };
   }
   return {

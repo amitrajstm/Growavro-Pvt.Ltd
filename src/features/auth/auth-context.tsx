@@ -8,6 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 import { authApi, ApiClientError } from "./api";
 import type { AuthSession, AuthUser, UserRole } from "./types";
 
@@ -18,6 +20,7 @@ interface AuthContextValue {
   isAdmin: boolean;
   isEmployee: boolean;
   initializing: boolean;
+  isLoggingOut: boolean;
   status: "loading" | "authenticated" | "unauthenticated";
   login: (
     email: string,
@@ -33,7 +36,11 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [initializing, setInitializing] = useState(true);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
   const authRequestId = useRef(0);
+  const navigate = useNavigate();
+  const router = useRouter();
+  const queryClient = useQueryClient();
 
   const refreshSession = useCallback(async () => {
     const requestId = ++authRequestId.current;
@@ -96,15 +103,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const logout = useCallback(async () => {
+    setIsLoggingOut(true);
     try {
-      await authApi.logout();
-    } catch {
-      /* session may already be expired */
+      try {
+        await authApi.logout();
+      } catch {
+        /* session may already be expired */
+      }
+      authRequestId.current += 1;
+      await queryClient.cancelQueries();
+      queryClient.removeQueries();
+      setSession(null);
+      setInitializing(false);
+      await router.invalidate();
+      await navigate({ to: "/", replace: true, ignoreBlocker: true });
+    } finally {
+      setIsLoggingOut(false);
     }
-    authRequestId.current += 1;
-    setSession(null);
-    setInitializing(false);
-  }, []);
+  }, [navigate, queryClient, router]);
 
   const status = initializing ? "loading" : session ? "authenticated" : "unauthenticated";
 
@@ -116,12 +132,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: session?.user.role === "admin",
       isEmployee: session?.user.role === "employee",
       initializing,
+      isLoggingOut,
       status,
       login,
       logout,
       refreshSession,
     }),
-    [session, initializing, status, login, logout, refreshSession],
+    [session, initializing, isLoggingOut, status, login, logout, refreshSession],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

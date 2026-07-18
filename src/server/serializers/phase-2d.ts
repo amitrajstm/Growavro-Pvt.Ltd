@@ -21,11 +21,17 @@ import type { MaintenancePlanDocument } from "@/server/models/MaintenancePlan";
 import type { NewsletterCampaignDocument } from "@/server/models/NewsletterCampaign";
 import type { NewsletterSubscriberDocument } from "@/server/models/NewsletterSubscriber";
 import type { PaymentDocument } from "@/server/models/Payment";
+import type { MediaAssetDocument } from "@/server/models/MediaAsset";
 import type { SeoSettingsDocument } from "@/server/models/SeoSettings";
 import type { SessionDocument } from "@/server/models/Session";
 import type { TrustedBrandDocument } from "@/server/models/TrustedBrand";
 import type { UserDocument } from "@/server/models/User";
 import type { WebsiteSettingsDocument } from "@/server/models/WebsiteSettings";
+import {
+  normalizeAuthenticationProviderSettings,
+  resolveAdminAuthenticationProviderSettings,
+} from "@/lib/auth-provider-settings";
+import { getServerEnv, isLinkedInEnvAvailable } from "@/server/config/env";
 
 function iso(value: Date | string | null | undefined): string | undefined {
   if (!value) return undefined;
@@ -305,6 +311,8 @@ export function seoSettingsRecord(doc: SeoSettingsDocument): SeoSettingsRecord {
 }
 
 export function websiteSettingsRecord(doc: WebsiteSettingsDocument): WebsiteSettingsRecord {
+  const env = getServerEnv();
+  const authentication = normalizeAuthenticationProviderSettings(doc.authentication);
   return {
     id: doc._id.toString(),
     general: plainObject(doc.general),
@@ -313,17 +321,44 @@ export function websiteSettingsRecord(doc: WebsiteSettingsDocument): WebsiteSett
     forms: plainObject(doc.forms),
     footer: plainObject(doc.footer),
     featureFlags: plainObject(doc.featureFlags),
+    authentication: resolveAdminAuthenticationProviderSettings(authentication, {
+      googleConfigured: Boolean(
+        env.googleClientId && env.googleClientSecret && env.googleCallbackUrl,
+      ),
+      linkedinConfigured: isLinkedInEnvAvailable(env),
+    }),
     maintenanceMode: plainObject(doc.maintenanceMode),
     updatedAt: iso(doc.updatedAt),
   };
 }
 
-export function trustedBrandRecord(doc: TrustedBrandDocument): TrustedBrandRecord {
+function trustedBrandLogoRecord(doc: MediaAssetDocument | undefined) {
+  if (!doc) return undefined;
+  return {
+    mediaId: doc._id.toString(),
+    url: doc.publicUrl,
+    altText: doc.altText ?? "",
+    fileName: doc.fileName,
+    originalName: doc.originalName,
+    mimeType: doc.mimeType,
+    sizeBytes: doc.sizeBytes,
+    width: doc.width ?? undefined,
+    height: doc.height ?? undefined,
+  };
+}
+
+export function trustedBrandRecord(
+  doc: TrustedBrandDocument,
+  logoMedia?: MediaAssetDocument,
+): TrustedBrandRecord {
+  const resolvedLogo = trustedBrandLogoRecord(logoMedia);
   return {
     id: doc._id.toString(),
     name: doc.name,
     logoMediaId: id(doc.logoMediaId),
-    logoUrl: optional(doc.logoUrl),
+    logoMedia: resolvedLogo,
+    logoUrl: resolvedLogo?.url ?? optional(doc.logoUrl),
+    legacyLogoUrl: optional(doc.logoUrl),
     websiteUrl: optional(doc.websiteUrl),
     altText: doc.altText,
     active: Boolean(doc.active),

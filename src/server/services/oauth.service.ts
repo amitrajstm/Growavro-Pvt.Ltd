@@ -9,9 +9,11 @@ import {
 import { ApiError } from "@/server/http/errors";
 import { createSessionCookie } from "@/server/services/session.service";
 import { findOrCreateOAuthUser } from "./auth.service";
+import {
+  assertOAuthProviderAvailable,
+  type OAuthProvider,
+} from "@/server/services/auth-providers.service";
 import { randomToken, safeRedirectPath } from "@/server/utils/crypto";
-
-type OAuthProvider = "google" | "linkedin";
 
 interface StoredOAuthState {
   state: string;
@@ -68,10 +70,14 @@ function providerConfig(provider: OAuthProvider) {
   };
 }
 
-export function createOAuthStartResponse(provider: OAuthProvider, redirect?: string): Response {
+export async function createOAuthStartResponse(
+  provider: OAuthProvider,
+  redirect?: string,
+): Promise<Response> {
+  await assertOAuthProviderAvailable(provider);
   const config = providerConfig(provider);
   if (!config.clientId || !config.clientSecret || !config.callbackUrl) {
-    throw new ApiError(503, "SERVICE_UNAVAILABLE", `${provider} OAuth is not configured.`);
+    throw new ApiError(403, "FORBIDDEN", `${provider} login is currently unavailable.`);
   }
 
   const state = randomToken(32);
@@ -140,6 +146,7 @@ export async function completeOAuthCallback(
   provider: OAuthProvider,
   request: Request,
 ): Promise<Response> {
+  await assertOAuthProviderAvailable(provider);
   const url = new URL(request.url);
   const error = url.searchParams.get("error");
   if (error) throw new ApiError(401, "UNAUTHORIZED", "OAuth sign-in was cancelled or failed.");

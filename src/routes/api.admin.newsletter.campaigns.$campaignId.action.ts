@@ -10,7 +10,7 @@ import {
   scheduleNewsletterCampaign,
   sendCampaignTest,
 } from "@/server/services/phase-2d.service";
-import { requireAdmin } from "@/server/services/session.service";
+import { requireAdminOrEmployee, requirePermission } from "@/server/services/session.service";
 import { campaignActionSchema } from "@/server/validation/phase-2d";
 
 function assertCampaignId(id: string) {
@@ -23,16 +23,18 @@ export const Route = createFileRoute("/api/admin/newsletter/campaigns/$campaignI
       POST: async ({ request, params }) =>
         handleApi(async () => {
           assertCsrf(request);
-          const session = await requireAdmin(request);
+          const session = await requireAdminOrEmployee(request);
           assertCampaignId(params.campaignId);
           await connectMongo();
           const input = campaignActionSchema.parse(await readJson(request));
           if (input.action === "duplicate") {
+            await requirePermission(session, "newsletter", "create");
             return jsonSuccess(
               await duplicateNewsletterCampaign(params.campaignId, session.safeUser.id),
             );
           }
           if (input.action === "schedule") {
+            await requirePermission(session, "newsletter", "publish");
             return jsonSuccess(
               await scheduleNewsletterCampaign(
                 params.campaignId,
@@ -42,11 +44,13 @@ export const Route = createFileRoute("/api/admin/newsletter/campaigns/$campaignI
             );
           }
           if (input.action === "cancel") {
+            await requirePermission(session, "newsletter", "edit");
             return jsonSuccess(
               await cancelNewsletterCampaign(params.campaignId, session.safeUser.id),
             );
           }
           if (input.action === "send-test") {
+            await requirePermission(session, "newsletter", "publish");
             return jsonSuccess(await sendCampaignTest(params.campaignId, input.testEmail ?? ""));
           }
           throw new ApiError(400, "BAD_REQUEST", "Unsupported campaign action.");

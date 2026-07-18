@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   BACKEND_E2E_SKIP_MESSAGE,
   adminLogin,
@@ -49,6 +49,7 @@ test("refresh admin data cancel and confirm keep MongoDB records intact", async 
   await adminLogin(page);
   const { title } = await createService(page, "refresh");
 
+  await clearToasts(page);
   await page.getByRole("button", { name: /account/i }).click();
   await page.getByRole("menuitem", { name: /refresh admin data/i }).click();
   await page.getByRole("button", { name: /cancel/i }).click();
@@ -57,6 +58,7 @@ test("refresh admin data cancel and confirm keep MongoDB records intact", async 
   await page.getByPlaceholder(/Search title/).fill(title);
   await expect(page.getByRole("link", { name: title })).toBeVisible();
 
+  await clearToasts(page);
   await page.getByRole("button", { name: /account/i }).click();
   await page.getByRole("menuitem", { name: /refresh admin data/i }).click();
   await page.getByRole("button", { name: /^Refresh$/ }).click();
@@ -67,3 +69,10 @@ test("refresh admin data cancel and confirm keep MongoDB records intact", async 
   await page.getByPlaceholder(/Search title/).fill(title);
   await expect(page.getByRole("link", { name: title })).toBeVisible();
 });
+
+async function clearToasts(page: Page) {
+  await page
+    .locator("[data-sonner-toast]")
+    .evaluateAll((elements) => elements.forEach((element) => element.remove()))
+    .catch(() => undefined);
+}

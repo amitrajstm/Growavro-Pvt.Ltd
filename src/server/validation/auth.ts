@@ -13,7 +13,7 @@ export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email").max(320),
   password: z.string().min(1, "Password is required").max(200),
   remember: z.boolean().optional(),
-  expectedRole: z.enum(["admin", "client"]).optional(),
+  expectedRole: z.enum(["admin", "employee", "client"]).optional(),
 });
 
 export const signupSchema = z

@@ -10,6 +10,7 @@ import { MediaAssetModel, type MediaAssetCategory } from "@/server/models/MediaA
 import { ProjectModel } from "@/server/models/Project";
 import { TeamMemberModel } from "@/server/models/TeamMember";
 import { TestimonialModel } from "@/server/models/Testimonial";
+import { TrustedBrandModel } from "@/server/models/TrustedBrand";
 import {
   blogAuthorRecord,
   blogCategoryRecord,
@@ -263,37 +264,54 @@ export async function updateMediaAsset(id: string, input: Record<string, unknown
 }
 
 export async function mediaUsageCount(id: string) {
+  const details = await mediaUsageDetails(id);
+  return Object.values(details).reduce((total, count) => total + count, 0);
+}
+
+async function mediaUsageDetails(id: string) {
   const mediaId = objectId(id);
-  const [blogCount, authorCount, testimonialCount, teamCount, projectCount] = await Promise.all([
-    BlogPostModel.countDocuments({
-      $or: [
-        { "featuredImage.mediaId": mediaId },
-        { "seo.ogImage.mediaId": mediaId },
-        { "content.media.mediaId": mediaId },
-      ],
-    }),
-    BlogAuthorModel.countDocuments({ "avatar.mediaId": mediaId }),
-    TestimonialModel.countDocuments({ "avatar.mediaId": mediaId }),
-    TeamMemberModel.countDocuments({ "photo.mediaId": mediaId }),
-    ProjectModel.countDocuments({
-      $or: [{ "images.mediaId": mediaId }, { "ogImage.mediaId": mediaId }],
-    }),
-  ]);
-  return blogCount + authorCount + testimonialCount + teamCount + projectCount;
+  const [blogCount, authorCount, testimonialCount, teamCount, projectCount, trustedBrandCount] =
+    await Promise.all([
+      BlogPostModel.countDocuments({
+        $or: [
+          { "featuredImage.mediaId": mediaId },
+          { "seo.ogImage.mediaId": mediaId },
+          { "content.media.mediaId": mediaId },
+        ],
+      }),
+      BlogAuthorModel.countDocuments({ "avatar.mediaId": mediaId }),
+      TestimonialModel.countDocuments({ "avatar.mediaId": mediaId }),
+      TeamMemberModel.countDocuments({ "photo.mediaId": mediaId }),
+      ProjectModel.countDocuments({
+        $or: [{ "images.mediaId": mediaId }, { "ogImage.mediaId": mediaId }],
+      }),
+      TrustedBrandModel.countDocuments({ logoMediaId: mediaId }),
+    ]);
+  return { blogCount, authorCount, testimonialCount, teamCount, projectCount, trustedBrandCount };
 }
 
 export async function deleteMediaAsset(id: string) {
   const doc = await MediaAssetModel.findById(id);
   if (!doc) throw new ApiError(404, "NOT_FOUND", "Media asset not found.");
-  const usage = await mediaUsageCount(id);
+  const usageDetails = await mediaUsageDetails(id);
+  const usage = Object.values(usageDetails).reduce((total, count) => total + count, 0);
   if (usage > 0) {
+    const trustedBrandMessage = usageDetails.trustedBrandCount
+      ? ` Used by ${usageDetails.trustedBrandCount} trusted brand logo${
+          usageDetails.trustedBrandCount === 1 ? "" : "s"
+        }.`
+      : "";
     await createNotification({
       type: "media.delete_blocked",
       title: "Media deletion blocked",
-      body: "The asset is still referenced by content.",
+      body: `The asset is still referenced by content.${trustedBrandMessage}`,
       href: "/admin/media",
     });
-    throw new ApiError(409, "CONFLICT", "Media asset is still referenced by content.");
+    throw new ApiError(
+      409,
+      "CONFLICT",
+      `Media asset is still referenced by content.${trustedBrandMessage}`,
+    );
   }
   await getMediaStorageAdapter().delete(doc.storageKey);
   await doc.deleteOne();

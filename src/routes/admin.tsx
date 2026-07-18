@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 import { AdminModuleError } from "@/components/errors/AdminModuleError";
 import { useAuth } from "@/features/auth/auth-context";
+import { normalizeInternalRedirect } from "@/lib/redirects";
 import {
   permissionAllows,
   type EmployeePermission,
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/admin")({
  * the real session and admin-role checks for protected data and mutations.
  */
 function AdminGuard() {
-  const { isAuthenticated, isAdmin, initializing, user } = useAuth();
+  const { isAuthenticated, isAdmin, initializing, isLoggingOut, user } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const canAccess =
@@ -31,10 +32,10 @@ function AdminGuard() {
       canAccessAdminPath(location.pathname, user.employeeAccess?.permissions ?? []));
 
   useEffect(() => {
-    if (initializing || location.pathname === "/admin/login") return;
+    if (initializing || isLoggingOut || location.pathname === "/admin/login") return;
 
     if (!isAuthenticated) {
-      const redirect = encodeURIComponent(location.href);
+      const redirect = normalizeInternalRedirect(location.href) ?? "/admin";
       navigate({
         to: "/admin/login",
         search: { redirect },
@@ -47,14 +48,22 @@ function AdminGuard() {
     if (!canAccess) {
       navigate({ to: "/unauthorized", replace: true, ignoreBlocker: true });
     }
-  }, [initializing, isAuthenticated, canAccess, location.href, location.pathname, navigate]);
+  }, [
+    initializing,
+    isLoggingOut,
+    isAuthenticated,
+    canAccess,
+    location.href,
+    location.pathname,
+    navigate,
+  ]);
 
   // The login screen is a child of /admin but must render without the auth shell.
   if (location.pathname === "/admin/login") {
     return <Outlet />;
   }
 
-  if (initializing) {
+  if (initializing || isLoggingOut) {
     return <AdminLoadingState />;
   }
 

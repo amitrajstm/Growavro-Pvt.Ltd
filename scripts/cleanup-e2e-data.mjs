@@ -61,6 +61,17 @@ try {
   const auditLogs = db.collection("auditlogs");
   const contacts = db.collection("contactsubmissions");
   const quotes = db.collection("quoterequests");
+  const clients = db.collection("clients");
+  const employeeAccess = db.collection("employeeaccesses");
+  const trustedBrands = db.collection("trustedbrands");
+  const invoices = db.collection("invoices");
+  const payments = db.collection("payments");
+  const clientNotifications = db.collection("clientnotifications");
+  const supportTickets = db.collection("supporttickets");
+  const blogAuthors = db.collection("blogauthors");
+  const blogCategories = db.collection("blogcategories");
+  const blogPosts = db.collection("blogposts");
+  const leads = db.collection("leads");
 
   const adminEmail = E2E_ADMIN_EMAIL?.trim().toLowerCase();
   const testUserFilter = {
@@ -90,14 +101,40 @@ try {
       { title: /^Runtime Project / },
       { slug: /^runtime-project-/ },
       { slug: /^unsaved-project-/ },
+      { e2eTestId: /^phase3d-/ },
     ],
   };
+  const phase3dFilter = { e2eTestId: /^phase3d-/ };
   const projectIds = await projects.find(projectFilter, { projection: { _id: 1 } }).toArray();
   const projectObjectIds = objectIds(projectIds.map((project) => project._id));
   const userObjectIds = objectIds(testUserIds);
   const deletedUserObjectIds = objectIds(deletedUserIds);
 
   const counts = {
+    employeeAccess: await deleteMany(employeeAccess, {
+      $or: [{ userId: { $in: deletedUserObjectIds } }, phase3dFilter],
+    }),
+    trustedBrands: await deleteMany(trustedBrands, {
+      $or: [phase3dFilter, { nameNormalized: /^phase3d-/ }],
+    }),
+    clientNotifications: await deleteMany(clientNotifications, phase3dFilter),
+    supportTickets: await deleteMany(supportTickets, phase3dFilter),
+    payments: await deleteMany(payments, phase3dFilter),
+    invoices: await deleteMany(invoices, phase3dFilter),
+    blogPosts: await deleteMany(blogPosts, phase3dFilter),
+    blogCategories: await deleteMany(blogCategories, {
+      $or: [
+        phase3dFilter,
+        { slug: /^phase3d-category-/ },
+        { normalizedName: /^phase 3d category / },
+        { name: /^Phase 3D Category /, normalizedName: null },
+      ],
+    }),
+    blogAuthors: await deleteMany(blogAuthors, phase3dFilter),
+    leads: await deleteMany(leads, phase3dFilter),
+    clients: await deleteMany(clients, {
+      $or: [{ associatedUserId: { $in: deletedUserObjectIds } }, phase3dFilter],
+    }),
     deliveries: await deleteMany(deliveries, { projectId: { $in: projectObjectIds } }),
     services: await deleteMany(services, serviceFilter),
     projects: await deleteMany(projects, projectFilter),

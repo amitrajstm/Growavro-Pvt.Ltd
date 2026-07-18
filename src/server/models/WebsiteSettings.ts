@@ -11,6 +11,14 @@ const websiteSettingsSchema = new Schema(
     forms: { type: Schema.Types.Mixed, default: {} },
     footer: { type: Schema.Types.Mixed, default: {} },
     featureFlags: { type: Schema.Types.Mixed, default: {} },
+    authentication: {
+      type: Schema.Types.Mixed,
+      default: {
+        localLoginEnabled: true,
+        googleOAuthEnabled: true,
+        linkedinOAuthEnabled: true,
+      },
+    },
     maintenanceMode: { type: Schema.Types.Mixed, default: {} },
     updatedBy: { type: Schema.Types.ObjectId, ref: "User" },
   },

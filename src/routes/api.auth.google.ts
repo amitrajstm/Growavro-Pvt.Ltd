@@ -9,7 +9,7 @@ export const Route = createFileRoute("/api/auth/google")({
       GET: async ({ request }) =>
         handleApi(async () => {
           const redirect = new URL(request.url).searchParams.get("redirect") ?? undefined;
-          return createOAuthStartResponse("google", redirect);
+          return await createOAuthStartResponse("google", redirect);
         }),
     },
   },

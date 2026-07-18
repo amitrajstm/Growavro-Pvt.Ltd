@@ -1,6 +1,7 @@
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { AuthForm } from "@/components/auth/AuthForm";
+import { safeRedirectPath } from "@/lib/redirects";
 
 export const Route = createFileRoute("/signup")({
   head: () => ({
@@ -23,16 +24,4 @@ function SignupPage() {
       </section>
     </SiteLayout>
   );
-}
-
-function safeRedirectPath(input: string | null, fallback: string): string {
-  if (!input) return fallback;
-  try {
-    const decoded = decodeURIComponent(input);
-    if (!decoded.startsWith("/") || decoded.startsWith("//")) return fallback;
-    const parsed = new URL(decoded, "http://growavro.local");
-    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
-  } catch {
-    return fallback;
-  }
 }

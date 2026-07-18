@@ -9,7 +9,7 @@ export const Route = createFileRoute("/api/auth/linkedin")({
       GET: async ({ request }) =>
         handleApi(async () => {
           const redirect = new URL(request.url).searchParams.get("redirect") ?? undefined;
-          return createOAuthStartResponse("linkedin", redirect);
+          return await createOAuthStartResponse("linkedin", redirect);
         }),
     },
   },

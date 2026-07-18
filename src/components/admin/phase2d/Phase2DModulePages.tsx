@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Copy, Download, Mail, Plus, Printer, Search, Send, Trash2 } from "lucide-react";
 import {
   Bar,
@@ -18,6 +19,7 @@ import {
 import { toast } from "sonner";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { MediaPicker } from "@/components/admin/content/MediaPicker";
 import { downloadCsv } from "@/components/admin/phase2b-utils";
 import {
   AdminModuleErrorBoundary,
@@ -57,7 +59,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { useClients } from "@/features/admin/repositories";
+import { useAuth } from "@/features/auth/auth-context";
+import type { MediaReferenceRecord } from "@/features/admin/content-types";
 import {
   campaignsRepo,
   employeesRepo,
@@ -106,10 +111,12 @@ import type {
   SubscriberSource,
   SubscriberStatus,
   TrustedBrandRecord,
+  WebsiteSettingsRecord,
 } from "@/features/admin/phase2d-types";
 import {
   EMPLOYEE_DEPARTMENTS,
   EMPLOYEE_PRESETS,
+  permissionAllows,
   PERMISSION_ACTION_LABELS,
   PERMISSION_ACTIONS,
   PERMISSION_MODULE_LABELS,
@@ -1701,25 +1708,64 @@ export function TrustedBrandEditPage({ brandId }: { brandId: string }) {
 }
 
 function TrustedBrandForm({ brand }: { brand?: TrustedBrandRecord }) {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const initialLogoMedia: MediaReferenceRecord | undefined = brand?.logoMedia
+    ? {
+        mediaId: brand.logoMedia.mediaId,
+        url: brand.logoMedia.url,
+        altText: brand.logoMedia.altText || brand.altText,
+        fileName: brand.logoMedia.fileName,
+        originalName: brand.logoMedia.originalName,
+        mimeType: brand.logoMedia.mimeType,
+        sizeBytes: brand.logoMedia.sizeBytes,
+        width: brand.logoMedia.width,
+        height: brand.logoMedia.height,
+      }
+    : brand?.logoMediaId && brand.logoUrl
+      ? { mediaId: brand.logoMediaId, url: brand.logoUrl, altText: brand.altText }
+      : undefined;
   const [form, setForm] = useState({
     name: brand?.name ?? "",
-    logoUrl: brand?.logoUrl ?? "",
-    logoMediaId: brand?.logoMediaId ?? "",
+    logoMedia: initialLogoMedia,
+    legacyLogoUrl: brand?.legacyLogoUrl ?? "",
     websiteUrl: brand?.websiteUrl ?? "",
     altText: brand?.altText ?? "",
     active: brand?.active ?? false,
     displayOrder: brand?.displayOrder ?? 0,
     openInNewTab: brand?.openInNewTab ?? true,
   });
-  const patch = (key: keyof typeof form, value: string | number | boolean) =>
-    setForm((current) => ({ ...current, [key]: value }));
+  const canViewMedia =
+    user?.role === "admin" || permissionAllows(user?.employeeAccess?.permissions, "media", "view");
+  const canUploadMedia =
+    user?.role === "admin" ||
+    permissionAllows(user?.employeeAccess?.permissions, "media", "create");
+  const patch = (
+    key: keyof typeof form,
+    value: string | number | boolean | MediaReferenceRecord | undefined,
+  ) => setForm((current) => ({ ...current, [key]: value }));
   const save = async () => {
     try {
+      const payload = {
+        name: form.name,
+        logoMediaId: form.logoMedia?.mediaId ?? "",
+        logoUrl: form.logoMedia?.mediaId ? form.legacyLogoUrl || undefined : form.legacyLogoUrl,
+        websiteUrl: form.websiteUrl,
+        altText: form.altText,
+        active: form.active,
+        displayOrder: form.displayOrder,
+        openInNewTab: form.openInNewTab,
+      };
       const saved = brand
-        ? await trustedBrandsRepo.update(brand.id, form)
-        : await trustedBrandsRepo.create(form);
+        ? await trustedBrandsRepo.update(brand.id, payload)
+        : await trustedBrandsRepo.create(payload);
       toast.success("Trusted brand saved");
-      window.location.href = `/admin/trusted-brands/${saved.id}/edit`;
+      await navigate({
+        to: "/admin/trusted-brands/$brandId/edit",
+        params: { brandId: saved.id },
+        replace: true,
+        ignoreBlocker: true,
+      });
     } catch (error) {
       showError(error, "Unable to save trusted brand.");
     }
@@ -1729,11 +1775,13 @@ function TrustedBrandForm({ brand }: { brand?: TrustedBrandRecord }) {
     try {
       await trustedBrandsRepo.delete(brand.id);
       toast.success("Trusted brand deleted");
-      window.location.href = "/admin/trusted-brands";
+      await navigate({ to: "/admin/trusted-brands", replace: true, ignoreBlocker: true });
     } catch (error) {
       showError(error, "Unable to delete trusted brand.");
     }
   };
+  const previewUrl = form.logoMedia?.url ?? form.legacyLogoUrl;
+  const selectedLogo = form.logoMedia;
   return (
     <AdminModuleErrorBoundary>
       <div className="space-y-6">
@@ -1758,14 +1806,38 @@ function TrustedBrandForm({ brand }: { brand?: TrustedBrandRecord }) {
                 onChange={(event) => patch("altText", event.currentTarget.value)}
               />
             </Field>
-            <Field label="Logo URL">
-              <Input
-                id="logo-url"
-                value={form.logoUrl}
-                onChange={(event) => patch("logoUrl", event.currentTarget.value)}
-                placeholder="/images/client-logo.svg"
-              />
-            </Field>
+            <div className="md:col-span-2">
+              {canViewMedia ? (
+                <MediaPicker
+                  value={form.logoMedia}
+                  onChange={(logoMedia) => {
+                    setForm((current) => ({
+                      ...current,
+                      logoMedia,
+                      altText: current.altText || logoMedia?.altText || "",
+                    }));
+                  }}
+                  category="image"
+                  label="Company Logo"
+                  selectLabel="Select from Media Library"
+                  uploadLabel="Upload New Logo"
+                  allowUpload={canUploadMedia}
+                />
+              ) : (
+                <div className="rounded-md border border-dashed border-border p-3 text-sm text-muted-foreground">
+                  You need media library view permission to select an uploaded logo.
+                </div>
+              )}
+            </div>
+            {brand?.legacyLogoUrl && !form.logoMedia?.mediaId && (
+              <Field label="Legacy logo URL">
+                <Input
+                  id="legacy-logo-url"
+                  value={form.legacyLogoUrl}
+                  onChange={(event) => patch("legacyLogoUrl", event.currentTarget.value)}
+                />
+              </Field>
+            )}
             <Field label="Website URL">
               <Input
                 id="website-url"
@@ -1800,15 +1872,25 @@ function TrustedBrandForm({ brand }: { brand?: TrustedBrandRecord }) {
               </label>
             </div>
           </div>
-          {form.logoUrl && (
+          {previewUrl && (
             <div className="rounded-md border border-border p-4">
               <p className="mb-3 text-sm font-medium">Preview</p>
               <img
-                src={form.logoUrl}
+                src={previewUrl}
                 alt={form.altText || form.name}
                 className="h-12 max-w-48 object-contain grayscale"
                 loading="lazy"
               />
+              {form.logoMedia?.mediaId && (
+                <div className="mt-3 space-y-1 text-xs text-muted-foreground">
+                  <p>{selectedLogo?.originalName ?? selectedLogo?.fileName ?? "Selected media"}</p>
+                  {selectedLogo?.width && selectedLogo.height && (
+                    <p>
+                      {selectedLogo.width} x {selectedLogo.height}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           )}
           <div className="flex justify-end gap-2">
@@ -1828,7 +1910,8 @@ function TrustedBrandForm({ brand }: { brand?: TrustedBrandRecord }) {
 }
 
 function TrustedBrandPreview({ brands }: { brands: TrustedBrandRecord[] }) {
-  if (!brands.length) {
+  const visible = brands.filter((brand) => brand.logoUrl);
+  if (!visible.length) {
     return (
       <Card className="p-5 text-sm text-muted-foreground">
         Active trusted brands will preview here.
@@ -1839,10 +1922,10 @@ function TrustedBrandPreview({ brands }: { brands: TrustedBrandRecord[] }) {
     <Card className="overflow-hidden p-5">
       <p className="mb-4 text-sm font-semibold">Public marquee preview</p>
       <div className="flex gap-8 overflow-hidden">
-        {brands.map((brand) => (
+        {visible.map((brand) => (
           <img
             key={brand.id}
-            src={brand.logoUrl}
+            src={brand.logoUrl!}
             alt={brand.altText}
             loading="lazy"
             className="h-10 max-w-36 shrink-0 object-contain grayscale"
@@ -3070,6 +3153,10 @@ export function WebsiteSettingsPage() {
           description="Public-site contact details, forms, footer, feature flags and maintenance mode."
         />
         <ProviderConfigurationState health={health} />
+        <AuthenticationProvidersSection
+          settings={current}
+          onChange={(authentication) => setDraft({ ...current, authentication })}
+        />
         <SettingsSection title="General">
           <Field label="General JSON">
             <JsonTextarea
@@ -3121,6 +3208,89 @@ export function WebsiteSettingsPage() {
         <SettingsSaveBar onSave={save} onReset={() => setDraft(settings)} />
       </div>
     </AdminModuleErrorBoundary>
+  );
+}
+
+function AuthenticationProvidersSection({
+  settings,
+  onChange,
+}: {
+  settings: WebsiteSettingsRecord;
+  onChange: (authentication: WebsiteSettingsRecord["authentication"]) => void;
+}) {
+  const authentication = settings.authentication;
+  return (
+    <SettingsSection
+      title="Authentication Providers"
+      description="Public OAuth availability requires deployment credentials and the matching admin setting."
+    >
+      <div className="grid gap-3">
+        <ProviderStatusRow
+          label="Local email/password login"
+          enabled={authentication.localLoginEnabled}
+          configured
+        />
+        <ProviderStatusRow
+          label="Google OAuth login"
+          enabled={authentication.googleOAuthAvailable}
+          configured={authentication.googleOAuthConfigured}
+        />
+        <div className="rounded-md border border-border p-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <Label htmlFor="linkedin-oauth-enabled">LinkedIn OAuth login</Label>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {authentication.linkedinOAuthConfigured
+                  ? "LinkedIn credentials are configured for this deployment."
+                  : "LinkedIn credentials are not configured in the deployment environment."}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Public availability:{" "}
+                <span className="font-medium">
+                  {authentication.linkedinOAuthAvailable ? "available" : "unavailable"}
+                </span>
+              </p>
+            </div>
+            <Switch
+              id="linkedin-oauth-enabled"
+              checked={authentication.linkedinOAuthEnabled}
+              onCheckedChange={(checked) =>
+                onChange({ ...authentication, linkedinOAuthEnabled: checked })
+              }
+              aria-describedby="linkedin-oauth-description"
+            />
+          </div>
+          <p id="linkedin-oauth-description" className="mt-3 text-xs text-muted-foreground">
+            Disabling this hides LinkedIn login and blocks direct LinkedIn OAuth start requests.
+          </p>
+        </div>
+      </div>
+    </SettingsSection>
+  );
+}
+
+function ProviderStatusRow({
+  label,
+  enabled,
+  configured,
+}: {
+  label: string;
+  enabled: boolean;
+  configured: boolean;
+}) {
+  return (
+    <div className="flex flex-col gap-2 rounded-md border border-border p-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p className="text-sm font-medium">{label}</p>
+        <p className="text-xs text-muted-foreground">
+          {configured ? "Configured in this deployment." : "Not configured in this deployment."}
+        </p>
+      </div>
+      <Phase2DStatusBadge
+        label={enabled ? "Available" : "Unavailable"}
+        tone={enabled ? "good" : "warn"}
+      />
+    </div>
   );
 }
 

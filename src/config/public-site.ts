@@ -22,7 +22,7 @@ function splitList(value: string): string[] {
     .filter(Boolean);
 }
 
-const whatsappNumber = envValue("VITE_PUBLIC_WHATSAPP_NUMBER", "917091132080").replace(/\D/g, "");
+const whatsappNumber = envValue("VITE_PUBLIC_WHATSAPP_NUMBER").replace(/\D/g, "");
 const whatsappUrl = envValue(
   "VITE_PUBLIC_WHATSAPP_URL",
   whatsappNumber ? `https://wa.me/${whatsappNumber}` : "",
@@ -32,11 +32,11 @@ export const publicSiteConfig = {
   siteName: envValue("VITE_SITE_NAME", "Growavro"),
   siteUrl: stripTrailingSlash(envValue("VITE_SITE_URL")),
   ogImage: envValue("VITE_SITE_OG_IMAGE"),
-  twitterHandle: envValue("VITE_PUBLIC_TWITTER_HANDLE", "@growavro"),
+  twitterHandle: envValue("VITE_PUBLIC_TWITTER_HANDLE"),
   contact: {
-    email: envValue("VITE_PUBLIC_CONTACT_EMAIL", "rajamitstm@gmail.com"),
-    phoneDisplay: envValue("VITE_PUBLIC_PHONE_DISPLAY", "+91 7091132080"),
-    phoneE164: envValue("VITE_PUBLIC_PHONE_E164", "+917091132080"),
+    email: envValue("VITE_PUBLIC_CONTACT_EMAIL"),
+    phoneDisplay: envValue("VITE_PUBLIC_PHONE_DISPLAY"),
+    phoneE164: envValue("VITE_PUBLIC_PHONE_E164"),
     whatsappUrl,
     businessHours: envValue("VITE_PUBLIC_BUSINESS_HOURS", "Mon-Fri, 10am-7pm IST"),
     responseTime: envValue("VITE_PUBLIC_RESPONSE_TIME", "Within 1 business day"),
@@ -51,7 +51,7 @@ export const publicSiteConfig = {
     {
       key: "linkedin",
       label: "LinkedIn",
-      href: envValue("VITE_PUBLIC_LINKEDIN_URL", "https://www.linkedin.com/company/growavro"),
+      href: envValue("VITE_PUBLIC_LINKEDIN_URL"),
     },
     {
       key: "facebook",
@@ -71,7 +71,7 @@ export const publicSiteConfig = {
     {
       key: "twitter",
       label: "X",
-      href: envValue("VITE_PUBLIC_TWITTER_URL", "https://twitter.com/growavro"),
+      href: envValue("VITE_PUBLIC_TWITTER_URL"),
     },
   ] satisfies PublicSocialLink[],
 };

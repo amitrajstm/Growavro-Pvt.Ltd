@@ -9,7 +9,7 @@ import {
   getTrustedBrand,
   updateTrustedBrand,
 } from "@/server/services/phase-2d.service";
-import { requireAdminOnly } from "@/server/services/session.service";
+import { requireAdmin } from "@/server/services/session.service";
 import { trustedBrandPatchSchema } from "@/server/validation/phase-2d";
 
 function assertBrandId(id: string) {
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/admin/trusted-brands/$brandId")({
     handlers: {
       GET: async ({ request, params }) =>
         handleApi(async () => {
-          await requireAdminOnly(request);
+          await requireAdmin(request);
           assertBrandId(params.brandId);
           await connectMongo();
           return jsonSuccess(await getTrustedBrand(params.brandId));
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/api/admin/trusted-brands/$brandId")({
       PATCH: async ({ request, params }) =>
         handleApi(async () => {
           assertCsrf(request);
-          const session = await requireAdminOnly(request);
+          const session = await requireAdmin(request);
           assertBrandId(params.brandId);
           await connectMongo();
           const input = trustedBrandPatchSchema.parse(await readJson(request));
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/admin/trusted-brands/$brandId")({
       DELETE: async ({ request, params }) =>
         handleApi(async () => {
           assertCsrf(request);
-          await requireAdminOnly(request);
+          await requireAdmin(request);
           assertBrandId(params.brandId);
           await connectMongo();
           return jsonSuccess(await deleteTrustedBrand(params.brandId));

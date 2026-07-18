@@ -5,10 +5,14 @@ export const ADMIN_EMAIL =
 export const ADMIN_PASSWORD = readEnv("E2E_ADMIN_PASSWORD") ?? "";
 export const CLIENT_EMAIL = readEnv("E2E_CLIENT_EMAIL") ?? "client@growavro.com";
 export const CLIENT_PASSWORD = readEnv("E2E_CLIENT_PASSWORD") ?? "";
+export const EMPLOYEE_EMAIL = readEnv("E2E_EMPLOYEE_EMAIL") ?? "employee@growavro.test";
+export const EMPLOYEE_PASSWORD = readEnv("E2E_EMPLOYEE_PASSWORD") ?? "";
 export const BACKEND_E2E_SKIP_MESSAGE =
   "Backend E2E auth requires a seeded admin and explicit E2E_ADMIN_PASSWORD.";
+export const EMPLOYEE_E2E_SKIP_MESSAGE =
+  "Phase 3D employee E2E requires E2E_EMPLOYEE_EMAIL and E2E_EMPLOYEE_PASSWORD.";
 
-type Role = "admin" | "client";
+type Role = "admin" | "client" | "employee";
 
 function readEnv(name: string): string | undefined {
   const value = process.env[name];
@@ -18,6 +22,10 @@ function readEnv(name: string): string | undefined {
 export function hasAdminE2EConfig() {
   if (process.env.REQUIRE_BACKEND_E2E === "true") return true;
   return Boolean(ADMIN_EMAIL && ADMIN_PASSWORD);
+}
+
+export function hasEmployeeE2EConfig() {
+  return Boolean(EMPLOYEE_EMAIL && EMPLOYEE_PASSWORD);
 }
 
 export async function installCleanStorage(page: Page) {
@@ -49,7 +57,9 @@ export async function installLegacyAuthSession(
   const user =
     role === "admin"
       ? { id: "user_admin_1", name: "Growavro Admin", email: ADMIN_EMAIL, role }
-      : { id: "user_client_1", name: "Demo Client", email: CLIENT_EMAIL, role };
+      : role === "employee"
+        ? { id: "user_employee_1", name: "Demo Employee", email: EMPLOYEE_EMAIL, role }
+        : { id: "user_client_1", name: "Demo Client", email: CLIENT_EMAIL, role };
   await page.addInitScript(
     ({ session }) => {
       window.localStorage.setItem("growavro:auth-session:v1", JSON.stringify(session));

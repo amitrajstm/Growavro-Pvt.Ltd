@@ -137,10 +137,56 @@ const optionalUrl = z
   .or(z.literal(""))
   .transform((value) => (value ? value : undefined));
 
+function hasControlCharacter(value: string): boolean {
+  return Array.from(value).some((character) => {
+    const code = character.charCodeAt(0);
+    return code <= 31 || code === 127;
+  });
+}
+
+function safeLegacyLogoUrl(value: string) {
+  if (value.startsWith("/") && !value.startsWith("//") && !hasControlCharacter(value)) {
+    return true;
+  }
+  if (/^data:image\/(?:png|jpe?g|webp|svg\+xml);/i.test(value)) {
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(value).toLowerCase();
+    } catch {
+      return false;
+    }
+    return ![
+      "<script",
+      "javascript:",
+      "onload=",
+      "onerror=",
+      "onclick=",
+      "<foreignobject",
+      "<iframe",
+      "<object",
+      "<embed",
+    ].some((marker) => decoded.includes(marker));
+  }
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+const optionalLogoUrl = z
+  .union([z.string().trim().max(2000), z.literal(""), z.null()])
+  .optional()
+  .transform((value) => (value ? value : undefined))
+  .refine((value) => !value || safeLegacyLogoUrl(value), {
+    message: "Enter a valid logo URL.",
+  });
+
 const trustedBrandBaseSchema = z.object({
   name: z.string().trim().min(1).max(180),
   logoMediaId: optionalObjectId,
-  logoUrl: optionalUrl,
+  logoUrl: optionalLogoUrl,
   websiteUrl: optionalUrl,
   altText: z.string().trim().min(1).max(220),
   active: z.coerce.boolean().default(false),
@@ -235,6 +281,14 @@ export const maintenancePlanPatchSchema = maintenancePlanInputSchema.partial();
 
 const safeSettingsObject = z.record(z.unknown()).default({});
 
+const authenticationSettingsSchema = z
+  .object({
+    localLoginEnabled: z.boolean().optional(),
+    googleOAuthEnabled: z.boolean().optional(),
+    linkedinOAuthEnabled: z.boolean().optional(),
+  })
+  .default({});
+
 export const seoSettingsSchema = z.object({
   defaultTitle: z.string().trim().max(120).default("Growavro"),
   defaultDescription: z.string().trim().max(220).default("Growavro digital services."),
@@ -257,5 +311,6 @@ export const websiteSettingsSchema = z.object({
   forms: safeSettingsObject,
   footer: safeSettingsObject,
   featureFlags: safeSettingsObject,
+  authentication: authenticationSettingsSchema,
   maintenanceMode: safeSettingsObject,
 });

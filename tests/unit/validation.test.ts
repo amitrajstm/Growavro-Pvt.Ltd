@@ -8,6 +8,11 @@ import {
 } from "../../src/server/validation/auth.ts";
 import { zodFieldErrors } from "../../src/server/http/response.ts";
 import { safeRedirectPath } from "../../src/server/utils/crypto.ts";
+import { normalizeInternalRedirect } from "../../src/lib/redirects.ts";
+import {
+  normalizeAuthenticationProviderSettings,
+  resolvePublicAuthCapabilities,
+} from "../../src/lib/auth-provider-settings.ts";
 import {
   contactSubmissionSchema,
   quoteRequestSchema,
@@ -18,6 +23,7 @@ import {
   leadInputSchema,
   quoteRequestPatchSchema,
 } from "../../src/server/validation/phase-2b.ts";
+import { trustedBrandInputSchema } from "../../src/server/validation/phase-2d.ts";
 import {
   blogPostInputSchema,
   mediaMetadataInputSchema,
@@ -138,10 +144,74 @@ function testSafeRedirects() {
     safeRedirectPath("/admin/services?tab=draft#top", "/"),
     "/admin/services?tab=draft#top",
   );
+  assert.equal(normalizeInternalRedirect("%2Fadmin%2Fteam"), "/admin/team");
+  assert.equal(normalizeInternalRedirect("%252Fadmin%252Fteam"), null);
   assert.equal(safeRedirectPath("https://evil.example/admin", "/"), "/");
   assert.equal(safeRedirectPath("//evil.example/admin", "/"), "/");
   assert.equal(safeRedirectPath("%2F%2Fevil.example", "/"), "/");
-  assert.equal(safeRedirectPath("/login?redirect=%2Fadmin", "/"), "/login?redirect=/admin");
+  assert.equal(safeRedirectPath("/login?redirect=%2Fadmin", "/"), "/");
+  assert.equal(safeRedirectPath("/admin/login?redirect=/admin/team", "/"), "/");
+}
+
+function testAuthProviderCapabilities() {
+  const defaults = normalizeAuthenticationProviderSettings({});
+  assert.equal(defaults.localLoginEnabled, true);
+  assert.equal(defaults.googleOAuthEnabled, true);
+  assert.equal(defaults.linkedinOAuthEnabled, true);
+  assert.deepEqual(
+    resolvePublicAuthCapabilities(defaults, {
+      googleConfigured: true,
+      linkedinConfigured: true,
+    }),
+    { local: true, google: true, linkedin: true },
+  );
+  assert.deepEqual(
+    resolvePublicAuthCapabilities(
+      { ...defaults, linkedinOAuthEnabled: false },
+      { googleConfigured: true, linkedinConfigured: true },
+    ),
+    { local: true, google: true, linkedin: false },
+  );
+  assert.deepEqual(
+    resolvePublicAuthCapabilities(defaults, {
+      googleConfigured: true,
+      linkedinConfigured: false,
+    }),
+    { local: true, google: true, linkedin: false },
+  );
+}
+
+function testTrustedBrandValidation() {
+  const mediaId = "507f1f77bcf86cd799439011";
+  assert.equal(
+    trustedBrandInputSchema.parse({
+      name: "Example",
+      logoMediaId: mediaId,
+      altText: "Example logo",
+    }).logoMediaId,
+    mediaId,
+  );
+  assert.equal(
+    trustedBrandInputSchema.parse({
+      name: "Legacy",
+      logoUrl: "/images/legacy-logo.svg",
+      altText: "Legacy logo",
+    }).logoUrl,
+    "/images/legacy-logo.svg",
+  );
+  assert.throws(() =>
+    trustedBrandInputSchema.parse({
+      name: "Unsafe",
+      logoUrl: "data:image/svg+xml,%3Csvg onload='alert(1)'%3E%3C/svg%3E",
+      altText: "Unsafe logo",
+    }),
+  );
+  assert.throws(() =>
+    trustedBrandInputSchema.parse({
+      name: "Missing",
+      altText: "Missing logo",
+    }),
+  );
 }
 
 function testSubmissionSchemas() {
@@ -337,9 +407,11 @@ testSignupValidation();
 testAuthSchemas();
 testBackendFieldErrors();
 testSafeRedirects();
+testAuthProviderCapabilities();
 testSubmissionSchemas();
 testPhase2BAdminSchemas();
 testPhase2CContentSchemas();
+testTrustedBrandValidation();
 testClientPortalSchemas();
 testEmployeePermissions();
 

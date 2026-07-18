@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { getServerEnv } from "../config/env.ts";
+export { normalizeInternalRedirect, safeRedirectPath } from "../../lib/redirects.ts";
 
 export function randomToken(bytes = 32): string {
   return crypto.randomBytes(bytes).toString("base64url");
@@ -30,16 +31,4 @@ export function safeEqual(a: string, b: string): boolean {
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
-}
-
-export function safeRedirectPath(input: string | undefined | null, fallback = "/"): string {
-  if (!input) return fallback;
-  try {
-    const decoded = decodeURIComponent(input);
-    if (!decoded.startsWith("/") || decoded.startsWith("//")) return fallback;
-    const parsed = new URL(decoded, "http://growavro.local");
-    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
-  } catch {
-    return fallback;
-  }
 }

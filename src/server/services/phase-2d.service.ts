@@ -31,7 +31,7 @@ import { SeoSettingsModel } from "@/server/models/SeoSettings";
 import { SessionModel } from "@/server/models/Session";
 import { TeamMemberModel } from "@/server/models/TeamMember";
 import { TestimonialModel } from "@/server/models/Testimonial";
-import { TrustedBrandModel } from "@/server/models/TrustedBrand";
+import { TrustedBrandModel, type TrustedBrandDocument } from "@/server/models/TrustedBrand";
 import { UserModel } from "@/server/models/User";
 import {
   adminNotificationRecord,
@@ -49,6 +49,7 @@ import {
 import { getMediaStorageHealth } from "@/server/services/media-storage.service";
 import { sendGenericEmail } from "@/server/services/email.service";
 import { getClientIp } from "@/server/security/rate-limit";
+import { normalizeAuthenticationProviderSettings } from "@/lib/auth-provider-settings";
 import { hmac, normalizeEmail, randomToken, sha256 } from "@/server/utils/crypto";
 import type {
   campaignInputSchema,
@@ -825,6 +826,28 @@ function normalizedBrandName(name: string) {
   return name.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
+async function trustedBrandRecords(rows: TrustedBrandDocument[]) {
+  const mediaIds = [
+    ...new Set(rows.map((row) => row.logoMediaId?.toString()).filter(Boolean) as string[]),
+  ];
+  const mediaRows = mediaIds.length
+    ? await MediaAssetModel.find({ _id: { $in: mediaIds }, mimeType: /^image\//i })
+    : [];
+  const mediaById = new Map(mediaRows.map((asset) => [asset._id.toString(), asset]));
+  return rows.map((row) =>
+    trustedBrandRecord(row, mediaById.get(row.logoMediaId?.toString() ?? "")),
+  );
+}
+
+async function assertLogoMediaAsset(logoMediaId: string | undefined) {
+  if (!logoMediaId) return;
+  const media = await MediaAssetModel.findById(logoMediaId);
+  if (!media) throw new ApiError(400, "BAD_REQUEST", "Selected logo media was not found.");
+  if (!media.mimeType.startsWith("image/")) {
+    throw new ApiError(400, "BAD_REQUEST", "Selected logo media must be an image.");
+  }
+}
+
 export async function listTrustedBrands(options: Phase2DListOptions = {}) {
   const { page, pageSize, skip } = paging(options);
   const filter: Record<string, unknown> = {
@@ -839,7 +862,7 @@ export async function listTrustedBrands(options: Phase2DListOptions = {}) {
       .limit(pageSize),
     TrustedBrandModel.countDocuments(filter),
   ]);
-  return { rows: rows.map(trustedBrandRecord), page, pageSize, total };
+  return { rows: await trustedBrandRecords(rows), page, pageSize, total };
 }
 
 export async function listPublicTrustedBrands() {
@@ -847,7 +870,7 @@ export async function listPublicTrustedBrands() {
     const rows = await TrustedBrandModel.find({ active: true })
       .sort({ displayOrder: 1, name: 1 })
       .limit(40);
-    return rows.map(trustedBrandRecord);
+    return await trustedBrandRecords(rows);
   } catch {
     return [];
   }
@@ -856,31 +879,38 @@ export async function listPublicTrustedBrands() {
 export async function getTrustedBrand(id: string) {
   const doc = await TrustedBrandModel.findById(id);
   if (!doc) throw new ApiError(404, "NOT_FOUND", "Trusted brand not found.");
-  return trustedBrandRecord(doc);
+  return (await trustedBrandRecords([doc]))[0];
 }
 
 export async function createTrustedBrand(input: TrustedBrandInput, userId: string) {
+  await assertLogoMediaAsset(input.logoMediaId);
   const doc = await TrustedBrandModel.create({
     ...input,
     nameNormalized: normalizedBrandName(input.name),
     createdBy: userId,
     updatedBy: userId,
   });
-  return trustedBrandRecord(doc);
+  return (await trustedBrandRecords([doc]))[0];
 }
 
 export async function updateTrustedBrand(id: string, input: TrustedBrandPatch, userId: string) {
+  const existing = await TrustedBrandModel.findById(id);
+  if (!existing) throw new ApiError(404, "NOT_FOUND", "Trusted brand not found.");
+  const nextLogoMediaId =
+    "logoMediaId" in input ? input.logoMediaId : existing.logoMediaId?.toString();
+  const nextLogoUrl = "logoUrl" in input ? input.logoUrl : existing.logoUrl;
+  if (!nextLogoMediaId && !nextLogoUrl) {
+    throw new ApiError(400, "BAD_REQUEST", "Logo is required.");
+  }
+  await assertLogoMediaAsset(nextLogoMediaId);
   const patch = {
     ...input,
     ...(input.name ? { nameNormalized: normalizedBrandName(input.name) } : {}),
     updatedBy: userId,
   };
-  const doc = await TrustedBrandModel.findByIdAndUpdate(id, patch, {
-    returnDocument: "after",
-    runValidators: true,
-  });
-  if (!doc) throw new ApiError(404, "NOT_FOUND", "Trusted brand not found.");
-  return trustedBrandRecord(doc);
+  existing.set(patch);
+  await existing.save();
+  return (await trustedBrandRecords([existing]))[0];
 }
 
 export async function deleteTrustedBrand(id: string) {
@@ -1701,9 +1731,10 @@ export async function updateWebsiteSettings(input: WebsiteSettingsInput, userId:
         ? input.branding.officialLogo
         : "/Growavro-Logo.png",
   };
+  const authentication = normalizeAuthenticationProviderSettings(input.authentication);
   const doc = await WebsiteSettingsModel.findOneAndUpdate(
     { key: "global" },
-    { ...input, branding, key: "global", updatedBy: userId },
+    { ...input, branding, authentication, key: "global", updatedBy: userId },
     { upsert: true, returnDocument: "after", runValidators: true },
   );
   return websiteSettingsRecord(doc);
@@ -1733,6 +1764,11 @@ function defaultWebsiteSettings() {
       projectsEnabled: true,
       newsletterEnabled: true,
       maintenanceMode: false,
+    },
+    authentication: {
+      localLoginEnabled: true,
+      googleOAuthEnabled: true,
+      linkedinOAuthEnabled: true,
     },
     maintenanceMode: {
       enabled: false,

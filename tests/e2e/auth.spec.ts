@@ -14,6 +14,9 @@ import {
   waitForHydration,
 } from "./helpers";
 
+const ADMIN_DASHBOARD_MENU_ITEM = /^(admin )?dashboard$/i;
+const LOGOUT_MENU_ITEM = /^(logout|sign out)$/i;
+
 test.beforeEach(async ({ page }) => {
   await installCleanStorage(page);
 });
@@ -64,6 +67,7 @@ test("valid admin login restores attempted destination and remember-me persists"
   await page.waitForURL(/\/admin\/login/, { timeout: 60_000 });
   await expect(page).toHaveURL(/\/admin\/login/);
   await expect(page).toHaveURL(/redirect=/);
+  await expect(page).not.toHaveURL(/%252F/);
 
   await page.getByLabel("Email").fill(ADMIN_EMAIL);
   await page.locator("#password").fill(ADMIN_PASSWORD);
@@ -264,12 +268,15 @@ test("authenticated admin is redirected away from the login page", async ({ page
 test("logout clears the stored session", async ({ page }) => {
   test.skip(!hasAdminE2EConfig(), BACKEND_E2E_SKIP_MESSAGE);
 
-  await adminLogin(page);
-  await page.getByRole("button", { name: /account/i }).click();
-  await page.getByRole("menuitem", { name: /sign out/i }).click();
-  await expect(page).toHaveURL(/\/admin\/login/);
+  await adminLogin(page, { redirect: "/admin/team" });
+  await logoutFromAdminShell(page);
+  await expect(page).toHaveURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"));
+  await expectHeaderGuestActions(page);
+  await expectNoAdminDashboardAction(page);
+  await page.goBack({ waitUntil: "domcontentloaded" });
+  await expect(page).not.toHaveURL(/\/admin\/team/);
   await page.reload();
-  await expect(page).toHaveURL(/\/admin\/login/);
+  await expect(page).toHaveURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"));
 });
 
 async function expectHeaderGuestActions(page: Page) {
@@ -302,7 +309,7 @@ async function openHeaderLogin(page: Page) {
 async function expectAdminDashboardAction(page: Page) {
   if (isMobile(page)) {
     await openPublicMobileMenu(page);
-    await expect(page.getByRole("link", { name: /^dashboard$/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: ADMIN_DASHBOARD_MENU_ITEM })).toBeVisible();
     await page.keyboard.press("Escape");
     return;
   }
@@ -314,14 +321,14 @@ async function expectAdminDashboardAction(page: Page) {
     .locator("header")
     .getByRole("button", { name: /account/i })
     .click();
-  await expect(page.getByRole("menuitem", { name: /^dashboard$/i })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: ADMIN_DASHBOARD_MENU_ITEM })).toBeVisible();
   await page.keyboard.press("Escape");
 }
 
 async function expectNoAdminDashboardAction(page: Page) {
   if (isMobile(page)) {
     await openPublicMobileMenu(page);
-    await expect(page.getByRole("link", { name: /^dashboard$/i })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: ADMIN_DASHBOARD_MENU_ITEM })).toHaveCount(0);
     await page.keyboard.press("Escape");
     return;
   }
@@ -332,7 +339,7 @@ async function expectNoAdminDashboardAction(page: Page) {
   const accountButton = page.locator("header").getByRole("button", { name: /account/i });
   if (await accountButton.isVisible().catch(() => false)) {
     await accountButton.click();
-    await expect(page.getByRole("menuitem", { name: /^dashboard$/i })).toHaveCount(0);
+    await expect(page.getByRole("menuitem", { name: ADMIN_DASHBOARD_MENU_ITEM })).toHaveCount(0);
     await page.keyboard.press("Escape");
   }
 }
@@ -340,7 +347,7 @@ async function expectNoAdminDashboardAction(page: Page) {
 async function openAdminDashboardAction(page: Page) {
   if (isMobile(page)) {
     await openPublicMobileMenu(page);
-    await page.getByRole("link", { name: /^dashboard$/i }).click();
+    await page.getByRole("link", { name: ADMIN_DASHBOARD_MENU_ITEM }).click();
     return;
   }
 
@@ -361,7 +368,18 @@ async function logoutFromHeader(page: Page) {
     .locator("header")
     .getByRole("button", { name: /account/i })
     .click();
-  await page.getByRole("menuitem", { name: /^logout$/i }).click();
+  await page.getByRole("menuitem", { name: LOGOUT_MENU_ITEM }).click();
+}
+
+async function logoutFromAdminShell(page: Page) {
+  const accountButton = page.getByRole("button", { name: /account/i }).first();
+  if (await accountButton.isVisible().catch(() => false)) {
+    await accountButton.click();
+    await page.getByRole("menuitem", { name: LOGOUT_MENU_ITEM }).click();
+    return;
+  }
+
+  await page.getByRole("button", { name: /^logout$/i }).click();
 }
 
 async function openPublicMobileMenu(page: Page) {

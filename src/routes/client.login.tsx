@@ -11,6 +11,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { toast } from "sonner";
 import { useAuth } from "@/features/auth/auth-context";
 import { SiteLayout } from "@/components/layout/SiteLayout";
+import { normalizeInternalRedirect } from "@/lib/redirects";
 
 const schema = z.object({
   email: z.string().trim().email("Enter a valid email"),
@@ -23,11 +24,15 @@ export const Route = createFileRoute("/client/login")({
     meta: [{ title: "Client sign in — Growavro" }, { name: "robots", content: "noindex,nofollow" }],
   }),
   component: ClientLoginPage,
+  validateSearch: (s: Record<string, unknown>) => ({
+    redirect: typeof s.redirect === "string" ? s.redirect : undefined,
+  }),
 });
 
 function ClientLoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const { redirect } = Route.useSearch();
   const [showPass, setShowPass] = useState(false);
   const {
     register,
@@ -39,12 +44,8 @@ function ClientLoginPage() {
     const r = await login(d.email, d.password, { role: "client" });
     if (!r.ok) return toast.error(r.error);
     toast.success("Signed in");
-    const redirect = new URLSearchParams(window.location.search).get("redirect");
-    const to = redirect?.startsWith("%2F")
-      ? decodeURIComponent(redirect)
-      : redirect?.startsWith("/")
-        ? redirect
-        : "/client";
+    const path = normalizeInternalRedirect(redirect);
+    const to = path?.startsWith("/client") && path !== "/client/login" ? path : "/client";
     navigate({ to, replace: true });
   };
 

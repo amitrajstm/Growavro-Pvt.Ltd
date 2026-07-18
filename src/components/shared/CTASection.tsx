@@ -34,17 +34,19 @@ export function CTASection() {
                 <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white/20 bg-white/5 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground"
-            >
-              <a href={publicSiteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer">
-                <MessageCircle className="mr-1 h-4 w-4" />
-                Chat on WhatsApp
-              </a>
-            </Button>
+            {publicSiteConfig.contact.whatsappUrl && (
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/20 bg-white/5 text-primary-foreground hover:bg-white/10 hover:text-primary-foreground"
+              >
+                <a href={publicSiteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer">
+                  <MessageCircle className="mr-1 h-4 w-4" />
+                  Chat on WhatsApp
+                </a>
+              </Button>
+            )}
           </div>
         </div>
       </div>

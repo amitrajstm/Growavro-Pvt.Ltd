@@ -2,10 +2,19 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { assertProductionServerEnv, getServerEnv } from "./server/config/env";
+import {
+  assertProductionServerEnv,
+  getServerEnv,
+  isLinkedInEnvAvailable,
+  isRazorpayEnvAvailable,
+} from "./server/config/env";
+import { applySecurityHeaders, createCspNonce } from "./server/security/headers";
 
 type ServerEntry = {
-  fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
+  fetch: (
+    request: Request,
+    opts?: { context?: { nonce?: string } },
+  ) => Promise<Response> | Response;
 };
 
 let serverEntryPromise: Promise<ServerEntry> | undefined;
@@ -45,42 +54,21 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-function withSecurityHeaders(response: Response): Response {
+function isGoogleEnvAvailable(env: ReturnType<typeof getServerEnv>): boolean {
+  return Boolean(env.googleClientId && env.googleClientSecret && env.googleCallbackUrl);
+}
+
+function withSecurityHeaders(response: Response, nonce: string): Response {
   const env = getServerEnv();
   const headers = new Headers(response.headers);
-  const appUrl = env.appUrl;
-  const connectSources = [
-    "'self'",
-    appUrl,
-    "https://accounts.google.com",
-    "https://www.linkedin.com",
-    "https://api.razorpay.com",
-  ];
-  const scriptSources = ["'self'", "https://checkout.razorpay.com"];
-  if (!env.isProduction) scriptSources.push("'unsafe-inline'", "'unsafe-eval'");
-  headers.set(
-    "Content-Security-Policy",
-    [
-      "default-src 'self'",
-      `script-src ${scriptSources.join(" ")}`,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com data:",
-      "img-src 'self' data: blob: https:",
-      `connect-src ${connectSources.join(" ")}`,
-      "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
-      "object-src 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
-      "frame-ancestors 'self'",
-    ].join("; "),
-  );
-  headers.set("X-Content-Type-Options", "nosniff");
-  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(self)");
-  headers.set("X-Frame-Options", "SAMEORIGIN");
-  if (env.isProduction) {
-    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-  }
+  applySecurityHeaders(headers, {
+    nonce,
+    appUrl: new URL(env.appUrl),
+    googleEnabled: isGoogleEnvAvailable(env),
+    linkedinEnabled: isLinkedInEnvAvailable(env),
+    razorpayEnabled: isRazorpayEnvAvailable(env),
+    isProduction: env.isProduction,
+  });
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -89,12 +77,13 @@ function withSecurityHeaders(response: Response): Response {
 }
 
 export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
+  async fetch(request: Request) {
+    const nonce = createCspNonce();
     try {
       assertProductionServerEnv();
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
+      const response = await handler.fetch(request, { context: { nonce } });
+      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response), nonce);
     } catch (error) {
       console.error(error);
       return withSecurityHeaders(
@@ -102,6 +91,7 @@ export default {
           status: 500,
           headers: { "content-type": "text/html; charset=utf-8" },
         }),
+        nonce,
       );
     }
   },

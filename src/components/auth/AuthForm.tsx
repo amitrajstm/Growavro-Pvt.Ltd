@@ -20,6 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { authApi, ApiClientError } from "@/features/auth/api";
 import { useAuth } from "@/features/auth/auth-context";
+import { safeRedirectPath } from "@/lib/redirects";
 import { signupSchema } from "@/server/validation/auth";
 
 type Mode = "login" | "signup" | "verify" | "forgot" | "reset";
@@ -538,30 +539,13 @@ function OAuthButtons({ redirect }: { redirect: string }) {
           Google
         </Button>
       )}
-      <Button
-        asChild={linkedinEnabled}
-        type="button"
-        variant="outline"
-        disabled={!linkedinEnabled}
-        aria-describedby={!linkedinEnabled ? "linkedin-login-unavailable" : undefined}
-        title={!linkedinEnabled ? "LinkedIn login is not available right now." : undefined}
-      >
-        {linkedinEnabled ? (
+      {linkedinEnabled && (
+        <Button asChild type="button" variant="outline">
           <a href={`/api/auth/linkedin?redirect=${redirect}`}>
             <Linkedin className="mr-2 h-4 w-4" />
             LinkedIn
           </a>
-        ) : (
-          <span>
-            <Linkedin className="mr-2 h-4 w-4" />
-            LinkedIn
-          </span>
-        )}
-      </Button>
-      {!linkedinEnabled && (
-        <p id="linkedin-login-unavailable" className="text-xs text-muted-foreground sm:col-span-2">
-          LinkedIn login is not available right now.
-        </p>
+        </Button>
       )}
     </div>
   );
@@ -719,16 +703,4 @@ function applySignupServerErrors(
   }
 
   return signupFieldOrder.find((field) => !!fieldErrors[field]?.length);
-}
-
-function safeRedirectPath(input: string | undefined | null, fallback: string): string {
-  if (!input) return fallback;
-  try {
-    const decoded = decodeURIComponent(input);
-    if (!decoded.startsWith("/") || decoded.startsWith("//")) return fallback;
-    const parsed = new URL(decoded, "http://growavro.local");
-    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
-  } catch {
-    return fallback;
-  }
 }

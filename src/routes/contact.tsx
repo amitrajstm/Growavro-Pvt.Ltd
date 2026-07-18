@@ -96,6 +96,7 @@ const TIMELINES = ["ASAP", "In 1 month", "In 1–3 months", "Just exploring"];
 
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const siteContact = publicSiteConfig.contact;
   const {
     register,
     handleSubmit,
@@ -136,21 +137,23 @@ function ContactPage() {
             <ContactCard
               icon={<Mail className="h-4 w-4" />}
               title="Email"
-              body={publicSiteConfig.contact.email}
-              href={`mailto:${publicSiteConfig.contact.email}`}
+              body={siteContact.email}
+              href={siteContact.email ? `mailto:${siteContact.email}` : undefined}
             />
             <ContactCard
               icon={<Phone className="h-4 w-4" />}
               title="Call"
-              body={publicSiteConfig.contact.phoneDisplay}
-              href={`tel:${publicSiteConfig.contact.phoneE164}`}
+              body={siteContact.phoneDisplay}
+              href={siteContact.phoneE164 ? `tel:${siteContact.phoneE164}` : undefined}
             />
-            <ContactCard
-              icon={<MessageCircle className="h-4 w-4" />}
-              title="WhatsApp"
-              body="Chat with our team"
-              href={publicSiteConfig.contact.whatsappUrl}
-            />
+            {siteContact.whatsappUrl && (
+              <ContactCard
+                icon={<MessageCircle className="h-4 w-4" />}
+                title="WhatsApp"
+                body="Chat with our team"
+                href={siteContact.whatsappUrl}
+              />
+            )}
             <ContactCard
               icon={<MapPin className="h-4 w-4" />}
               title="Serving"
@@ -158,9 +161,9 @@ function ContactPage() {
             />
             <div className="rounded-2xl border border-border bg-card p-5 text-sm">
               <p className="font-semibold">Business hours</p>
-              <p className="mt-1 text-muted-foreground">{publicSiteConfig.contact.businessHours}</p>
+              <p className="mt-1 text-muted-foreground">{siteContact.businessHours}</p>
               <p className="mt-4 font-semibold">Response time</p>
-              <p className="mt-1 text-muted-foreground">{publicSiteConfig.contact.responseTime}</p>
+              <p className="mt-1 text-muted-foreground">{siteContact.responseTime}</p>
             </div>
           </aside>
 
@@ -172,8 +175,7 @@ function ContactPage() {
                 </div>
                 <h3 className="mt-4 text-2xl font-bold">Message received</h3>
                 <p className="mt-2 text-muted-foreground">
-                  Thanks — we'll be in touch within one business day. In the meantime, feel free to
-                  WhatsApp us.
+                  Thanks — we'll be in touch within one business day.
                 </p>
                 <Button variant="outline" className="mt-6" onClick={() => setSubmitted(false)}>
                   Send another message
@@ -385,6 +387,8 @@ function ContactCard({
   body: string;
   href?: string;
 }) {
+  if (!body) return null;
+
   const inner = (
     <div className="flex min-w-0 items-start gap-3 rounded-2xl border border-border bg-card p-5">
       <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-brand/30 bg-brand/10 text-brand-strong dark:text-brand">

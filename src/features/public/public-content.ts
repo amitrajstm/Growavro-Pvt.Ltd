@@ -44,7 +44,10 @@ export interface PublicProjectDetail extends PublicProjectCard {
 export type PublicTrustedBrand = Pick<
   TrustedBrandRecord,
   "id" | "name" | "logoUrl" | "websiteUrl" | "altText" | "active" | "displayOrder" | "openInNewTab"
->;
+> & {
+  logoWidth?: number;
+  logoHeight?: number;
+};
 
 function slugInput(data: unknown): { slug: string } {
   if (!data || typeof data !== "object") return { slug: "" };
@@ -198,6 +201,8 @@ function toPublicTrustedBrand(record: TrustedBrandRecord): PublicTrustedBrand {
     active: record.active,
     displayOrder: record.displayOrder,
     openInNewTab: record.openInNewTab,
+    logoWidth: record.logoMedia?.width,
+    logoHeight: record.logoMedia?.height,
   };
 }
 

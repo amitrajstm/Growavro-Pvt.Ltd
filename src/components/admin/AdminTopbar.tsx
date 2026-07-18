@@ -104,7 +104,7 @@ export function AdminTopbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
         ))}
       </nav>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex min-w-0 shrink-0 items-center gap-2">
         <div className="relative hidden md:block">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -180,11 +180,17 @@ export function AdminTopbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-9 gap-2 px-2" aria-label="Account">
+            <Button
+              variant="ghost"
+              className="h-9 max-w-[11rem] min-w-0 gap-2 px-2"
+              aria-label="Account"
+            >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                 {(user?.name ?? "A").slice(0, 1)}
               </span>
-              <span className="hidden text-sm font-medium sm:inline">{user?.name}</span>
+              <span className="hidden max-w-28 truncate text-sm font-medium sm:inline">
+                {user?.name}
+              </span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
