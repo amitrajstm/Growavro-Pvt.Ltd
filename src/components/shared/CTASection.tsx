@@ -9,11 +9,11 @@ export function CTASection() {
       <div className="absolute inset-0 grid-dots opacity-40" />
       <div
         aria-hidden
-        className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand/20 blur-3xl"
+        className="absolute right-0 top-0 h-64 w-64 rounded-full bg-brand/20 blur-3xl"
       />
       <div
         aria-hidden
-        className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-brand/10 blur-3xl"
+        className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-brand/10 blur-3xl"
       />
       <div className="container-page relative">
         <div className="mx-auto max-w-3xl text-center">

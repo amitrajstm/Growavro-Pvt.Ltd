@@ -3,6 +3,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CTASection } from "@/components/shared/CTASection";
 import { Check } from "lucide-react";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, aboutPageSchema, breadcrumbSchema } from "@/lib/seo";
 import { getAboutTeamMembers } from "@/features/public/public-content";
 
@@ -36,6 +37,7 @@ const TIMELINE = [
 
 export const Route = createFileRoute("/about")({
   loader: () => getAboutTeamMembers(),
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/about",

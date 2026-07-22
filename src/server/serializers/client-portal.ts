@@ -341,6 +341,9 @@ export function clientNotificationRecord(
 ): ClientNotificationRecord {
   return {
     id: doc._id.toString(),
+    recipientRole: optional(doc.recipientRole),
+    recipientUserId: id(doc.recipientUserId),
+    module: optional(doc.module),
     type: doc.type,
     title: doc.title,
     body: optional(doc.body),
@@ -348,6 +351,7 @@ export function clientNotificationRecord(
     entityType: optional(doc.entityType),
     entityId: id(doc.entityId),
     readAt: iso(doc.readAt),
+    expiresAt: iso(doc.expiresAt),
     createdAt: iso(doc.createdAt)!,
   };
 }

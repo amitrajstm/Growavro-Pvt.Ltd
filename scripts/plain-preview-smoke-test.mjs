@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import net from "node:net";
 import path from "node:path";
 
@@ -11,6 +11,58 @@ const GENERATED_PATHS = [".output", path.join("node_modules", ".nitro"), ".verce
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
+}
+
+function parseDotEnvFile(filePath) {
+  if (!existsSync(filePath)) return {};
+
+  const values = {};
+  for (const rawLine of readFileSync(filePath, "utf8").split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+
+    const match = line.match(/^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (!match) continue;
+
+    let value = match[2].trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    values[match[1]] = value;
+  }
+
+  return values;
+}
+
+function envValue(env, name) {
+  return process.env[name] ?? env[name];
+}
+
+function envFlag(env, name) {
+  const value = envValue(env, name);
+  return value === "true" || value === "1";
+}
+
+function hasValues(env, names) {
+  return names.every((name) => {
+    const value = envValue(env, name);
+    return typeof value === "string" && value.trim().length > 0;
+  });
+}
+
+function expectedProviderCapabilities() {
+  const env = parseDotEnvFile(".env");
+  return {
+    linkedin:
+      envFlag(env, "LINKEDIN_OAUTH_ENABLED") &&
+      hasValues(env, ["LINKEDIN_CLIENT_ID", "LINKEDIN_CLIENT_SECRET", "LINKEDIN_CALLBACK_URL"]),
+    onlinePayments:
+      envFlag(env, "RAZORPAY_ENABLED") &&
+      hasValues(env, ["RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET", "RAZORPAY_WEBHOOK_SECRET"]),
+  };
 }
 
 function cleanGeneratedOutput() {
@@ -198,14 +250,21 @@ async function main() {
 
     const capabilities = JSON.parse(capabilitiesText);
     const data = capabilities?.data ?? capabilities;
-    assert(data?.auth?.linkedin === false, "Expected auth.linkedin capability to be false.");
-    assert(data?.payments?.online === false, "Expected payments.online capability to be false.");
+    const expected = expectedProviderCapabilities();
+    assert(
+      data?.auth?.linkedin === expected.linkedin,
+      `Expected auth.linkedin capability to be ${expected.linkedin}.`,
+    );
+    assert(
+      data?.payments?.online === expected.onlinePayments,
+      `Expected payments.online capability to be ${expected.onlinePayments}.`,
+    );
 
     console.log("Plain vite preview smoke test passed at http://localhost:3000");
     console.log("Homepage status: 200");
     console.log("Capabilities status: 200");
-    console.log("LinkedIn capability: false");
-    console.log("Online payments capability: false");
+    console.log(`LinkedIn capability: ${expected.linkedin}`);
+    console.log(`Online payments capability: ${expected.onlinePayments}`);
   } finally {
     await stopPreview(child);
   }

@@ -53,6 +53,7 @@ const contactSubmissionSchema = new Schema(
 );
 
 contactSubmissionSchema.index({ createdAt: -1 });
+contactSubmissionSchema.index({ status: 1, createdAt: -1 });
 contactSubmissionSchema.index({ email: 1, createdAt: -1 });
 contactSubmissionSchema.index({ service: 1, status: 1, createdAt: -1 });
 contactSubmissionSchema.index({

@@ -30,12 +30,16 @@ interface WebsiteSettingsRecord {
   };
 }
 
-test("protected admin redirects are encoded once", async ({ page }, testInfo) => {
+test("protected admin routes redirect unauthenticated visitors to the public homepage", async ({
+  page,
+}, testInfo) => {
   await page.goto(appUrl(testInfo, "/admin/team"), { waitUntil: "domcontentloaded" });
-  await page.waitForURL(/\/admin\/login/, { timeout: 60_000 });
+  await page.waitForURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"), {
+    timeout: 60_000,
+  });
   const url = new URL(page.url());
-  expect(url.searchParams.get("redirect")).toBe("/admin/team");
-  expect(url.href).not.toContain("%252F");
+  expect(url.pathname).toBe("/");
+  expect(url.searchParams.has("redirect")).toBe(false);
 });
 
 test("admin logout from protected route redirects to public homepage", async ({
@@ -54,10 +58,12 @@ test("admin logout from protected route redirects to public homepage", async ({
   await page.goBack({ waitUntil: "domcontentloaded" });
   await expect(page).not.toHaveURL(/\/admin\/team/);
   await page.goto(appUrl(testInfo, "/admin/team"), { waitUntil: "domcontentloaded" });
-  await page.waitForURL(/\/admin\/login/, { timeout: 60_000 });
+  await page.waitForURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"), {
+    timeout: 60_000,
+  });
   const redirected = new URL(page.url());
-  expect(redirected.searchParams.get("redirect")).toBe("/admin/team");
-  expect(redirected.href).not.toContain("%252F");
+  expect(redirected.pathname).toBe("/");
+  expect(redirected.searchParams.has("redirect")).toBe(false);
 });
 
 test("disabled LinkedIn setting updates capabilities and blocks direct start", async ({

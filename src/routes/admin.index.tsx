@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import {
   Briefcase,
   CheckCircle2,
@@ -18,21 +18,6 @@ import {
   CreditCard,
   Mail,
 } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-  Cell,
-  PieChart,
-  Pie,
-  Legend,
-} from "recharts";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { MetricCard } from "@/components/admin/MetricCard";
 import { StatusBadge } from "@/components/admin/StatusBadge";
@@ -58,6 +43,17 @@ import {
 } from "@/features/admin/phase2d-repositories";
 import { PROJECT_STATUSES } from "@/features/admin/types";
 import { useAuth } from "@/features/auth/auth-context";
+
+const AdminDashboardCharts = lazy(() =>
+  import("@/components/admin/AdminDashboardCharts").then((module) => ({
+    default: module.AdminDashboardCharts,
+  })),
+);
+const AdminServiceDemandChart = lazy(() =>
+  import("@/components/admin/AdminDashboardCharts").then((module) => ({
+    default: module.AdminServiceDemandChart,
+  })),
+);
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -211,19 +207,6 @@ function DashboardPage() {
     [services, projects, leads],
   );
 
-  const PIE_COLORS = [
-    "#22C55E",
-    "#16A34A",
-    "#3B82F6",
-    "#8B5CF6",
-    "#F59E0B",
-    "#EF4444",
-    "#06B6D4",
-    "#EC4899",
-    "#84CC16",
-    "#A855F7",
-  ];
-
   const recentProjects = [...projects]
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 5);
@@ -376,108 +359,25 @@ function DashboardPage() {
         </div>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="min-w-0 overflow-hidden p-5 lg:col-span-2">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Monthly activity</h2>
-            <span className="text-xs text-muted-foreground">Last 6 months</span>
-          </div>
-          <div className="h-64 min-w-0 overflow-hidden">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={monthlyData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-                <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    borderColor: "hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="projects"
-                  stroke="#22C55E"
-                  strokeWidth={2}
-                  dot={{ r: 3 }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="leads"
-                  stroke="#3B82F6"
-                  strokeWidth={2}
-                  dot={{ r: 3 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </Card>
-
-        <Card className="min-w-0 overflow-hidden p-5">
-          <h2 className="mb-4 text-sm font-semibold">Projects by status</h2>
-          <p className="sr-only">
-            Project status counts:{" "}
-            {statusData.length
-              ? statusData.map((status) => `${status.name}: ${status.value}`).join(", ")
-              : "No projects yet"}
-          </p>
-          <div className="h-64 min-w-0 overflow-hidden" aria-hidden="true">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={statusData}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={80}
-                  innerRadius={40}
-                  rootTabIndex={-1}
-                >
-                  {statusData.map((_, i) => (
-                    <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    borderColor: "hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
-                />
-                <Legend wrapperStyle={{ fontSize: 11 }} />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-        </Card>
-      </div>
+      <Suspense
+        fallback={<DashboardChartsFallback monthlyData={monthlyData} statusData={statusData} />}
+      >
+        <AdminDashboardCharts monthlyData={monthlyData} statusData={statusData} />
+      </Suspense>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="min-w-0 overflow-hidden p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold">Service demand</h2>
           </div>
-          <div className="h-56 min-w-0 overflow-hidden">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={serviceDemand} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip
-                  contentStyle={{
-                    background: "hsl(var(--card))",
-                    borderColor: "hsl(var(--border))",
-                    borderRadius: 8,
-                    fontSize: 12,
-                  }}
-                />
-                <Bar dataKey="demand" fill="#22C55E" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <p className="sr-only">
+            Service demand: {serviceDemand.map((row) => `${row.name}: ${row.demand}`).join(", ")}
+          </p>
+          <Suspense
+            fallback={<ChartBlockFallback label="Loading service demand" heightClassName="h-56" />}
+          >
+            <AdminServiceDemandChart serviceDemand={serviceDemand} />
+          </Suspense>
         </Card>
 
         <Card className="min-w-0 p-5">
@@ -595,6 +495,59 @@ function MiniStat({
       <p className="mt-1 text-xl font-semibold">{value}</p>
       {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
     </div>
+  );
+}
+
+function DashboardChartsFallback({
+  monthlyData,
+  statusData,
+}: {
+  monthlyData: Array<{ month: string; projects: number; leads: number }>;
+  statusData: Array<{ name: string; value: number }>;
+}) {
+  return (
+    <div className="grid gap-4 lg:grid-cols-3">
+      <Card className="min-w-0 overflow-hidden p-5 lg:col-span-2">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-sm font-semibold">Monthly activity</h2>
+          <span className="text-xs text-muted-foreground">Last 6 months</span>
+        </div>
+        <p className="sr-only">
+          Monthly activity:{" "}
+          {monthlyData
+            .map((row) => `${row.month}: ${row.projects} projects, ${row.leads} leads`)
+            .join(", ")}
+        </p>
+        <ChartBlockFallback label="Loading monthly activity" heightClassName="h-64" />
+      </Card>
+
+      <Card className="min-w-0 overflow-hidden p-5">
+        <h2 className="mb-4 text-sm font-semibold">Projects by status</h2>
+        <p className="sr-only">
+          Project status counts:{" "}
+          {statusData.length
+            ? statusData.map((status) => `${status.name}: ${status.value}`).join(", ")
+            : "No projects yet"}
+        </p>
+        <ChartBlockFallback label="Loading project status chart" heightClassName="h-64" />
+      </Card>
+    </div>
+  );
+}
+
+function ChartBlockFallback({
+  label,
+  heightClassName,
+}: {
+  label: string;
+  heightClassName: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-label={label}
+      className={`min-w-0 animate-pulse rounded-md bg-muted ${heightClassName}`}
+    />
   );
 }
 

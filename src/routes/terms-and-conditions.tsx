@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { LegalShell } from "./privacy-policy";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms-and-conditions")({
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/terms-and-conditions",

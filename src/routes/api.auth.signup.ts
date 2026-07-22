@@ -19,6 +19,11 @@ export const Route = createFileRoute("/api/auth/signup")({
             max: env.authRateLimitMaxRequests,
           });
           const input = signupSchema.parse(await readJson(request));
+          assertRateLimit(`signup-email:${input.email}`, {
+            windowMs: env.authRateLimitWindowMinutes * 60 * 1000,
+            max: Math.max(3, Math.floor(env.authRateLimitMaxRequests / 2)),
+            message: "Too many signup attempts for this email. Please wait and try again.",
+          });
           const result = await signupLocal(request, input);
           return jsonSuccess(result, { status: 201 });
         }),

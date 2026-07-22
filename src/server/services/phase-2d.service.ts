@@ -9,7 +9,9 @@ import type {
 import {
   EMPLOYEE_PRESETS,
   normalizeEmployeePermissions,
+  permissionAllows,
   type EmployeePreset,
+  type PermissionModule,
 } from "@/lib/employee-permissions";
 import { ApiError } from "@/server/http/errors";
 import { AccountModel } from "@/server/models/Account";
@@ -65,6 +67,7 @@ import type {
   trustedBrandPatchSchema,
 } from "@/server/validation/phase-2d";
 import { WebsiteSettingsModel } from "@/server/models/WebsiteSettings";
+import type { AuthSessionContext } from "@/server/services/session.service";
 import type { z } from "zod";
 
 const { Types } = mongoose;
@@ -154,6 +157,13 @@ async function createNotification(input: {
   href: string;
   userId?: string;
   sensitive?: boolean;
+  recipientRole?: "admin" | "employee";
+  recipientUserId?: string;
+  recipientEmployeeAccessId?: string;
+  module?: PermissionModule;
+  entityType?: string;
+  entityId?: string;
+  expiresAt?: Date;
 }) {
   await AdminNotificationModel.create({
     type: input.type,
@@ -162,7 +172,70 @@ async function createNotification(input: {
     href: input.href,
     createdBy: input.userId,
     sensitive: input.sensitive,
+    recipientRole: input.recipientRole ?? "admin",
+    recipientUserId: objectId(input.recipientUserId),
+    recipientEmployeeAccessId: objectId(input.recipientEmployeeAccessId),
+    module: input.module,
+    entityType: input.entityType,
+    entityId: objectId(input.entityId),
+    expiresAt: input.expiresAt,
   }).catch(() => undefined);
+}
+
+function activeNotificationFilter() {
+  return {
+    $or: [{ expiresAt: { $exists: false } }, { expiresAt: { $gt: new Date() } }],
+  };
+}
+
+function permittedNotificationModules(session: AuthSessionContext): PermissionModule[] {
+  return (session.employeeAccess?.permissions ?? [])
+    .filter((permission) =>
+      permissionAllows(session.employeeAccess?.permissions, permission.module, "view"),
+    )
+    .map((permission) => permission.module);
+}
+
+function adminNotificationVisibilityFilter(session: AuthSessionContext): Record<string, unknown> {
+  if (session.user.role === "admin") {
+    return {
+      $and: [
+        activeNotificationFilter(),
+        {
+          $or: [
+            { recipientRole: "admin" },
+            { recipientRole: { $exists: false } },
+            { recipientUserId: session.user._id },
+          ],
+        },
+      ],
+    };
+  }
+
+  if (session.user.role === "employee" && session.employeeAccess?.active) {
+    const modules = permittedNotificationModules(session);
+    const directFilters: Record<string, unknown>[] = [
+      { recipientRole: "employee", recipientUserId: session.user._id },
+      { recipientRole: "employee", recipientEmployeeAccessId: session.employeeAccess._id },
+    ];
+    const moduleFilters: Record<string, unknown>[] = modules.length
+      ? [
+          {
+            recipientRole: "employee",
+            module: { $in: modules },
+            sensitive: { $ne: true },
+            recipientUserId: { $exists: false },
+            recipientEmployeeAccessId: { $exists: false },
+          },
+        ]
+      : [];
+
+    return {
+      $and: [activeNotificationFilter(), { $or: [...directFilters, ...moduleFilters] }],
+    };
+  }
+
+  return { _id: null };
 }
 
 function rejectSecretKeys(value: unknown, path: string[] = []) {
@@ -1780,23 +1853,34 @@ function defaultWebsiteSettings() {
 
 // Notifications and storage ------------------------------------------------
 
-export async function listAdminNotifications(options: Phase2DListOptions = {}) {
+export async function listAdminNotifications(
+  session: AuthSessionContext,
+  options: Phase2DListOptions = {},
+) {
   const { page, pageSize, skip } = paging(options);
   const filter: Record<string, unknown> = {
-    ...(options.status === "unread" ? { readAt: undefined } : {}),
-    ...(options.status === "read" ? { readAt: { $ne: undefined } } : {}),
+    $and: [
+      adminNotificationVisibilityFilter(session),
+      {
+        ...(options.status === "unread" ? { readAt: undefined } : {}),
+        ...(options.status === "read" ? { readAt: { $ne: undefined } } : {}),
+      },
+    ],
+  };
+  const unreadFilter = {
+    $and: [adminNotificationVisibilityFilter(session), { readAt: undefined }],
   };
   const [rows, total, unread] = await Promise.all([
     AdminNotificationModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(pageSize),
     AdminNotificationModel.countDocuments(filter),
-    AdminNotificationModel.countDocuments({ readAt: undefined }),
+    AdminNotificationModel.countDocuments(unreadFilter),
   ]);
   return { rows: rows.map(adminNotificationRecord), page, pageSize, total, unread };
 }
 
-export async function markNotificationRead(id: string) {
-  const doc = await AdminNotificationModel.findByIdAndUpdate(
-    id,
+export async function markNotificationRead(session: AuthSessionContext, id: string) {
+  const doc = await AdminNotificationModel.findOneAndUpdate(
+    { $and: [adminNotificationVisibilityFilter(session), { _id: id }] },
     { readAt: new Date() },
     { returnDocument: "after" },
   );
@@ -1804,13 +1888,18 @@ export async function markNotificationRead(id: string) {
   return adminNotificationRecord(doc);
 }
 
-export async function markAllNotificationsRead() {
-  await AdminNotificationModel.updateMany({ readAt: undefined }, { $set: { readAt: new Date() } });
+export async function markAllNotificationsRead(session: AuthSessionContext) {
+  await AdminNotificationModel.updateMany(
+    { $and: [adminNotificationVisibilityFilter(session), { readAt: undefined }] },
+    { $set: { readAt: new Date() } },
+  );
   return { ok: true };
 }
 
-export async function deleteNotification(id: string) {
-  await AdminNotificationModel.findByIdAndDelete(id);
+export async function deleteNotification(session: AuthSessionContext, id: string) {
+  await AdminNotificationModel.findOneAndDelete({
+    $and: [adminNotificationVisibilityFilter(session), { _id: id }],
+  });
 }
 
 export function storageHealth() {

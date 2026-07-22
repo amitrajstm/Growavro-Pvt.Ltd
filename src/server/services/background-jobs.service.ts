@@ -45,6 +45,8 @@ export async function runBackgroundJobs() {
       {
         $setOnInsert: {
           clientId: invoice.clientId,
+          recipientRole: "client",
+          module: "invoices",
           type: "invoice-due-soon",
           title: "Invoice due soon",
           body: invoice.invoiceNumber,
@@ -73,6 +75,8 @@ export async function runBackgroundJobs() {
       {
         $setOnInsert: {
           clientId: plan.clientId,
+          recipientRole: "client",
+          module: "maintenance",
           type: "maintenance-renewal-due",
           title: "Maintenance renewal due",
           body: plan.name,
@@ -101,6 +105,10 @@ export async function runBackgroundJobs() {
       },
       {
         $setOnInsert: {
+          recipientRole: "admin",
+          module: "leads",
+          entityType: "Lead",
+          entityId: lead._id,
           type: "lead.follow_up_due",
           title: "Lead follow-up due",
           body: lead.company ? `${lead.name} at ${lead.company}` : lead.name,

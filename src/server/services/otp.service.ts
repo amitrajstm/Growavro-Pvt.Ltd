@@ -11,6 +11,14 @@ export async function createOtp(input: {
   email: string;
   purpose: OtpPurpose;
   userId?: string;
+  pendingSignup?: {
+    name: string;
+    email: string;
+    passwordHash: string;
+    termsAcceptedAt: Date;
+    requestIpHash: string;
+    userAgentHash?: string;
+  };
 }): Promise<string> {
   const env = getServerEnv({ requireAuthSecrets: true });
   const emailNormalized = normalizeEmail(input.email);
@@ -22,6 +30,9 @@ export async function createOtp(input: {
     const cooldownMs = env.otpResendCooldownSeconds * 1000;
     if (latest.createdAt && Date.now() - latest.createdAt.getTime() < cooldownMs) {
       throw new ApiError(429, "RATE_LIMITED", "Please wait before requesting another code.");
+    }
+    if (latest.resendCount >= Math.max(3, env.otpMaxAttempts)) {
+      throw new ApiError(429, "RATE_LIMITED", "Too many verification codes requested.");
     }
   }
 
@@ -38,6 +49,7 @@ export async function createOtp(input: {
     otpHash: hmac(otp, input.purpose),
     expiresAt: new Date(Date.now() + env.otpExpiryMinutes * 60 * 1000),
     resendCount: latest ? latest.resendCount + 1 : 0,
+    pendingSignup: input.pendingSignup,
   });
 
   return otp;

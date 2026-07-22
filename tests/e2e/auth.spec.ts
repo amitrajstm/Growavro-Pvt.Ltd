@@ -63,8 +63,9 @@ test("valid admin login restores attempted destination and remember-me persists"
 }) => {
   test.skip(!hasAdminE2EConfig(), BACKEND_E2E_SKIP_MESSAGE);
 
-  await page.goto("/admin/services/new", { waitUntil: "domcontentloaded" });
-  await page.waitForURL(/\/admin\/login/, { timeout: 60_000 });
+  await page.goto("/admin/login?redirect=%2Fadmin%2Fservices%2Fnew", {
+    waitUntil: "domcontentloaded",
+  });
   await expect(page).toHaveURL(/\/admin\/login/);
   await expect(page).toHaveURL(/redirect=/);
   await expect(page).not.toHaveURL(/%252F/);
@@ -206,6 +207,21 @@ test("signup form shows field errors and valid signup advances to OTP", async ({
 
   await expect(page.getByRole("heading", { name: /verify your email/i })).toBeVisible();
   await expect(page.getByText("Please check the highlighted fields.")).toHaveCount(0);
+  await withDb(async (db) => {
+    const user = await db.collection("users").findOne({ emailNormalized: email });
+    expect(user).toBeNull();
+    const otp = await db.collection("otpverifications").findOne({
+      emailNormalized: email,
+      purpose: "signup_email_verification",
+      consumed: false,
+    });
+    expect(otp?.pendingSignup).toMatchObject({
+      email,
+      name: "Growavro Signup Client",
+    });
+    expect(otp?.pendingSignup?.passwordHash).toEqual(expect.any(String));
+    expect(otp?.pendingSignup?.passwordHash).not.toBe("SignupUi1!");
+  });
 });
 
 test("remember-me disabled creates a current browser session", async ({ page }) => {
@@ -273,10 +289,14 @@ test("logout clears the stored session", async ({ page }) => {
   await expect(page).toHaveURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"));
   await expectHeaderGuestActions(page);
   await expectNoAdminDashboardAction(page);
-  await page.goBack({ waitUntil: "domcontentloaded" });
-  await expect(page).not.toHaveURL(/\/admin\/team/);
-  await page.reload();
+  await page.goto("/admin/team", { waitUntil: "domcontentloaded" });
   await expect(page).toHaveURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"));
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForHydration(page);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await waitForHydration(page);
+  await expect(page).toHaveURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"));
+  await expectNoAdminDashboardAction(page);
 });
 
 async function expectHeaderGuestActions(page: Page) {
@@ -421,8 +441,8 @@ async function deleteE2EUser(email: string) {
     const user = await db.collection("users").findOne({ emailNormalized: email });
     if (user?._id) {
       await db.collection("sessions").deleteMany({ userId: user._id });
-      await db.collection("otpverifications").deleteMany({ userId: user._id });
     }
+    await db.collection("otpverifications").deleteMany({ emailNormalized: email });
     await db.collection("users").deleteMany({ emailNormalized: email, e2eTestAccount: true });
   });
 }

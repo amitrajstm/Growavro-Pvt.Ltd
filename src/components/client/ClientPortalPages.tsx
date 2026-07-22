@@ -42,6 +42,8 @@ declare global {
   }
 }
 
+let razorpayCheckoutPromise: Promise<void> | null = null;
+
 function formatDate(value?: string) {
   if (!value) return "Not set";
   return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(value));
@@ -728,14 +730,34 @@ export function ClientInvoicesPage() {
 
 async function loadRazorpayCheckout() {
   if (window.Razorpay) return;
-  await new Promise<void>((resolve, reject) => {
+  if (razorpayCheckoutPromise) return razorpayCheckoutPromise;
+  razorpayCheckoutPromise = new Promise<void>((resolve, reject) => {
+    const existingScript = document.getElementById(
+      "razorpay-checkout-js",
+    ) as HTMLScriptElement | null;
+    if (existingScript) {
+      existingScript.addEventListener("load", () => resolve(), { once: true });
+      existingScript.addEventListener(
+        "error",
+        () => reject(new Error("Unable to load checkout.")),
+        {
+          once: true,
+        },
+      );
+      return;
+    }
     const script = document.createElement("script");
+    script.id = "razorpay-checkout-js";
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
     script.async = true;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Unable to load checkout."));
+    script.onerror = () => {
+      razorpayCheckoutPromise = null;
+      reject(new Error("Unable to load checkout."));
+    };
     document.body.appendChild(script);
   });
+  return razorpayCheckoutPromise;
 }
 
 export function ClientInvoiceDetailPage({ invoiceId }: { invoiceId: string }) {

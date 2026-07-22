@@ -7,10 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { RelatedContent } from "@/components/shared/RelatedContent";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, notFoundHead, breadcrumbSchema, caseStudySchema } from "@/lib/seo";
 import { getProjectDetailData } from "@/features/public/public-content";
 
 export const Route = createFileRoute("/projects/$slug")({
+  headers: publicPageHeaders,
   loader: async ({ params }) => {
     const data = await getProjectDetailData({ data: { slug: params.slug } });
     if (!data) throw notFound();

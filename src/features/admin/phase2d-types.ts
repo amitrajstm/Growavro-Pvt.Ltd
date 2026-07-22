@@ -1,4 +1,8 @@
-import type { EmployeeDepartment, EmployeePermission } from "@/lib/employee-permissions";
+import type {
+  EmployeeDepartment,
+  EmployeePermission,
+  PermissionModule,
+} from "@/lib/employee-permissions";
 
 export type SubscriberStatus = "pending" | "active" | "unsubscribed" | "bounced" | "complained";
 
@@ -301,12 +305,19 @@ export interface TrustedBrandRecord {
 
 export interface AdminNotificationRecord {
   id: string;
+  recipientRole?: "admin" | "employee" | "client" | "user";
+  recipientUserId?: string;
+  recipientEmployeeAccessId?: string;
+  module?: PermissionModule;
+  entityType?: string;
+  entityId?: string;
   type: string;
   title: string;
   body?: string;
   href: string;
   sensitive: boolean;
   readAt?: string;
+  expiresAt?: string;
   createdAt: string;
 }
 

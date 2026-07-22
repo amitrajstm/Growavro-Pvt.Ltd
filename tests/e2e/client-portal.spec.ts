@@ -73,7 +73,9 @@ test("client portal routes and APIs enforce ownership and hide private fields", 
     await expectApiError(unauthenticated, 401);
 
     await page.goto("/client/projects", { waitUntil: "domcontentloaded" });
-    await page.waitForURL(/\/client\/login/, { timeout: 60_000 });
+    await page.waitForURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"), {
+      timeout: 60_000,
+    });
 
     await loginViaApi(page, fixture.clientEmail, fixture.password, "client");
     await page.goto("/client", { waitUntil: "domcontentloaded" });
@@ -178,10 +180,11 @@ test("client portal routes and APIs enforce ownership and hide private fields", 
       404,
     );
 
-    const notifications = await expectSuccess<ClientListResult<{ id: string; readAt?: string }>>(
-      await page.request.get("/api/client/notifications?status=unread"),
-    );
+    const notifications = await expectSuccess<
+      ClientListResult<{ id: string; title: string; readAt?: string }>
+    >(await page.request.get("/api/client/notifications?status=unread"));
     expect(notifications.unread).toBe(1);
+    expect(notifications.rows.map((row) => row.title)).toEqual([`Invoice issued ${fixture.tag}`]);
     const readNotification = await expectSuccess<{ readAt?: string }>(
       await mutateWithCsrf(page, "PATCH", `/api/client/notifications/${fixture.ids.notification}`),
     );
@@ -878,21 +881,62 @@ async function seedClientPortalFixture(label: string): Promise<SeededFixture> {
       updatedAt: now,
     });
 
-    await db.collection("clientnotifications").insertOne({
-      _id: ids.notification,
-      clientId: ids.client,
-      userId: ids.user,
-      type: "invoice-issued",
-      title: `Invoice issued ${tag}`,
-      body: invoiceNumber,
-      href: `/client/invoices/${ids.invoice}`,
-      entityType: "Invoice",
-      entityId: ids.invoice,
-      emailStatus: "queued",
-      e2eTestId: tag,
-      createdAt: now,
-      updatedAt: now,
-    });
+    await db.collection("clientnotifications").insertMany([
+      {
+        _id: ids.notification,
+        clientId: ids.client,
+        userId: ids.user,
+        recipientUserId: ids.user,
+        recipientRole: "client",
+        module: "invoices",
+        type: "invoice-issued",
+        title: `Invoice issued ${tag}`,
+        body: invoiceNumber,
+        href: `/client/invoices/${ids.invoice}`,
+        entityType: "Invoice",
+        entityId: ids.invoice,
+        emailStatus: "queued",
+        e2eTestId: tag,
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        _id: new mongoose.Types.ObjectId(),
+        clientId: ids.client,
+        userId: ids.otherUser,
+        recipientUserId: ids.otherUser,
+        recipientRole: "client",
+        module: "support",
+        type: "support-ticket-reply",
+        title: `Wrong user notification ${tag}`,
+        body: `WRONG-USER-${tag}`,
+        href: "/client/support",
+        entityType: "SupportTicket",
+        entityId: new mongoose.Types.ObjectId(),
+        emailStatus: "queued",
+        e2eTestId: tag,
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        _id: new mongoose.Types.ObjectId(),
+        clientId: ids.otherClient,
+        userId: ids.otherUser,
+        recipientUserId: ids.otherUser,
+        recipientRole: "client",
+        module: "payments",
+        type: "payment-received",
+        title: `Other client notification ${tag}`,
+        body: `OTHER-CLIENT-${tag}`,
+        href: "/client/payments",
+        entityType: "Payment",
+        entityId: new mongoose.Types.ObjectId(),
+        emailStatus: "queued",
+        e2eTestId: tag,
+        createdAt: now,
+        updatedAt: now,
+      },
+    ]);
   });
 
   return {

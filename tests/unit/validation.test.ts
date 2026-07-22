@@ -370,7 +370,7 @@ function testClientPortalSchemas() {
       invoiceId: "507f1f77bcf86cd799439011",
       razorpayOrderId: "order_test",
       razorpayPaymentId: "pay_test",
-      razorpaySignature: "signature",
+      razorpaySignature: "a".repeat(64),
     }).invoiceId,
     "507f1f77bcf86cd799439011",
   );
@@ -379,7 +379,7 @@ function testClientPortalSchemas() {
       invoiceId: "not-an-id",
       razorpayOrderId: "order_test",
       razorpayPaymentId: "pay_test",
-      razorpaySignature: "signature",
+      razorpaySignature: "a".repeat(64),
     }),
   );
 

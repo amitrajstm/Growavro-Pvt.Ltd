@@ -40,6 +40,7 @@ export function BrandLogo({
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
       loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       className={cn("block h-full w-full object-contain", imageClassName)}
     />

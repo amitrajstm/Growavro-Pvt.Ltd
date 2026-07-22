@@ -7,11 +7,13 @@ import { ProjectCard, type PublicProjectCard } from "@/components/shared/Project
 import { CTASection } from "@/components/shared/CTASection";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, breadcrumbSchema } from "@/lib/seo";
 import { getProjectsIndexData } from "@/features/public/public-content";
 
 export const Route = createFileRoute("/projects/")({
   loader: () => getProjectsIndexData(),
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/projects",

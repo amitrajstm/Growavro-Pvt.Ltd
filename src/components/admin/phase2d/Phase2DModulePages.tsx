@@ -1,21 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Copy, Download, Mail, Plus, Printer, Search, Send, Trash2 } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Legend,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -100,6 +85,7 @@ import {
 } from "@/features/admin/phase2d-repositories";
 import type {
   AdminUserRecord,
+  AnalyticsSummaryRecord,
   CampaignStatus,
   EmployeeAccessRecord,
   InvoiceLineItemRecord,
@@ -135,7 +121,11 @@ import {
   SUBSCRIBER_STATUS_LABELS,
 } from "@/features/admin/phase2d-types";
 
-const PIE_COLORS = ["#22C55E", "#3B82F6", "#F59E0B", "#8B5CF6", "#EF4444", "#06B6D4"];
+const Phase2DAnalyticsCharts = lazy(() =>
+  import("./Phase2DAnalyticsCharts").then((module) => ({
+    default: module.Phase2DAnalyticsCharts,
+  })),
+);
 
 function fieldId(label: string) {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -1878,8 +1868,11 @@ function TrustedBrandForm({ brand }: { brand?: TrustedBrandRecord }) {
               <img
                 src={previewUrl}
                 alt={form.altText || form.name}
+                width={selectedLogo?.width ?? 192}
+                height={selectedLogo?.height ?? 48}
                 className="h-12 max-w-48 object-contain grayscale"
                 loading="lazy"
+                decoding="async"
               />
               {form.logoMedia?.mediaId && (
                 <div className="mt-3 space-y-1 text-xs text-muted-foreground">
@@ -1927,7 +1920,10 @@ function TrustedBrandPreview({ brands }: { brands: TrustedBrandRecord[] }) {
             key={brand.id}
             src={brand.logoUrl!}
             alt={brand.altText}
+            width={brand.logoMedia?.width ?? 144}
+            height={brand.logoMedia?.height ?? 40}
             loading="lazy"
+            decoding="async"
             className="h-10 max-w-36 shrink-0 object-contain grayscale"
           />
         ))}
@@ -2942,87 +2938,54 @@ export function AnalyticsPage() {
           <AnalyticsMetricCard label="Active clients" value={data.customers.activeClients} />
           <AnalyticsMetricCard label="Subscribers" value={data.customers.newsletterSubscribers} />
         </div>
-        <div className="grid gap-4 lg:grid-cols-2">
-          <AnalyticsChartCard
-            title="Revenue by month"
-            summary={
-              data.series.revenueByMonth.map((row) => `${row.month}: ${row.paid}`).join(", ") ||
-              "No revenue"
-            }
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data.series.revenueByMonth}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="month" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey="paid" stroke="#22C55E" />
-                <Line type="monotone" dataKey="recorded" stroke="#3B82F6" />
-              </LineChart>
-            </ResponsiveContainer>
-          </AnalyticsChartCard>
-          <AnalyticsChartCard
-            title="Leads by status"
-            summary={
-              data.series.leadsByStatus.map((row) => `${row.name}: ${row.value}`).join(", ") ||
-              "No leads"
-            }
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={data.series.leadsByStatus}
-                  dataKey="value"
-                  nameKey="name"
-                  outerRadius={90}
-                >
-                  {data.series.leadsByStatus.map((_, index) => (
-                    <Cell key={index} fill={PIE_COLORS[index % PIE_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          </AnalyticsChartCard>
-          <AnalyticsChartCard
-            title="Projects by status"
-            summary={
-              data.series.projectsByStatus.map((row) => `${row.name}: ${row.value}`).join(", ") ||
-              "No projects"
-            }
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.series.projectsByStatus}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="value" fill="#22C55E" />
-              </BarChart>
-            </ResponsiveContainer>
-          </AnalyticsChartCard>
-          <AnalyticsChartCard
-            title="Revenue by client"
-            summary={
-              data.series.revenueByClient.map((row) => `${row.name}: ${row.value}`).join(", ") ||
-              "No revenue by client"
-            }
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data.series.revenueByClient}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="value" fill="#3B82F6" />
-              </BarChart>
-            </ResponsiveContainer>
-          </AnalyticsChartCard>
-        </div>
+        <Suspense fallback={<AnalyticsChartsFallback data={data} />}>
+          <Phase2DAnalyticsCharts data={data} />
+        </Suspense>
       </div>
     </AdminModuleErrorBoundary>
+  );
+}
+
+function AnalyticsChartsFallback({ data }: { data: AnalyticsSummaryRecord }) {
+  const rows = [
+    {
+      title: "Revenue by month",
+      summary:
+        data.series.revenueByMonth.map((row) => `${row.month}: ${row.paid}`).join(", ") ||
+        "No revenue",
+    },
+    {
+      title: "Leads by status",
+      summary:
+        data.series.leadsByStatus.map((row) => `${row.name}: ${row.value}`).join(", ") ||
+        "No leads",
+    },
+    {
+      title: "Projects by status",
+      summary:
+        data.series.projectsByStatus.map((row) => `${row.name}: ${row.value}`).join(", ") ||
+        "No projects",
+    },
+    {
+      title: "Revenue by client",
+      summary:
+        data.series.revenueByClient.map((row) => `${row.name}: ${row.value}`).join(", ") ||
+        "No revenue by client",
+    },
+  ];
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      {rows.map((row) => (
+        <AnalyticsChartCard key={row.title} title={row.title} summary={row.summary}>
+          <div
+            role="status"
+            aria-label={`Loading ${row.title}`}
+            className="h-full animate-pulse rounded-md bg-muted"
+          />
+        </AnalyticsChartCard>
+      ))}
+    </div>
   );
 }
 

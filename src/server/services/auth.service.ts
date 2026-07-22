@@ -11,7 +11,8 @@ import {
 } from "./email.service";
 import { createOtp, verifyOtp } from "./otp.service";
 import { hashPassword, verifyPassword } from "./password.service";
-import { normalizeEmail } from "@/server/utils/crypto";
+import { getClientIp } from "@/server/security/rate-limit";
+import { hmac, normalizeEmail } from "@/server/utils/crypto";
 import type { SafeAuthUser } from "@/server/serializers/auth";
 
 const GENERIC_LOGIN_ERROR = "Invalid email or password.";
@@ -23,41 +24,36 @@ export async function signupLocal(
   await connectMongo();
   const emailNormalized = normalizeEmail(input.email);
   const passwordHash = await hashPassword(input.password);
-  let user = await UserModel.findOne({ emailNormalized }).select("+passwordHash");
+  const user = await UserModel.findOne({ emailNormalized }).select("+passwordHash");
 
   if (user && user.status === "active" && user.emailVerified) {
     throw new ApiError(409, "CONFLICT", "An account with this email already exists.", {
       email: ["An account with this email already exists."],
     });
   }
-
-  if (!user) {
-    user = await UserModel.create({
-      name: input.name.trim(),
-      email: input.email.trim(),
-      emailNormalized,
-      passwordHash,
-      role: "client",
-      authProviders: ["local"],
-      emailVerified: false,
-      status: "pending",
+  if (user && user.role !== "client") {
+    throw new ApiError(409, "CONFLICT", "This email cannot be used for client signup.", {
+      email: ["This email cannot be used for client signup."],
     });
-  } else {
-    user.name = input.name.trim();
-    user.email = input.email.trim();
-    user.passwordHash = passwordHash;
-    user.authProviders = Array.from(new Set([...user.authProviders, "local"]));
-    user.status = "pending";
-    await user.save();
   }
 
+  const email = input.email.trim();
+  const name = input.name.trim();
   const otp = await createOtp({
-    email: input.email,
-    userId: user._id.toString(),
+    email,
+    userId: user?._id.toString(),
     purpose: "signup_email_verification",
+    pendingSignup: {
+      name,
+      email,
+      passwordHash,
+      termsAcceptedAt: new Date(),
+      requestIpHash: hmac(getClientIp(request), "signup-request-ip"),
+      userAgentHash: hmac(request.headers.get("user-agent") ?? "unknown", "signup-user-agent"),
+    },
   });
-  await sendSignupOtpEmail(user.email, user.name, otp);
-  return { email: user.email, message: "Verification code sent." };
+  await sendSignupOtpEmail(email, name, otp);
+  return { email, message: "Verification code sent." };
 }
 
 export async function verifySignupEmail(
@@ -66,17 +62,53 @@ export async function verifySignupEmail(
 ): Promise<{ user: SafeAuthUser; cookie: string }> {
   await connectMongo();
   const emailNormalized = normalizeEmail(input.email);
-  await verifyOtp({
+  const otpRecord = await verifyOtp({
     email: input.email,
     otp: input.otp,
     purpose: "signup_email_verification",
   });
-  const user = await UserModel.findOne({ emailNormalized });
-  if (!user) throw new ApiError(400, "BAD_REQUEST", "Invalid or expired verification code.");
-  user.emailVerified = true;
-  user.status = "active";
-  await user.save();
-  return createSessionCookie(request, user, input.remember);
+  const pendingSignup = otpRecord.pendingSignup;
+  const user = await UserModel.findOne({ emailNormalized }).select("+passwordHash");
+
+  if (!pendingSignup?.name || !pendingSignup.email || !pendingSignup.passwordHash) {
+    if (!user) throw new ApiError(400, "BAD_REQUEST", "Invalid or expired verification code.");
+    user.emailVerified = true;
+    user.status = "active";
+    await user.save();
+    return createSessionCookie(request, user, input.remember);
+  }
+
+  if (user && user.status === "active" && user.emailVerified) {
+    throw new ApiError(409, "CONFLICT", "An account with this email already exists.");
+  }
+  if (user && user.role !== "client") {
+    throw new ApiError(409, "CONFLICT", "This email cannot be used for client signup.");
+  }
+
+  const verifiedUser =
+    user ??
+    (await UserModel.create({
+      name: pendingSignup.name,
+      email: pendingSignup.email,
+      emailNormalized,
+      passwordHash: pendingSignup.passwordHash,
+      role: "client",
+      authProviders: ["local"],
+      emailVerified: true,
+      status: "active",
+    }));
+
+  verifiedUser.name = pendingSignup.name;
+  verifiedUser.email = pendingSignup.email;
+  verifiedUser.emailNormalized = emailNormalized;
+  verifiedUser.passwordHash = pendingSignup.passwordHash;
+  verifiedUser.authProviders = Array.from(new Set([...verifiedUser.authProviders, "local"]));
+  verifiedUser.emailVerified = true;
+  verifiedUser.status = "active";
+  verifiedUser.lastLoginAt = new Date();
+  await verifiedUser.save();
+
+  return createSessionCookie(request, verifiedUser, input.remember);
 }
 
 export async function loginLocal(

@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { publicPageHeaders } from "@/lib/http-cache";
 
 /**
  * Layout route for /services. Renders <Outlet /> so nested routes
@@ -6,5 +7,6 @@ import { createFileRoute, Outlet } from "@tanstack/react-router";
  * detail pages) can each own their canonical + JSON-LD without duplicates.
  */
 export const Route = createFileRoute("/services")({
+  headers: publicPageHeaders,
   component: () => <Outlet />,
 });

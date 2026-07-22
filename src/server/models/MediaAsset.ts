@@ -33,6 +33,7 @@ const mediaAssetSchema = new Schema(
 );
 
 mediaAssetSchema.index({ createdAt: -1 });
+mediaAssetSchema.index({ category: 1, createdAt: -1 });
 mediaAssetSchema.index({
   fileName: "text",
   originalName: "text",

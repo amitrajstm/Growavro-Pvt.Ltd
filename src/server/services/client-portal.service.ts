@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import mongoose from "mongoose";
+import mongoose, { type QueryFilter } from "mongoose";
 
 import type {
   ClientProfileRecord,
@@ -8,18 +8,20 @@ import type {
   ClientSecurityRecord,
 } from "@/features/client/types";
 import { getServerEnv, isRazorpayEnvAvailable } from "@/server/config/env";
+import type { PermissionModule } from "@/lib/employee-permissions";
 import { ApiError } from "@/server/http/errors";
 import { AccountModel } from "@/server/models/Account";
 import { AdminNotificationModel } from "@/server/models/AdminNotification";
 import {
   CLIENT_NOTIFICATION_TYPES,
+  type ClientNotificationDocument,
   ClientNotificationModel,
 } from "@/server/models/ClientNotification";
 import { ClientModel } from "@/server/models/Client";
 import { DeliveryModel, type DeliveryDocument } from "@/server/models/Delivery";
 import { InvoiceModel, type InvoiceDocument } from "@/server/models/Invoice";
 import { MaintenancePlanModel } from "@/server/models/MaintenancePlan";
-import { PaymentModel } from "@/server/models/Payment";
+import { PaymentModel, type PaymentDocument } from "@/server/models/Payment";
 import { PaymentWebhookEventModel } from "@/server/models/PaymentWebhookEvent";
 import { ProjectModel, type ProjectDocument } from "@/server/models/Project";
 import { SessionModel } from "@/server/models/Session";
@@ -50,6 +52,13 @@ type PageOptions = {
 
 type ClientContext = ClientSessionContext;
 type ClientNotificationType = (typeof CLIENT_NOTIFICATION_TYPES)[number];
+type RazorpayPaymentEntity = {
+  id?: string;
+  order_id?: string;
+  amount?: number;
+  currency?: string;
+  status?: string;
+};
 
 function hasLinkedClient(
   ctx: ClientContext,
@@ -111,6 +120,10 @@ async function createAdminNotification(input: {
   body?: string;
   href: string;
   userId?: string;
+  module?: PermissionModule;
+  entityType?: string;
+  entityId?: string;
+  sensitive?: boolean;
 }) {
   await AdminNotificationModel.create({
     type: input.type,
@@ -118,6 +131,11 @@ async function createAdminNotification(input: {
     body: input.body,
     href: input.href,
     createdBy: input.userId,
+    recipientRole: "admin",
+    module: input.module,
+    entityType: input.entityType,
+    entityId: input.entityId ? oid(input.entityId) : undefined,
+    sensitive: input.sensitive,
   }).catch(() => undefined);
 }
 
@@ -130,6 +148,7 @@ export async function createClientNotification(
     href: string;
     entityType?: string;
     entityId?: string;
+    module?: "projects" | "deliveries" | "invoices" | "payments" | "maintenance" | "support";
     emailStatus?: "not-required" | "queued" | "sent" | "failed" | "skipped";
   },
 ) {
@@ -137,6 +156,9 @@ export async function createClientNotification(
   return ClientNotificationModel.create({
     clientId: ctx.client._id,
     userId: ctx.user._id,
+    recipientUserId: ctx.user._id,
+    recipientRole: "client",
+    module: input.module,
     type: input.type,
     title: input.title,
     body: input.body,
@@ -145,6 +167,40 @@ export async function createClientNotification(
     entityId: input.entityId ? oid(input.entityId) : undefined,
     emailStatus: input.emailStatus ?? "not-required",
   });
+}
+
+function activeClientNotificationFilter() {
+  return {
+    $or: [{ expiresAt: { $exists: false } }, { expiresAt: { $gt: new Date() } }],
+  };
+}
+
+function clientNotificationVisibilityFilter(
+  ctx: ClientContext & { client: NonNullable<ClientContext["client"]> },
+): Record<string, unknown> {
+  return {
+    $and: [
+      activeClientNotificationFilter(),
+      { clientId: ctx.client._id },
+      {
+        $or: [
+          { recipientRole: "client" },
+          { recipientRole: "user" },
+          { recipientRole: { $exists: false } },
+        ],
+      },
+      {
+        $or: [
+          { recipientUserId: ctx.user._id },
+          { userId: ctx.user._id },
+          {
+            recipientUserId: { $exists: false },
+            userId: { $exists: false },
+          },
+        ],
+      },
+    ],
+  };
 }
 
 async function resolveClientProjectIds(ctx: ClientContext): Promise<string[]> {
@@ -268,7 +324,9 @@ export async function getClientDashboard(ctx: ClientContext): Promise<ClientPort
       clientId: ctx.client._id,
       status: { $in: ["open", "in-progress", "waiting-for-client"] },
     }),
-    ClientNotificationModel.countDocuments({ clientId: ctx.client._id, readAt: undefined }),
+    ClientNotificationModel.countDocuments({
+      $and: [clientNotificationVisibilityFilter(ctx), { readAt: undefined }],
+    } as QueryFilter<ClientNotificationDocument>),
   ]);
 
   const activeProjects = projects.filter(
@@ -667,6 +725,92 @@ export async function listClientPayments(ctx: ClientContext, options: PageOption
   };
 }
 
+function roundMoney(value: number) {
+  return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+function invoiceStatusFromPaymentAmounts(invoice: InvoiceDocument) {
+  if (invoice.status === "cancelled" || invoice.status === "draft") return invoice.status;
+  if (invoice.amountDue <= 0) return "paid";
+  if (invoice.amountPaid > 0) return "partially-paid";
+  if (invoice.dueDate < new Date()) return "overdue";
+  return invoice.status;
+}
+
+function expectedProviderAmount(amount: number): number {
+  return Math.round(amount * 100);
+}
+
+function assertRazorpayPaymentMatchesRecord(
+  payment: PaymentDocument | null,
+  entity: RazorpayPaymentEntity | undefined,
+) {
+  if (!payment || !entity) return;
+  if (entity.amount !== undefined && entity.amount !== expectedProviderAmount(payment.amount)) {
+    throw new ApiError(400, "BAD_REQUEST", "Webhook payment amount does not match the order.");
+  }
+  if (entity.currency && entity.currency.toUpperCase() !== payment.currency.toUpperCase()) {
+    throw new ApiError(400, "BAD_REQUEST", "Webhook payment currency does not match the order.");
+  }
+}
+
+async function syncClientInvoicePayments(
+  invoiceId: string,
+  clientId: string | mongoose.Types.ObjectId,
+) {
+  const invoice = await InvoiceModel.findOne({ _id: invoiceId, clientId });
+  if (!invoice) return null;
+  const payments = await PaymentModel.find({
+    invoiceId,
+    clientId,
+    status: { $in: ["paid", "partially-refunded", "refunded"] },
+  });
+  const amountPaid = roundMoney(
+    payments.reduce(
+      (sum, payment) => sum + Math.max(0, payment.amount - (payment.refundedAmount ?? 0)),
+      0,
+    ),
+  );
+  invoice.amountPaid = Math.min(invoice.total, amountPaid);
+  invoice.amountDue = roundMoney(Math.max(0, invoice.total - invoice.amountPaid));
+  invoice.status = invoiceStatusFromPaymentAmounts(invoice) as InvoiceDocument["status"];
+  if (invoice.status === "paid" && !invoice.paidAt) invoice.paidAt = new Date();
+  await saveDocument(invoice);
+  return invoice;
+}
+
+async function queueClientPaymentNotification(input: {
+  payment: PaymentDocument;
+  invoice: InvoiceDocument | null;
+  type: "payment-received" | "payment-failed";
+}) {
+  const href = input.invoice?._id ? `/client/invoices/${input.invoice._id}` : "/client/payments";
+  await ClientNotificationModel.updateOne(
+    {
+      clientId: input.payment.clientId,
+      type: input.type,
+      entityId: input.payment._id,
+    },
+    {
+      $setOnInsert: {
+        clientId: input.payment.clientId,
+        userId: input.payment.recordedBy,
+        recipientUserId: input.payment.recordedBy,
+        recipientRole: "client",
+        module: "payments",
+        type: input.type,
+        title: input.type === "payment-received" ? "Payment received" : "Payment failed",
+        body: input.invoice?.invoiceNumber ?? `${input.payment.currency} ${input.payment.amount}`,
+        href,
+        entityType: "Payment",
+        entityId: input.payment._id,
+        emailStatus: "queued",
+      },
+    },
+    { upsert: true },
+  );
+}
+
 export async function createRazorpayOrder(ctx: ClientContext, invoiceId: string) {
   requireLinkedClient(ctx);
   const env = getServerEnv();
@@ -678,6 +822,26 @@ export async function createRazorpayOrder(ctx: ClientContext, invoiceId: string)
     throw new ApiError(409, "CONFLICT", "This invoice is not payable.");
   }
   const amountPaise = Math.round(invoice.amountDue * 100);
+  const reusableOrder = await PaymentModel.findOne({
+    clientId: ctx.client._id,
+    invoiceId: invoice._id,
+    provider: "razorpay",
+    providerOrderId: { $exists: true },
+    status: { $in: ["pending", "processing"] },
+    createdAt: { $gte: new Date(Date.now() - 30 * 60 * 1000) },
+  }).sort({ createdAt: -1 });
+
+  if (reusableOrder?.providerOrderId) {
+    return {
+      orderId: reusableOrder.providerOrderId,
+      amount: expectedProviderAmount(reusableOrder.amount),
+      currency: reusableOrder.currency,
+      keyId: env.razorpayKeyId,
+      invoiceId: invoice._id.toString(),
+      paymentId: reusableOrder._id.toString(),
+    };
+  }
+
   const receipt = `${invoice.invoiceNumber}`.slice(0, 40);
   const response = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
@@ -693,11 +857,15 @@ export async function createRazorpayOrder(ctx: ClientContext, invoiceId: string)
       receipt,
       notes: { invoiceId: invoice._id.toString(), clientId: ctx.client._id.toString() },
     }),
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) {
     throw new ApiError(503, "SERVICE_UNAVAILABLE", "Unable to create payment order.");
   }
   const order = (await response.json()) as { id: string; amount: number; currency: string };
+  if (!order.id || order.amount !== amountPaise || order.currency !== invoice.currency) {
+    throw new ApiError(503, "SERVICE_UNAVAILABLE", "Payment provider returned an invalid order.");
+  }
   const payment = await PaymentModel.findOneAndUpdate(
     { provider: "razorpay", providerOrderId: order.id },
     {
@@ -785,23 +953,32 @@ export async function handleRazorpayWebhook(request: Request) {
     throw new ApiError(503, "SERVICE_UNAVAILABLE", "Razorpay webhook is not configured.");
   }
   const rawBody = await request.text();
+  if (rawBody.length > 128 * 1024) {
+    throw new ApiError(413, "BAD_REQUEST", "Webhook payload is too large.");
+  }
   const signature = request.headers.get("x-razorpay-signature") ?? "";
   const expected = razorpaySignature(rawBody, env.razorpayWebhookSecret);
   if (!signature || !safeEqual(expected, signature)) {
     throw new ApiError(403, "FORBIDDEN", "Invalid webhook signature.");
   }
 
-  const payload = JSON.parse(rawBody) as {
+  let payload: {
     event?: string;
     created_at?: number;
     payload?: {
-      payment?: { entity?: { id?: string; order_id?: string; amount?: number; currency?: string } };
+      payment?: { entity?: RazorpayPaymentEntity };
       order?: { entity?: { id?: string } };
     };
   };
+  try {
+    payload = JSON.parse(rawBody) as typeof payload;
+  } catch {
+    throw new ApiError(400, "BAD_REQUEST", "Webhook payload is not valid JSON.");
+  }
   const eventType = payload.event ?? "unknown";
-  const orderId = payload.payload?.payment?.entity?.order_id ?? payload.payload?.order?.entity?.id;
-  const paymentId = payload.payload?.payment?.entity?.id;
+  const paymentEntity = payload.payload?.payment?.entity;
+  const orderId = paymentEntity?.order_id ?? payload.payload?.order?.entity?.id;
+  const paymentId = paymentEntity?.id;
   const eventId = `${eventType}:${paymentId ?? orderId ?? payload.created_at ?? sha256(rawBody)}`;
 
   let webhookEvent;
@@ -825,6 +1002,7 @@ export async function handleRazorpayWebhook(request: Request) {
     if (!orderId) throw new ApiError(400, "BAD_REQUEST", "Webhook does not include an order id.");
     const payment = await PaymentModel.findOne({ provider: "razorpay", providerOrderId: orderId });
     if (!payment) throw new ApiError(404, "NOT_FOUND", "Payment order not found.");
+    assertRazorpayPaymentMatchesRecord(payment, paymentEntity);
     const invoice = payment.invoiceId
       ? await InvoiceModel.findOne({ _id: payment.invoiceId, clientId: payment.clientId })
       : null;
@@ -836,13 +1014,25 @@ export async function handleRazorpayWebhook(request: Request) {
         if (eventType !== "payment.authorized") payment.paidAt = new Date();
         await saveDocument(payment);
       }
-      if (invoice && eventType !== "payment.authorized" && invoice.status !== "paid") {
-        const nextPaid = Math.min(invoice.total, Math.max(invoice.amountPaid, payment.amount));
-        invoice.amountPaid = nextPaid;
-        invoice.amountDue = Math.max(0, invoice.total - nextPaid);
-        invoice.status = invoice.amountDue <= 0 ? "paid" : "partially-paid";
-        if (invoice.status === "paid") invoice.paidAt = new Date();
-        await saveDocument(invoice);
+      if (invoice && payment.clientId && eventType !== "payment.authorized") {
+        const syncedInvoice = await syncClientInvoicePayments(
+          invoice._id.toString(),
+          payment.clientId,
+        );
+        await queueClientPaymentNotification({
+          payment,
+          invoice: syncedInvoice ?? invoice,
+          type: "payment-received",
+        });
+        await createAdminNotification({
+          type: "payment.razorpay_captured",
+          title: "Razorpay payment captured",
+          body: invoice.invoiceNumber,
+          href: `/admin/payments/${payment._id}`,
+          module: "payments",
+          entityType: "Payment",
+          entityId: payment._id.toString(),
+        });
       }
     }
 
@@ -850,6 +1040,20 @@ export async function handleRazorpayWebhook(request: Request) {
       payment.status = "failed";
       payment.failedAt = new Date();
       await saveDocument(payment);
+      await queueClientPaymentNotification({
+        payment,
+        invoice,
+        type: "payment-failed",
+      });
+      await createAdminNotification({
+        type: "payment.razorpay_failed",
+        title: "Razorpay payment failed",
+        body: invoice?.invoiceNumber ?? payment.providerOrderId ?? undefined,
+        href: `/admin/payments/${payment._id}`,
+        module: "payments",
+        entityType: "Payment",
+        entityId: payment._id.toString(),
+      });
     }
 
     webhookEvent.status = "processed";
@@ -1083,14 +1287,24 @@ export async function listClientNotifications(
   const { page, pageSize, skip } = paging(options);
   if (!hasLinkedClient(ctx)) return { ...emptyList(page, pageSize), unread: 0 };
   const filter: Record<string, unknown> = {
-    clientId: ctx.client._id,
-    ...(options.status === "unread" ? { readAt: undefined } : {}),
-    ...(options.status === "read" ? { readAt: { $ne: undefined } } : {}),
+    $and: [
+      clientNotificationVisibilityFilter(ctx),
+      {
+        ...(options.status === "unread" ? { readAt: undefined } : {}),
+        ...(options.status === "read" ? { readAt: { $ne: undefined } } : {}),
+      },
+    ],
+  };
+  const unreadFilter = {
+    $and: [clientNotificationVisibilityFilter(ctx), { readAt: undefined }],
   };
   const [rows, total, unread] = await Promise.all([
-    ClientNotificationModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(pageSize),
-    ClientNotificationModel.countDocuments(filter),
-    ClientNotificationModel.countDocuments({ clientId: ctx.client._id, readAt: undefined }),
+    ClientNotificationModel.find(filter as QueryFilter<ClientNotificationDocument>)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(pageSize),
+    ClientNotificationModel.countDocuments(filter as QueryFilter<ClientNotificationDocument>),
+    ClientNotificationModel.countDocuments(unreadFilter as QueryFilter<ClientNotificationDocument>),
   ]);
   return { rows: rows.map(clientNotificationRecord), page, pageSize, total, unread };
 }
@@ -1098,7 +1312,9 @@ export async function listClientNotifications(
 export async function markClientNotificationRead(ctx: ClientContext, notificationId: string) {
   requireLinkedClient(ctx);
   const notification = await ClientNotificationModel.findOneAndUpdate(
-    { _id: notificationId, clientId: ctx.client._id },
+    {
+      $and: [clientNotificationVisibilityFilter(ctx), { _id: notificationId }],
+    } as QueryFilter<ClientNotificationDocument>,
     { readAt: new Date() },
     { returnDocument: "after" },
   );
@@ -1109,7 +1325,9 @@ export async function markClientNotificationRead(ctx: ClientContext, notificatio
 export async function markAllClientNotificationsRead(ctx: ClientContext) {
   requireLinkedClient(ctx);
   await ClientNotificationModel.updateMany(
-    { clientId: ctx.client._id, readAt: undefined },
+    {
+      $and: [clientNotificationVisibilityFilter(ctx), { readAt: undefined }],
+    } as QueryFilter<ClientNotificationDocument>,
     { $set: { readAt: new Date() } },
   );
   return { ok: true };

@@ -1,8 +1,10 @@
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { AuthForm } from "@/components/auth/AuthForm";
+import { privateNoStoreHeaders } from "@/lib/http-cache";
 
 export const Route = createFileRoute("/reset-password")({
+  headers: privateNoStoreHeaders,
   head: () => ({
     meta: [{ title: "Reset password — Growavro" }, { name: "robots", content: "noindex,nofollow" }],
   }),

@@ -62,6 +62,7 @@ const quoteRequestSchema = new Schema(
 );
 
 quoteRequestSchema.index({ createdAt: -1 });
+quoteRequestSchema.index({ status: 1, createdAt: -1 });
 quoteRequestSchema.index({ email: 1, createdAt: -1 });
 quoteRequestSchema.index({ service: 1, status: 1, createdAt: -1 });
 quoteRequestSchema.index({

@@ -14,6 +14,7 @@ import { DirectAnswerBlock } from "@/components/shared/DirectAnswerBlock";
 import { UpdatedDate } from "@/components/shared/UpdatedDate";
 import { RelatedContent } from "@/components/shared/RelatedContent";
 import { RichContent } from "@/components/shared/RichContent";
+import { publicPageHeaders } from "@/lib/http-cache";
 import {
   buildSeo,
   jsonLd,
@@ -25,6 +26,7 @@ import {
 import { getBlogDetailData } from "@/features/public/public-content";
 
 export const Route = createFileRoute("/blog/$slug")({
+  headers: publicPageHeaders,
   loader: async ({ params }) => {
     const data = await getBlogDetailData({ data: { slug: params.slug } });
     if (!data) throw notFound();
@@ -111,6 +113,11 @@ function PostDetail() {
             <img
               src={post.featuredImage.url}
               alt=""
+              width={post.featuredImage.width ?? 1600}
+              height={post.featuredImage.height ?? 900}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover opacity-25"
             />
           )}

@@ -6,9 +6,11 @@ import { ServiceCard } from "@/components/shared/ServiceCard";
 import { CTASection } from "@/components/shared/CTASection";
 import { services, serviceCategories, type ServiceCategory } from "@/data/services";
 import { Button } from "@/components/ui/button";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/")({
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/services",

@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy-policy")({
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/privacy-policy",

@@ -11,6 +11,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { toast } from "sonner";
 import { useAuth } from "@/features/auth/auth-context";
 import { SiteLayout } from "@/components/layout/SiteLayout";
+import { privateNoStoreHeaders } from "@/lib/http-cache";
 import { normalizeInternalRedirect } from "@/lib/redirects";
 
 const schema = z.object({
@@ -20,6 +21,7 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 export const Route = createFileRoute("/client/login")({
+  headers: privateNoStoreHeaders,
   head: () => ({
     meta: [{ title: "Client sign in — Growavro" }, { name: "robots", content: "noindex,nofollow" }],
   }),

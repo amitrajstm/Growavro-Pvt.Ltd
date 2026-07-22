@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 import { AdminModuleError } from "@/components/errors/AdminModuleError";
 import { useAuth } from "@/features/auth/auth-context";
-import { normalizeInternalRedirect } from "@/lib/redirects";
+import { privateNoStoreHeaders } from "@/lib/http-cache";
 import {
   permissionAllows,
   type EmployeePermission,
@@ -11,6 +11,7 @@ import {
 } from "@/lib/employee-permissions";
 
 export const Route = createFileRoute("/admin")({
+  headers: privateNoStoreHeaders,
   head: () => ({
     meta: [{ title: "Admin - Growavro" }, { name: "robots", content: "noindex,nofollow" }],
   }),
@@ -35,10 +36,8 @@ function AdminGuard() {
     if (initializing || isLoggingOut || location.pathname === "/admin/login") return;
 
     if (!isAuthenticated) {
-      const redirect = normalizeInternalRedirect(location.href) ?? "/admin";
       navigate({
-        to: "/admin/login",
-        search: { redirect },
+        to: "/",
         replace: true,
         ignoreBlocker: true,
       });

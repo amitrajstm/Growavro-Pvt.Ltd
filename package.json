@@ -12,6 +12,8 @@
     "preview:smoke": "node scripts/preview-smoke-test.mjs",
     "preview:plain-smoke": "node scripts/plain-preview-smoke-test.mjs",
     "vercel:smoke": "node scripts/vercel-output-smoke-test.mjs",
+    "bundle:audit": "node scripts/phase3g-bundle-audit.mjs",
+    "performance:audit": "node scripts/phase3g-performance-audit.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",

@@ -189,8 +189,9 @@ export async function clickAdminNavLink(page: Page, name: RegExp) {
 
 export async function expectProtectedRedirect(page: Page, route: string) {
   await page.goto(route, { waitUntil: "domcontentloaded" });
-  await page.waitForURL(/\/admin\/login/, { timeout: 60_000 });
-  await expect(page.getByRole("heading", { name: /sign in to your account/i })).toBeVisible();
+  await page.waitForURL((url) => url.pathname === "/" && !url.searchParams.has("redirect"), {
+    timeout: 60_000,
+  });
 }
 
 export async function waitForHydration(page: Page) {

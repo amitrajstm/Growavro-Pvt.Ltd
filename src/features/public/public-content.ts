@@ -220,6 +220,8 @@ function toBlogCardPost(post: BlogPostRecord): BlogCardPost {
     publishedAt: post.publishedAt ?? post.updatedAt,
     readingTime: `${post.readingTime} min read`,
     coverImage: post.featuredImage?.url,
+    coverImageWidth: post.featuredImage?.width,
+    coverImageHeight: post.featuredImage?.height,
   };
 }
 

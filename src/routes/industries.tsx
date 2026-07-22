@@ -5,9 +5,11 @@ import { CTASection } from "@/components/shared/CTASection";
 import { industries } from "@/data/misc";
 import { services } from "@/data/services";
 import { Check } from "lucide-react";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/industries")({
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/industries",

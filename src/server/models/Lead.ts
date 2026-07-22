@@ -68,6 +68,7 @@ const leadSchema = new Schema(
 
 leadSchema.index({ emailNormalized: 1, createdAt: -1 });
 leadSchema.index({ status: 1, updatedAt: -1 });
+leadSchema.index({ status: 1, assignedTo: 1, nextFollowUpAt: 1 });
 leadSchema.index({ source: 1, createdAt: -1 });
 leadSchema.index({ tags: 1 });
 leadSchema.index({ name: "text", company: "text", email: "text", service: "text", tags: "text" });

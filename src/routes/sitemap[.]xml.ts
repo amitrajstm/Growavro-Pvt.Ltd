@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
 import { services } from "@/data/services";
+import { sitemapHeaders } from "@/lib/http-cache";
 import { connectMongo } from "@/server/db/mongodb";
 import { BlogPostModel } from "@/server/models/BlogPost";
 import { ProjectModel } from "@/server/models/Project";
@@ -104,7 +105,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         return new Response(xml, {
           headers: {
             "Content-Type": "application/xml",
-            "Cache-Control": "public, max-age=3600",
+            ...sitemapHeaders(),
           },
         });
       },

@@ -82,6 +82,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           remember: opts?.remember,
           expectedRole: opts?.role,
         });
+        await queryClient.cancelQueries();
+        queryClient.removeQueries();
         authRequestId.current += 1;
         setSession({ user });
         setInitializing(false);
@@ -99,7 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         };
       }
     },
-    [refreshSession],
+    [queryClient, refreshSession],
   );
 
   const logout = useCallback(async () => {

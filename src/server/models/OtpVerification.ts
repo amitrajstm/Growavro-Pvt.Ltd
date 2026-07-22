@@ -20,6 +20,14 @@ const otpVerificationSchema = new Schema(
     resendCount: { type: Number, default: 0, min: 0 },
     consumed: { type: Boolean, default: false, index: true },
     consumedAt: { type: Date },
+    pendingSignup: {
+      name: { type: String, trim: true, maxlength: 160 },
+      email: { type: String, trim: true, maxlength: 320 },
+      passwordHash: { type: String },
+      termsAcceptedAt: { type: Date },
+      requestIpHash: { type: String, trim: true, maxlength: 120 },
+      userAgentHash: { type: String, trim: true, maxlength: 120 },
+    },
   },
   { timestamps: true },
 );

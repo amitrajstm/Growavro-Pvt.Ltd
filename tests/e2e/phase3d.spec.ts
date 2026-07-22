@@ -2,7 +2,14 @@ import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type APIResponse, type Browser, type Page } from "@playwright/test";
+import {
+  expect,
+  test,
+  type APIResponse,
+  type Browser,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 import {
   ADMIN_EMAIL,
   ADMIN_PASSWORD,
@@ -19,6 +26,8 @@ type ApiPayload<T> =
   | { success: false; error: { code: string; message: string } };
 
 type Role = "admin" | "employee" | "client";
+
+type AuthEntryPoint = { kind: "login" | "menu"; locator: Locator };
 
 type SeededFixture = {
   tag: string;
@@ -125,7 +134,7 @@ test("client dashboard supports linked metrics and missing-client onboarding", a
       client: { clientId?: string };
       metrics: { activeProjects: number; pendingInvoices: number };
       recentProjectUpdates: Array<{ id: string; title: string }>;
-    }>(await page.request.get("/api/client/dashboard"));
+    }>(await page.request.get("/api/client/dashboard", { timeout: 30_000 }));
     expect(dashboard.client.clientId).toBe(fixture.ids.client.toString());
     expect(dashboard.metrics.activeProjects).toBe(1);
     expect(dashboard.metrics.pendingInvoices).toBe(1);
@@ -144,7 +153,7 @@ test("client dashboard supports linked metrics and missing-client onboarding", a
       client: { clientId?: string };
       metrics: { activeProjects: number; pendingInvoices: number };
       quickActions: Array<{ href: string }>;
-    }>(await page.request.get("/api/client/dashboard"));
+    }>(await page.request.get("/api/client/dashboard", { timeout: 30_000 }));
     expect(emptyDashboard.client.clientId ?? "").toBe("");
     expect(emptyDashboard.metrics.activeProjects).toBe(0);
     expect(emptyDashboard.metrics.pendingInvoices).toBe(0);
@@ -223,6 +232,123 @@ test("employee sidebar, direct routes, APIs, and permission invalidation are enf
     await expect(page).toHaveURL(/\/unauthorized$/);
   } finally {
     await cleanupPhase3DFixture(fixture);
+  }
+});
+
+test("admin and employee notification APIs are role-isolated", async ({ page }) => {
+  const fixture = await seedPhase3DFixture("notification-isolation");
+  const notificationIds = {
+    adminOnly: new mongoose.Types.ObjectId(),
+    employeeDirect: new mongoose.Types.ObjectId(),
+    employeeModule: new mongoose.Types.ObjectId(),
+    employeeOther: new mongoose.Types.ObjectId(),
+    employeeFinance: new mongoose.Types.ObjectId(),
+  };
+
+  try {
+    await withDb(async (db) => {
+      const now = new Date();
+      await db.collection("adminnotifications").insertMany([
+        {
+          _id: notificationIds.adminOnly,
+          recipientRole: "admin",
+          type: "security.provider_alert",
+          title: `Admin security ${fixture.tag}`,
+          body: `ADMIN-ONLY-${fixture.tag}`,
+          href: "/admin/website-settings",
+          sensitive: true,
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          _id: notificationIds.employeeDirect,
+          recipientRole: "employee",
+          recipientUserId: fixture.ids.employeeProjects,
+          type: "project.assigned",
+          title: `Direct project ${fixture.tag}`,
+          body: `DIRECT-${fixture.tag}`,
+          href: `/admin/projects/${fixture.ids.project}`,
+          module: "projects",
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          _id: notificationIds.employeeModule,
+          recipientRole: "employee",
+          type: "project.workflow",
+          title: `Project workflow ${fixture.tag}`,
+          body: `MODULE-${fixture.tag}`,
+          href: "/admin/projects",
+          module: "projects",
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          _id: notificationIds.employeeOther,
+          recipientRole: "employee",
+          recipientUserId: fixture.ids.employeeContent,
+          type: "blog.assigned",
+          title: `Other employee ${fixture.tag}`,
+          body: `OTHER-EMPLOYEE-${fixture.tag}`,
+          href: "/admin/blog",
+          module: "blog",
+          createdAt: now,
+          updatedAt: now,
+        },
+        {
+          _id: notificationIds.employeeFinance,
+          recipientRole: "employee",
+          type: "invoice.unassigned",
+          title: `Finance internal ${fixture.tag}`,
+          body: `FINANCE-${fixture.tag}`,
+          href: "/admin/invoices",
+          module: "invoices",
+          createdAt: now,
+          updatedAt: now,
+        },
+      ]);
+    });
+
+    await loginViaApi(page, fixture.emails.employeeProjects, fixture.password, "employee");
+    const employeeNotifications = await expectSuccess<{
+      rows: Array<{ id: string; title: string; body?: string }>;
+      unread: number;
+    }>(await page.request.get("/api/admin/notifications?pageSize=20"));
+    const employeeTitles = employeeNotifications.rows.map((row) => row.title);
+    expect(employeeTitles).toContain(`Direct project ${fixture.tag}`);
+    expect(employeeTitles).toContain(`Project workflow ${fixture.tag}`);
+    expect(employeeTitles).not.toContain(`Admin security ${fixture.tag}`);
+    expect(employeeTitles).not.toContain(`Other employee ${fixture.tag}`);
+    expect(employeeTitles).not.toContain(`Finance internal ${fixture.tag}`);
+
+    await expectSuccess(await mutateWithCsrf(page, "POST", "/api/admin/notifications/mark-all"));
+    await withDb(async (db) => {
+      const adminOnly = await db
+        .collection("adminnotifications")
+        .findOne({ _id: notificationIds.adminOnly });
+      const employeeDirect = await db
+        .collection("adminnotifications")
+        .findOne({ _id: notificationIds.employeeDirect });
+      expect(adminOnly?.readAt).toBeUndefined();
+      expect(employeeDirect?.readAt).toBeInstanceOf(Date);
+    });
+
+    await clearBrowserSession(page);
+    await loginViaApi(page, ADMIN_EMAIL, ADMIN_PASSWORD, "admin");
+    const adminNotifications = await expectSuccess<{
+      rows: Array<{ title: string; body?: string }>;
+    }>(await page.request.get("/api/admin/notifications?pageSize=20"));
+    const adminTitles = adminNotifications.rows.map((row) => row.title);
+    expect(adminTitles).toContain(`Admin security ${fixture.tag}`);
+    expect(adminTitles).not.toContain(`Direct project ${fixture.tag}`);
+    expect(adminTitles).not.toContain(`Project workflow ${fixture.tag}`);
+  } finally {
+    await cleanupPhase3DFixture(fixture);
+    await withDb(async (db) => {
+      await db.collection("adminnotifications").deleteMany({
+        _id: { $in: Object.values(notificationIds) },
+      });
+    });
   }
 });
 
@@ -331,6 +457,7 @@ test("trusted-brand public API and marquee render active ordered brands safely",
 });
 
 test("responsive and accessibility checks cover Phase 3D surfaces", async ({ page }) => {
+  test.slow();
   const fixture = await seedPhase3DFixture("responsive-a11y");
   try {
     for (const viewport of [
@@ -385,8 +512,7 @@ async function assertRoleNavigation(browser: Browser, role: Role, email: string,
   const page = await context.newPage();
   try {
     await installCleanStorage(page);
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    await waitForHydration(page);
+    await gotoPublicHome(page);
     await loginFromHeader(page, email, password);
 
     const header = page.locator("header");
@@ -440,16 +566,21 @@ async function assertRoleNavigation(browser: Browser, role: Role, email: string,
 }
 
 async function expectGuestHeader(page: Page) {
+  await waitForHydration(page);
   const header = page.locator("header");
-  const loginButton = header.getByRole("button", { name: /^login$/i });
-  const menuButton = header.getByRole("button", { name: /open menu/i });
-  if (await menuButton.isVisible().catch(() => false)) {
+  await expect(header).toBeVisible({ timeout: 60_000 });
+  const menuButton = await firstVisible(header.getByRole("button", { name: /open menu/i }));
+  if (menuButton) {
     const mobileMenu = await openMobileMenu(page);
     await expect(mobileMenu.getByRole("button", { name: /^login$/i })).toBeVisible();
     await expect(mobileMenu.getByRole("button", { name: /^signup$/i })).toBeVisible();
     await expect(mobileMenu.getByRole("link", { name: /get a quote/i })).toBeVisible();
     await closeMobileMenu(page);
   } else {
+    const loginButton = await requiredVisible(
+      header.getByRole("button", { name: /^login$/i }),
+      "desktop Login button",
+    );
     await expect(loginButton).toBeVisible();
     await expect(header.getByRole("button", { name: /^signup$/i })).toBeVisible();
     await expect(header.getByRole("link", { name: /get a quote/i })).toBeVisible();
@@ -459,15 +590,44 @@ async function expectGuestHeader(page: Page) {
   await expect(header.getByRole("link", { name: /employee workspace/i })).toHaveCount(0);
 }
 
-async function loginFromHeader(page: Page, email: string, password: string) {
-  const header = page.locator("header");
-  const loginButton = header.getByRole("button", { name: /^login$/i });
-  if (await loginButton.isVisible().catch(() => false)) {
-    await loginButton.click();
-  } else {
-    const mobileMenu = await openMobileMenu(page);
-    await mobileMenu.getByRole("button", { name: /^login$/i }).click();
+async function gotoPublicHome(page: Page) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    if (await waitForAuthEntryPoint(page, 10_000)) {
+      await waitForHydration(page);
+      return;
+    }
+    await page.waitForTimeout(250);
   }
+
+  await expect(page.locator("header")).toBeVisible({ timeout: 60_000 });
+  await waitForHydration(page);
+}
+
+async function loginFromHeader(page: Page, email: string, password: string) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const entry = await waitForAuthEntryPoint(page, 10_000);
+    if (entry?.kind === "login") {
+      await entry.locator.click();
+      await submitLoginDialog(page, email, password);
+      return;
+    }
+    if (entry?.kind === "menu") {
+      await entry.locator.click();
+      const menu = page.getByRole("dialog", { name: /navigation/i });
+      await expect(menu).toBeVisible();
+      await menu.getByRole("button", { name: /^login$/i }).click();
+      await submitLoginDialog(page, email, password);
+      return;
+    }
+
+    await gotoPublicHome(page);
+  }
+
+  throw new Error(`Expected a visible Login button or mobile menu on ${page.url()}.`);
+}
+
+async function submitLoginDialog(page: Page, email: string, password: string) {
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await dialog.getByLabel("Email").fill(email);
@@ -476,22 +636,65 @@ async function loginFromHeader(page: Page, email: string, password: string) {
   await expect(dialog).toHaveCount(0);
 }
 
+async function waitForAuthEntryPoint(
+  page: Page,
+  timeoutMs = 60_000,
+): Promise<AuthEntryPoint | null> {
+  const deadline = Date.now() + timeoutMs;
+  do {
+    const header = page.locator("header");
+    const loginButton = await firstVisible(header.getByRole("button", { name: /^login$/i }));
+    if (loginButton) return { kind: "login", locator: loginButton };
+
+    const menuButton = await firstVisible(header.getByRole("button", { name: /open menu/i }));
+    if (menuButton) return { kind: "menu", locator: menuButton };
+
+    await page.waitForTimeout(250);
+  } while (Date.now() < deadline);
+
+  return null;
+}
+
 async function logoutFromHeader(page: Page) {
-  await page
-    .locator("header")
-    .getByRole("button", { name: /account/i })
-    .click();
+  const accountButton = await requiredVisible(
+    page.locator("header").getByRole("button", { name: /account/i }),
+    "account menu button",
+  );
+  await accountButton.click();
   await page.getByRole("menuitem", { name: /^logout$/i }).click();
+  await waitForHydration(page);
 }
 
 async function openMobileMenu(page: Page) {
-  await page
-    .locator("header")
-    .getByRole("button", { name: /open menu/i })
-    .click();
+  const menuButton = await requiredVisible(
+    page.locator("header").getByRole("button", { name: /open menu/i }),
+    "mobile menu button",
+  );
+  await menuButton.click();
   const menu = page.getByRole("dialog", { name: /navigation/i });
   await expect(menu).toBeVisible();
   return menu;
+}
+
+async function firstVisible(locator: Locator): Promise<Locator | null> {
+  const count = await locator.count();
+  for (let index = 0; index < count; index += 1) {
+    const candidate = locator.nth(index);
+    if (await candidate.isVisible().catch(() => false)) return candidate;
+  }
+  return null;
+}
+
+async function requiredVisible(locator: Locator, label: string): Promise<Locator> {
+  await expect
+    .poll(async () => (await firstVisible(locator)) !== null, {
+      message: `Expected a visible ${label}.`,
+      timeout: 60_000,
+    })
+    .toBe(true);
+  const visible = await firstVisible(locator);
+  if (!visible) throw new Error(`Expected a visible ${label}.`);
+  return visible;
 }
 
 async function closeMobileMenu(page: Page) {

@@ -3,9 +3,10 @@ import { useEffect } from "react";
 import { ClientLayout } from "@/components/client/ClientLayout";
 import { ClientModuleError } from "@/components/errors/ClientModuleError";
 import { useAuth } from "@/features/auth/auth-context";
-import { normalizeInternalRedirect } from "@/lib/redirects";
+import { privateNoStoreHeaders } from "@/lib/http-cache";
 
 export const Route = createFileRoute("/client")({
+  headers: privateNoStoreHeaders,
   head: () => ({
     meta: [{ title: "Client Portal - Growavro" }, { name: "robots", content: "noindex,nofollow" }],
   }),
@@ -21,10 +22,8 @@ function ClientGuard() {
   useEffect(() => {
     if (initializing || isLoggingOut || location.pathname === "/client/login") return;
     if (!isAuthenticated) {
-      const redirect = normalizeInternalRedirect(location.href) ?? "/client";
       navigate({
-        to: "/client/login",
-        search: { redirect },
+        to: "/",
         replace: true,
         ignoreBlocker: true,
       });

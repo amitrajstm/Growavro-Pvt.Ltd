@@ -37,7 +37,15 @@ export function RichContent({ blocks }: { blocks: RichContentBlockRecord[] }) {
         if (block.type === "image" && block.media?.url) {
           return (
             <figure key={block.id}>
-              <img src={block.media.url} alt={block.media.altText ?? ""} className="rounded-lg" />
+              <img
+                src={block.media.url}
+                alt={block.media.altText ?? ""}
+                width={block.media.width ?? 1200}
+                height={block.media.height ?? 675}
+                loading="lazy"
+                decoding="async"
+                className="rounded-lg"
+              />
               {block.media.caption && <figcaption>{block.media.caption}</figcaption>}
             </figure>
           );

@@ -3,6 +3,7 @@ import type {} from "@tanstack/react-start";
 import { connectMongo } from "@/server/db/mongodb";
 import { handleApi, jsonSuccess } from "@/server/http/response";
 import { listPublicTrustedBrands } from "@/server/services/phase-2d.service";
+import { publicApiHeaders } from "@/lib/http-cache";
 
 export const Route = createFileRoute("/api/trusted-brands")({
   server: {
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/api/trusted-brands")({
             rows = [];
           }
           return jsonSuccess(rows, {
-            headers: { "Cache-Control": "public, max-age=300" },
+            headers: publicApiHeaders(),
           });
         }),
     },

@@ -11,6 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { toast } from "sonner";
 import { useAuth } from "@/features/auth/auth-context";
+import { privateNoStoreHeaders } from "@/lib/http-cache";
 import { normalizeInternalRedirect } from "@/lib/redirects";
 
 const schema = z.object({
@@ -25,6 +26,7 @@ interface Search {
 }
 
 export const Route = createFileRoute("/admin/login")({
+  headers: privateNoStoreHeaders,
   head: () => ({
     meta: [{ title: "Admin sign in — Growavro" }, { name: "robots", content: "noindex,nofollow" }],
   }),

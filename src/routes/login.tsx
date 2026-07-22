@@ -1,9 +1,11 @@
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { AuthForm } from "@/components/auth/AuthForm";
+import { privateNoStoreHeaders } from "@/lib/http-cache";
 import { safeRedirectPath } from "@/lib/redirects";
 
 export const Route = createFileRoute("/login")({
+  headers: privateNoStoreHeaders,
   head: () => ({
     meta: [{ title: "Login — Growavro" }, { name: "robots", content: "noindex,nofollow" }],
   }),

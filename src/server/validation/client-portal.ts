@@ -102,11 +102,24 @@ export const paymentOrderSchema = z.object({
   invoiceId: objectId,
 });
 
+const razorpayOrderId = z
+  .string()
+  .trim()
+  .regex(/^order_[A-Za-z0-9_-]{1,120}$/, "Invalid order id.");
+const razorpayPaymentId = z
+  .string()
+  .trim()
+  .regex(/^pay_[A-Za-z0-9_-]{1,120}$/, "Invalid payment id.");
+const razorpaySignature = z
+  .string()
+  .trim()
+  .regex(/^[a-f0-9]{64}$/i, "Invalid payment signature.");
+
 export const paymentVerifySchema = z.object({
   invoiceId: objectId,
-  razorpayOrderId: z.string().trim().min(1).max(180),
-  razorpayPaymentId: z.string().trim().min(1).max(180),
-  razorpaySignature: z.string().trim().min(1).max(300),
+  razorpayOrderId,
+  razorpayPaymentId,
+  razorpaySignature,
 });
 
 export const accountDeletionRequestSchema = z.object({

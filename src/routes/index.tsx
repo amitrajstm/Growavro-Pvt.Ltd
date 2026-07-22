@@ -30,6 +30,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { useEffect, useState } from "react";
 
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, professionalServiceSchema, faqSchema } from "@/lib/seo";
 import {
   getHomepageData,
@@ -39,6 +40,7 @@ import {
 
 export const Route = createFileRoute("/")({
   loader: () => getHomepageData(),
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/",
@@ -363,9 +365,10 @@ function TrustedBy({ brands }: { brands: PublicTrustedBrand[] }) {
                 <img
                   src={brand.logoUrl}
                   alt={brand.altText}
-                  width={brand.logoWidth}
-                  height={brand.logoHeight}
+                  width={brand.logoWidth ?? 144}
+                  height={brand.logoHeight ?? 40}
                   loading="lazy"
+                  decoding="async"
                   className="h-10 max-w-36 shrink-0 object-contain grayscale transition hover:grayscale-0"
                   onError={(event) => {
                     event.currentTarget.style.visibility = "hidden";

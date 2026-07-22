@@ -11,9 +11,11 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import { services } from "@/data/services";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/get-quote")({
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/get-quote",

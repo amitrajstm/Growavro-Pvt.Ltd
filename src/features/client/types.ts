@@ -244,6 +244,9 @@ export interface ClientSupportTicketRecord {
 
 export interface ClientNotificationRecord {
   id: string;
+  recipientRole?: "admin" | "employee" | "client" | "user";
+  recipientUserId?: string;
+  module?: string;
   type: string;
   title: string;
   body?: string;
@@ -251,6 +254,7 @@ export interface ClientNotificationRecord {
   entityType?: string;
   entityId?: string;
   readAt?: string;
+  expiresAt?: string;
   createdAt: string;
 }
 

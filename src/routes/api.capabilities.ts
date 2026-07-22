@@ -4,6 +4,7 @@ import { getServerEnv, isRazorpayEnvAvailable } from "@/server/config/env";
 import { handleApi, jsonSuccess } from "@/server/http/response";
 import { getPublicAuthCapabilities } from "@/server/services/auth-providers.service";
 import { getMediaStorageHealth } from "@/server/services/media-storage.service";
+import { privateNoStoreHeaders } from "@/lib/http-cache";
 
 export interface PublicCapabilities {
   auth: {
@@ -40,7 +41,7 @@ export const Route = createFileRoute("/api/capabilities")({
       GET: async () =>
         handleApi(async () =>
           jsonSuccess(await capabilities(), {
-            headers: { "Cache-Control": "no-store" },
+            headers: privateNoStoreHeaders(),
           }),
         ),
     },

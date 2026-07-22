@@ -12,6 +12,8 @@ export interface BlogCardPost {
   readingTime: string;
   cover?: string;
   coverImage?: string;
+  coverImageWidth?: number;
+  coverImageHeight?: number;
 }
 
 export function BlogCard({ post, featured = false }: { post: BlogCardPost; featured?: boolean }) {
@@ -30,6 +32,11 @@ export function BlogCard({ post, featured = false }: { post: BlogCardPost; featu
           <img
             src={post.coverImage}
             alt=""
+            width={post.coverImageWidth ?? 1200}
+            height={post.coverImageHeight ?? 675}
+            loading={featured ? "eager" : "lazy"}
+            fetchPriority={featured ? "high" : "auto"}
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}

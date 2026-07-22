@@ -170,6 +170,10 @@ function MediaCard({ asset }: { asset: MediaAssetRecord }) {
         <img
           src={asset.publicUrl}
           alt={asset.altText || asset.originalName}
+          width={asset.width ?? 320}
+          height={asset.height ?? 180}
+          loading="lazy"
+          decoding="async"
           className="aspect-video w-full rounded object-cover"
         />
       ) : (

@@ -27,9 +27,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { publicSiteConfig, serviceRegionsLabel } from "@/config/public-site";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, contactPageSchema, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/contact",

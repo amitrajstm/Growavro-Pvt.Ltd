@@ -7,11 +7,13 @@ import { CTASection } from "@/components/shared/CTASection";
 import { BlogCard, type BlogCardPost } from "@/components/shared/BlogCard";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { publicPageHeaders } from "@/lib/http-cache";
 import { buildSeo, jsonLd, breadcrumbSchema } from "@/lib/seo";
 import { getBlogIndexData } from "@/features/public/public-content";
 
 export const Route = createFileRoute("/blog/")({
   loader: () => getBlogIndexData(),
+  headers: publicPageHeaders,
   head: () => ({
     ...buildSeo({
       path: "/blog",
@@ -79,12 +81,13 @@ function BlogPage() {
                 className="pl-9"
               />
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               {["All", ...categories].map((c) => (
                 <Button
                   key={c}
                   size="sm"
                   variant={cat === c ? "brand" : "outline"}
+                  className="h-auto max-w-full whitespace-normal break-words text-center"
                   onClick={() => setCat(c)}
                 >
                   {c}

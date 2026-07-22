@@ -374,12 +374,19 @@ export function trustedBrandRecord(
 export function adminNotificationRecord(doc: AdminNotificationDocument): AdminNotificationRecord {
   return {
     id: doc._id.toString(),
+    recipientRole: optional(doc.recipientRole),
+    recipientUserId: id(doc.recipientUserId),
+    recipientEmployeeAccessId: id(doc.recipientEmployeeAccessId),
+    module: optional(doc.module),
+    entityType: optional(doc.entityType),
+    entityId: id(doc.entityId),
     type: doc.type,
     title: doc.title,
     body: doc.sensitive ? undefined : optional(doc.body),
     href: doc.href,
     sensitive: Boolean(doc.sensitive),
     readAt: iso(doc.readAt),
+    expiresAt: iso(doc.expiresAt),
     createdAt: iso(doc.createdAt)!,
   };
 }

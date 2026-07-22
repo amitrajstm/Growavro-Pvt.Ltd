@@ -10,6 +10,7 @@ import { CTASection } from "@/components/shared/CTASection";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { FAQSection } from "@/components/shared/FAQSection";
 import { ServiceFacts } from "@/components/shared/ServiceFacts";
+import { publicPageHeaders } from "@/lib/http-cache";
 import {
   buildSeo,
   jsonLd,
@@ -20,6 +21,7 @@ import {
 } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
+  headers: publicPageHeaders,
   loader: ({ params }): { slug: string } => {
     const service = getService(params.slug);
     if (!service) throw notFound();

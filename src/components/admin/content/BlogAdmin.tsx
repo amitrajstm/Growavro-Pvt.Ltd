@@ -733,6 +733,10 @@ export function RichContent({ blocks }: { blocks: RichContentBlockRecord[] }) {
               key={block.id}
               src={block.media.url}
               alt={block.media.altText ?? ""}
+              width={block.media.width ?? 1200}
+              height={block.media.height ?? 675}
+              loading="lazy"
+              decoding="async"
               className="rounded-md"
             />
           );

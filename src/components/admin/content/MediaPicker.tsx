@@ -85,6 +85,10 @@ export function MediaPicker({
             <img
               src={selectedUrl}
               alt={value?.altText || ""}
+              width={value?.width ?? 72}
+              height={value?.height ?? 72}
+              loading="lazy"
+              decoding="async"
               className="h-9 w-9 rounded object-cover"
             />
             <span className="grid min-w-0 gap-0.5 text-xs text-muted-foreground">
@@ -167,6 +171,10 @@ export function MediaPicker({
                       <img
                         src={asset.publicUrl}
                         alt={asset.altText || asset.originalName}
+                        width={asset.width ?? 320}
+                        height={asset.height ?? 180}
+                        loading="lazy"
+                        decoding="async"
                         className="aspect-video w-full rounded object-cover"
                       />
                     ) : (
